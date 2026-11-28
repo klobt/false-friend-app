@@ -153,3 +153,13 @@ data class UserStatsDto(
     @SerialName("total_answers")
     val totalAnswers: Int
 )
+
+@Serializable
+data class ExerciseTypeStatsDto(
+    @SerialName("exercise_type")
+    val exerciseType: Int,
+    @SerialName("total_correct")
+    val totalCorrect: Int,
+    @SerialName("total_answers")
+    val totalAnswers: Int
+)

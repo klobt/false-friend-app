@@ -9,6 +9,7 @@
 - Animacje przejść między ekranami.
 - Animowany płomień serii dni i dzwonek przy powiadomieniach.
 - Opcja zmiany hasła w ustawieniach.
+- Skuteczność według rodzaju ćwiczenia na ekranie statystyk.
 
 ### Zmieniono
 - Nowa kolorystyka aplikacji w jasnym i ciemnym motywie.

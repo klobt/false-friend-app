@@ -66,10 +66,13 @@ import com.patrykandpatrick.vico.compose.common.component.rememberShapeComponent
 import com.patrykandpatrick.vico.compose.common.component.rememberTextComponent
 import com.patrykandpatrick.vico.compose.m3.common.rememberM3VicoTheme
 import org.agh.falsefriendapp.data.model.DailyAccuracy
+import org.agh.falsefriendapp.data.model.ExerciseType
 import org.agh.falsefriendapp.data.model.Friend
+import org.agh.falsefriendapp.data.model.TypeAccuracy
 import org.agh.falsefriendapp.ui.components.NO_VALUE
 import org.agh.falsefriendapp.ui.components.ScreenHeader
 import org.agh.falsefriendapp.ui.components.SectionCard
+import org.agh.falsefriendapp.ui.components.TypeAccuracyCard
 import org.agh.falsefriendapp.ui.components.answersLabel
 import org.agh.falsefriendapp.ui.components.displayName
 import org.agh.falsefriendapp.ui.state.STATS_DAYS
@@ -143,6 +146,10 @@ private fun StatsContent(
                 }
             }
             SummarySection(state)
+
+            if (state.typeAccuracyFailed || state.hasTypeAnswers()) {
+                TypeAccuracyCard(state.typeAccuracy, state.typeAccuracyFailed)
+            }
         }
     }
 }
@@ -446,7 +453,11 @@ private val PREVIEW_TODAY = LocalDate.of(2026, 11, 7)
 private fun StatsContentPreview() {
     FalseFriendAppTheme {
         StatsContent(
-            state = StatsUiState(today = PREVIEW_TODAY, days = previewDays()),
+            state = StatsUiState(
+                today = PREVIEW_TODAY,
+                days = previewDays(),
+                typeAccuracy = previewTypeAccuracy()
+            ),
             onNavigateBack = {}
         )
     }
@@ -492,4 +503,12 @@ private fun previewDays(): List<DailyAccuracy> {
             answers = score.second
         )
     }
+}
+
+private fun previewTypeAccuracy(): List<TypeAccuracy> {
+    return listOf(
+        TypeAccuracy(ExerciseType.TRANSLATION, 142, 180),
+        TypeAccuracy(ExerciseType.DEFINITION, 96, 130),
+        TypeAccuracy(ExerciseType.MATCH, 7, 60)
+    )
 }

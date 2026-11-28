@@ -54,7 +54,15 @@ class StatsViewModel @Inject constructor(
                     val friend = friendId?.let { id ->
                         async { friendRepository.getFriend(id) }
                     }
-                    current.copy(days = days.await(), friend = friend?.await())
+                    val types = async { statsRepository.getTypeAccuracy(friendId) }
+                    val typeAccuracy = types.await()
+
+                    current.copy(
+                        days = days.await(),
+                        friend = friend?.await(),
+                        typeAccuracy = typeAccuracy.orEmpty(),
+                        typeAccuracyFailed = typeAccuracy == null
+                    )
                 }
                 _state.update { loaded }
             } catch (e: CancellationException) {
