@@ -9,6 +9,8 @@
 - Animacje przejść między ekranami.
 - Animowany płomień serii dni i dzwonek przy powiadomieniach.
 - Opcja zmiany hasła w ustawieniach.
+- Ekran siatki z opanowanymi fałszywymi przyjaciółmi.
+- Powiększenie bazy o ćwiczenia, które nie są fałszywymi przyjaciółmi.
 
 ### Zmieniono
 - Nowa kolorystyka aplikacji w jasnym i ciemnym motywie.

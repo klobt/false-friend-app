@@ -56,7 +56,7 @@ fun WordsScreen(
         state.isLoading -> LoadingScreen()
         state.loadFailed -> ErrorScreen("Nie udało się pobrać słów", onNavigateBack)
         else -> Column(modifier = Modifier.fillMaxSize().systemBarsPadding()) {
-            ScreenHeader("Znajomość Słówek", onNavigateBack)
+            ScreenHeader("Znajomość słówek", onNavigateBack)
             Legend()
             LazyVerticalGrid(
                 columns = GridCells.Adaptive(88.dp),
