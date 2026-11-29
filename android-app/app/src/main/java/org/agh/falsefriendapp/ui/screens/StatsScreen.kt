@@ -147,14 +147,12 @@ private fun StatsContent(
             }
             SummarySection(state)
             if (onOpenWords != null) {
-                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    FilledTonalButton(
-                        onClick = onOpenWords,
-                        modifier = Modifier.fillMaxWidth().height(48.dp),
-                        shape = RoundedCornerShape(4.dp)
-                    ) {
-                        Text("Znajomość Słówek")
-                    }
+                FilledTonalButton(
+                    onClick = onOpenWords,
+                    modifier = Modifier.fillMaxWidth().height(48.dp),
+                    shape = RoundedCornerShape(12.dp)
+                ) {
+                    Text("Znajomość słówek")
                 }
             }
         }
