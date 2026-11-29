@@ -137,6 +137,14 @@ data class NicknameRequest(
 )
 
 @Serializable
+data class ChangePasswordRequest(
+    @SerialName("current_password")
+    val currentPassword: String,
+    @SerialName("new_password")
+    val newPassword: String
+)
+
+@Serializable
 data class UserStatsDto(
     @SerialName("current_streak")
     val currentStreak: Int,
@@ -144,4 +152,18 @@ data class UserStatsDto(
     val totalCorrect: Int,
     @SerialName("total_answers")
     val totalAnswers: Int
+)
+
+@Serializable
+data class WordsResponse(
+    val data: List<WordDto>
+)
+
+@Serializable
+data class WordDto(
+    val id: Int,
+    val word: String,
+    @SerialName("is_false_friend")
+    val isFalseFriend: Boolean,
+    val score: Float
 )
