@@ -2,6 +2,9 @@
 
 ## [Unreleased]
 ### Dodano
+
+## [0.7.0] - 2026-11-29
+### Dodano
 - Możliwość przeglądania statystyk znajomego.
 - Podświetlenie ekranu na zielono lub czerwono po odpowiedzi w ćwiczeniach.
 - Animacje przycisków odpowiedzi: powiększenie po wybraniu, potrząśnięcie i wibracja przy błędnej odpowiedzi.
