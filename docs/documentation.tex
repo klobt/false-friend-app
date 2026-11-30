@@ -840,6 +840,157 @@ przepływ danych REST API
 \subsection{Kontrakt komunikacyjny API}
 JSON, kody odpowiedzi HTTP, autoryzacja, sesja, token
 
+\section{Warstwa serwerowa}
+% TODO: krótkie wprowadzenie do warstwy serwerowej
+
+\subsection{Wykorzystane technologie}
+% TODO: opis i uzasadnienie wyboru (FastAPI, SQLite, Pydantic, PyJWT, bcrypt)
+\begin{lstlisting}[language=Python,caption={Główne zależności serwera (\texttt{requirements.txt}).},label={lst:requirements}]
+fastapi==0.136.3
+uvicorn[standard]==0.48.0
+pydantic==2.13.4
+PyJWT==2.14.0
+bcrypt==5.0.0
+httpx==0.28.1
+\end{lstlisting}
+
+\begin{lstlisting}[caption={Uruchomienie serwera.},label={lst:run}]
+python migrate.py up
+uvicorn main:app --host 0.0.0.0 --port 8000
+\end{lstlisting}
+
+\subsection{Model danych i walidacja}
+% TODO: opis modeli Pydantic i walidacji typów ćwiczeń
+\begin{lstlisting}[language=Python,caption={Typy ćwiczeń i unia z dyskryminatorem.},label={lst:exercise-model}]
+class ExerciseType(IntEnum):
+    translation = 101
+    definition = 102
+    connect = 103
+
+Exercise = Annotated[
+    Union[TranslationExercise, DefinitionExercise, ConnectExercise],
+    Field(discriminator='type')
+]
+\end{lstlisting}
+
+\subsection{Warstwa dostępu do danych}
+% TODO: opis wzorca DAO i budowniczego zapytań
+\begin{lstlisting}[language=Python,caption={Przykład klasy DAO.},label={lst:dao}]
+class ExerciseDao(Dao):
+    def __init__(self, conn=None) -> None:
+        super().__init__("exercises", conn)
+
+    def get(self, ids: list[int]) -> list[Exercise]:
+        if len(ids) == 0:
+            return []
+        rows = self._get().where('id', 'IN', ids).fetch_rows()
+        return self.from_rows(rows)
+\end{lstlisting}
+
+\subsection{Migracje bazy danych}
+% TODO: opis mechanizmu migracji up/down
+\begin{lstlisting}[language=Python,caption={Aplikowanie oczekujących migracji.},label={lst:migrate}]
+def migrate(migrations) -> bool:
+    ...
+    pending_migrations = [m for m in migrations if m['key'] not in current_migrations]
+    for migration in pending_migrations:
+        cursor.executescript(migration['up'])
+        cursor.execute("INSERT INTO migrations (key) VALUES (?)", (migration['key'],))
+\end{lstlisting}
+
+\begin{lstlisting}[language=SQL,caption={Migracja tworząca tabelę kart.},label={lst:migration-cards}]
+CREATE TABLE "cards" (
+    "user_id" INTEGER DEFAULT 1,
+    "exercise_id" INTEGER,
+    "box_id" INTEGER DEFAULT 201,
+    "review_at" TIMESTAMP,
+    PRIMARY KEY ("user_id", "exercise_id"),
+    FOREIGN KEY ("exercise_id") REFERENCES "exercises" ("id") ON DELETE RESTRICT
+);
+\end{lstlisting}
+
+\subsection{Algorytm powtórek}
+% TODO: opis systemu pudełek (Leitner) i interwałów
+\begin{lstlisting}[language=SQL,caption={Pudełka i interwały powtórek (w dniach).},label={lst:boxes}]
+INSERT INTO "enums" ("id", "class_id", "value", "data")
+VALUES (201, 2, 'new', '1'), (202, 2, 'hard', '2'),
+       (203, 2, 'easy', '7'), (204, 2, 'mature', '30');
+\end{lstlisting}
+
+\begin{lstlisting}[language=Python,caption={Przeniesienie karty do innego pudełka po odpowiedzi.},label={lst:resolve}]
+if results[card['exercise_id']]:
+    box_id = box_ids[min(current_idx + 1, len(box_ids) - 1)]
+else:
+    box_id = box_ids[0]
+\end{lstlisting}
+
+\subsection{Uwierzytelnianie i autoryzacja}
+% TODO: opis JWT, haszowania haseł, zabezpieczenia endpointów
+\begin{lstlisting}[language=Python,caption={Generowanie i weryfikacja tokenu JWT.},label={lst:jwt}]
+def create_token(user_id: int) -> str:
+    payload = {'sub': str(user_id), 'exp': datetime.now(timezone.utc) + timedelta(minutes=JWT_TTL_MIN)}
+    return jwt.encode(payload, JWT_SECRET, algorithm='HS256')
+
+def get_current_user_id(creds = Depends(bearer)) -> int:
+    try:
+        payload = jwt.decode(creds.credentials, JWT_SECRET, algorithms=['HS256'])
+        return int(payload['sub'])
+    except Exception:
+        raise HTTPException(status_code=401, detail='Invalid or expired token')
+\end{lstlisting}
+
+\begin{lstlisting}[language=Python,caption={Haszowanie haseł.},label={lst:bcrypt}]
+def hash_password(password: str) -> str:
+    return bcrypt.hashpw(password.encode(), bcrypt.gensalt()).decode()
+\end{lstlisting}
+
+\subsection{Weryfikacja e-mail i logowanie społecznościowe}
+% TODO: opis kodów weryfikacyjnych i logowania przez dostawców OIDC
+\begin{lstlisting}[language=Python,caption={Zapis kodu weryfikacyjnego z czasem ważności.},label={lst:email-code}]
+def set(self, user_id, code, ttl_minutes=15):
+    expires_at = (clock.utcnow() + timedelta(minutes=ttl_minutes)).isoformat()
+    ...
+\end{lstlisting}
+
+\begin{lstlisting}[language=Python,caption={Weryfikacja tokenu dostawcy tożsamości.},label={lst:oidc}]
+claims = jwt.decode(id_token, public_key, algorithms=['RS256'], audience=audience, issuer=issuer)
+return claims['sub'], claims.get('email')
+\end{lstlisting}
+
+\subsection{Moduł znajomych}
+% TODO: opis zaproszeń, statusów i kontroli dostępu do danych znajomych
+\begin{lstlisting}[language=Python,caption={Kontrola dostępu do sesji innego użytkownika.},label={lst:friends-access}]
+if other_id != user_id and not FriendDao().are_friends(user_id, other_id):
+    raise HTTPException(status_code=403, detail="Not friends")
+\end{lstlisting}
+
+\begin{lstlisting}[language=SQL,caption={Ograniczenie zapewniające jeden rekord na parę użytkowników.},label={lst:friends-check}]
+CHECK ("user_id_1" < "user_id_2")
+\end{lstlisting}
+
+\subsection{Powiadomienia push}
+% TODO: opis integracji z Firebase Cloud Messaging
+\begin{lstlisting}[language=Python,caption={Wysyłanie powiadomień na urządzenia użytkownika.},label={lst:push}]
+def send_push_to_user(user_id: int, title: str, body: str, data: dict | None = None) -> None:
+    from dao import DeviceTokenDao
+    for token in DeviceTokenDao().get_tokens(user_id):
+        send_push(token, title, body, data)
+\end{lstlisting}
+
+\subsection{Kontrola czasu na potrzeby testów}
+% TODO: opis przesunięcia zegara serwera i jego zastosowania w testach
+\begin{lstlisting}[language=Python,caption={Wyrażenie SQL uwzględniające przesunięcie czasu.},label={lst:clock-sql}]
+def sql_now() -> str:
+    return f"datetime('now', '{sql_modifier()}')"
+\end{lstlisting}
+
+\begin{lstlisting}[language=Python,caption={Endpoint przesuwający zegar serwera.},label={lst:clock-endpoint}]
+@app.post("/debug/time/advance")
+async def advance_time(body: TimeAdvanceRequest, ...):
+    _require_time_control()
+    clock.advance(timedelta(days=body.days, hours=body.hours, minutes=body.minutes))
+\end{lstlisting}
+
 \section{Warstwa kliencka - aplikacja mobilna}
 \subsection{Wykorzystane technologie}
 Kotlin, Jetpack Compose, Retrofit, Coroutines
