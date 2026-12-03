@@ -1,5 +1,6 @@
 package org.agh.falsefriendapp.data.repository
 
+import android.util.Log
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -7,15 +8,18 @@ import org.agh.falsefriendapp.data.api.ExerciseApi
 import org.agh.falsefriendapp.data.api.UserApi
 import org.agh.falsefriendapp.data.model.DailyAccuracy
 import org.agh.falsefriendapp.data.model.SessionSummary
+import org.agh.falsefriendapp.data.model.TypeAccuracy
 import org.agh.falsefriendapp.data.model.UserStats
 import org.agh.falsefriendapp.data.model.network.SessionsResponse
 import org.agh.falsefriendapp.data.model.network.toSessionSummary
+import org.agh.falsefriendapp.data.model.network.toTypeAccuracy
 import org.agh.falsefriendapp.data.model.network.toUserStats
 import java.time.LocalDate
 import java.time.ZoneId
 import javax.inject.Inject
 import javax.inject.Singleton
 
+private const val TAG = "StatsRepository"
 private const val SESSIONS_PAGE_SIZE = 100
 
 @Singleton
@@ -54,6 +58,22 @@ class StatsRepository @Inject constructor(
                 )
             }
             .sortedBy { it.date }
+    }
+
+    suspend fun getTypeAccuracy(userId: Int? = null): List<TypeAccuracy>? {
+        return try {
+            val stats = if (userId == null) {
+                userApi.getStatsByType()
+            } else {
+                userApi.getUserStatsByType(userId)
+            }
+            stats.toTypeAccuracy()
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            Log.w(TAG, "Failed to load stats by exercise type", e)
+            null
+        }
     }
 
     private suspend fun fetchSessionsSince(

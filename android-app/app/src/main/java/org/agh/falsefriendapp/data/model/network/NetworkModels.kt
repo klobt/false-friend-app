@@ -167,3 +167,13 @@ data class WordDto(
     val isFalseFriend: Boolean,
     val score: Float
 )
+
+@Serializable
+data class ExerciseTypeStatsDto(
+    @SerialName("exercise_type")
+    val exerciseType: Int,
+    @SerialName("total_correct")
+    val totalCorrect: Int,
+    @SerialName("total_answers")
+    val totalAnswers: Int
+)

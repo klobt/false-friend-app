@@ -2,10 +2,12 @@ package org.agh.falsefriendapp.data.model.network
 
 import org.agh.falsefriendapp.data.model.Avatar
 import org.agh.falsefriendapp.data.model.BaseExercise
+import org.agh.falsefriendapp.data.model.ExerciseType
 import org.agh.falsefriendapp.data.model.Friend
 import org.agh.falsefriendapp.data.model.MatchExercise
 import org.agh.falsefriendapp.data.model.Session
 import org.agh.falsefriendapp.data.model.SessionSummary
+import org.agh.falsefriendapp.data.model.TypeAccuracy
 import org.agh.falsefriendapp.data.model.UserProfile
 import org.agh.falsefriendapp.data.model.UserStats
 import java.time.LocalDateTime
@@ -65,6 +67,18 @@ fun UserStatsDto.toUserStats(): UserStats {
         totalCorrect = totalCorrect,
         totalAnswers = totalAnswers
     )
+}
+
+fun List<ExerciseTypeStatsDto>.toTypeAccuracy(): List<TypeAccuracy> {
+    val byType = mapNotNull { dto ->
+        ExerciseType.fromCode(dto.exerciseType)?.let { type ->
+            TypeAccuracy(type, dto.totalCorrect, dto.totalAnswers)
+        }
+    }.associateBy { it.type }
+
+    return ExerciseType.entries.map { type ->
+        byType[type] ?: TypeAccuracy(type, correct = 0, answers = 0)
+    }
 }
 
 fun SessionDto.toSessionSummary(zone: ZoneId): SessionSummary {

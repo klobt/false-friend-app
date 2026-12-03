@@ -1,5 +1,6 @@
 package org.agh.falsefriendapp.data.api
 
+import org.agh.falsefriendapp.data.model.network.ExerciseTypeStatsDto
 import org.agh.falsefriendapp.data.model.network.NicknameRequest
 import org.agh.falsefriendapp.data.model.network.PublicDataRequest
 import org.agh.falsefriendapp.data.model.network.UserDto
@@ -31,4 +32,10 @@ interface UserApi {
 
     @GET("users/me/words")
     suspend fun getWords(): WordsResponse
+
+    @GET("users/me/stats?group_by=exercise_type")
+    suspend fun getStatsByType(): List<ExerciseTypeStatsDto>
+
+    @GET("users/{id}/stats?group_by=exercise_type")
+    suspend fun getUserStatsByType(@Path("id") userId: Int): List<ExerciseTypeStatsDto>
 }
