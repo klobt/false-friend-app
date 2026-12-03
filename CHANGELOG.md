@@ -2,6 +2,7 @@
 
 ## [Unreleased]
 ### Dodano
+- Skuteczność według rodzaju ćwiczenia na ekranie statystyk.
 
 ## [0.7.0] - 2026-11-29
 ### Dodano
@@ -14,7 +15,6 @@
 - Opcja zmiany hasła w ustawieniach.
 - Ekran siatki z opanowanymi fałszywymi przyjaciółmi.
 - Powiększenie bazy o ćwiczenia, które nie są fałszywymi przyjaciółmi.
-- Skuteczność według rodzaju ćwiczenia na ekranie statystyk.
 
 ### Zmieniono
 - Nowa kolorystyka aplikacji w jasnym i ciemnym motywie.
