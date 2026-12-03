@@ -2,6 +2,9 @@
 
 ## [Unreleased]
 ### Dodano
+
+## [0.7.0] - 2026-11-29
+### Dodano
 - Możliwość przeglądania statystyk znajomego.
 - Podświetlenie ekranu na zielono lub czerwono po odpowiedzi w ćwiczeniach.
 - Animacje przycisków odpowiedzi: powiększenie po wybraniu, potrząśnięcie i wibracja przy błędnej odpowiedzi.
@@ -9,6 +12,8 @@
 - Animacje przejść między ekranami.
 - Animowany płomień serii dni i dzwonek przy powiadomieniach.
 - Opcja zmiany hasła w ustawieniach.
+- Ekran siatki z opanowanymi fałszywymi przyjaciółmi.
+- Powiększenie bazy o ćwiczenia, które nie są fałszywymi przyjaciółmi.
 - Skuteczność według rodzaju ćwiczenia na ekranie statystyk.
 
 ### Zmieniono

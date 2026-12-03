@@ -16,6 +16,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ShowChart
+import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -94,7 +95,8 @@ private const val MAX_ANSWER_STEPS = 5
 @Composable
 fun StatsScreen(
     viewModel: StatsViewModel = hiltViewModel(),
-    onNavigateBack: () -> Unit
+    onNavigateBack: () -> Unit,
+    onOpenWords: (() -> Unit)? = null
 ) {
     val state by viewModel.state.collectAsState()
 
@@ -111,7 +113,7 @@ fun StatsScreen(
             ErrorScreen(message, onNavigateBack)
         }
         else -> {
-            StatsContent(state, onNavigateBack)
+            StatsContent(state, onNavigateBack, onOpenWords)
         }
     }
 }
@@ -119,7 +121,8 @@ fun StatsScreen(
 @Composable
 private fun StatsContent(
     state: StatsUiState,
-    onNavigateBack: () -> Unit
+    onNavigateBack: () -> Unit,
+    onOpenWords: (() -> Unit)? = null
 ) {
     Column(modifier = Modifier.fillMaxSize().systemBarsPadding()) {
         ScreenHeader(state.friend?.displayName() ?: "Statystyki", onNavigateBack)
@@ -145,10 +148,20 @@ private fun StatsContent(
                     }
                 }
             }
+
             SummarySection(state)
 
             if (state.typeAccuracyFailed || state.hasTypeAnswers()) {
                 TypeAccuracyCard(state.typeAccuracy, state.typeAccuracyFailed)
+            }
+            if (onOpenWords != null) {
+                FilledTonalButton(
+                    onClick = onOpenWords,
+                    modifier = Modifier.fillMaxWidth().height(48.dp),
+                    shape = RoundedCornerShape(12.dp)
+                ) {
+                    Text("Znajomość słówek")
+                }
             }
         }
     }

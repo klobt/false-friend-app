@@ -35,6 +35,7 @@ import org.agh.falsefriendapp.ui.screens.StatsScreen
 import org.agh.falsefriendapp.ui.screens.SummaryScreen
 import org.agh.falsefriendapp.ui.screens.TranslationExerciseScreen
 import org.agh.falsefriendapp.ui.screens.UserMainScreen
+import org.agh.falsefriendapp.ui.screens.WordsScreen
 import org.agh.falsefriendapp.ui.theme.TILT_ANGLE_DEGREES
 import org.agh.falsefriendapp.ui.theme.TILT_DAMPING
 import org.agh.falsefriendapp.ui.theme.TILT_PIVOT_X
@@ -259,6 +260,17 @@ fun NavGraph() {
 
         tiltComposable(Routes.STATS) {
             StatsScreen(
+                onNavigateBack = { navController.popBackStack() },
+                onOpenWords = {
+                    navController.navigate(Routes.WORDS) {
+                        launchSingleTop = true
+                    }
+                }
+            )
+        }
+
+        tiltComposable(Routes.WORDS) {
+            WordsScreen(
                 onNavigateBack = { navController.popBackStack() }
             )
         }

@@ -5,6 +5,7 @@ import org.agh.falsefriendapp.data.model.network.NicknameRequest
 import org.agh.falsefriendapp.data.model.network.PublicDataRequest
 import org.agh.falsefriendapp.data.model.network.UserDto
 import org.agh.falsefriendapp.data.model.network.UserStatsDto
+import org.agh.falsefriendapp.data.model.network.WordsResponse
 import retrofit2.http.Body
 import retrofit2.http.GET
 import retrofit2.http.PUT
@@ -28,6 +29,9 @@ interface UserApi {
 
     @GET("users/{id}/stats")
     suspend fun getUserStats(@Path("id") userId: Int): UserStatsDto
+
+    @GET("users/me/words")
+    suspend fun getWords(): WordsResponse
 
     @GET("users/me/stats?group_by=exercise_type")
     suspend fun getStatsByType(): List<ExerciseTypeStatsDto>

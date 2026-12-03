@@ -155,6 +155,20 @@ data class UserStatsDto(
 )
 
 @Serializable
+data class WordsResponse(
+    val data: List<WordDto>
+)
+
+@Serializable
+data class WordDto(
+    val id: Int,
+    val word: String,
+    @SerialName("is_false_friend")
+    val isFalseFriend: Boolean,
+    val score: Float
+)
+
+@Serializable
 data class ExerciseTypeStatsDto(
     @SerialName("exercise_type")
     val exerciseType: Int,
