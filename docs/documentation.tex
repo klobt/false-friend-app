@@ -1,8 +1,6 @@
 %%%%%% -*- Coding: utf-8-unix; Mode: latex
 
 \documentclass[polish]{aghengthesis}
-%\documentclass[english]{aghengthesis} %dla pracy w języku angielskim. Uwaga, w przypadku strony tytułowej zmiana
-% języka dotyczy tylko kolejności wersji językowych tytułu pracy.
 
 \usepackage{tgtermes}
 \usepackage[T1]{fontenc}
@@ -29,6 +27,7 @@
 
 \usepackage[svgnames]{xcolor}
 \usepackage{inconsolata}
+\usepackage{float}
 
 \usepackage{csquotes}
 \DeclareQuoteStyle[quotes]{polish}
@@ -827,18 +826,118 @@ identyfikator (ID), nazwę (nick), awatar oraz historię wyników.
 \chapter{\ChapterTitleRealizationAspects}
 \label{sec:wybrane-aspekty-realizacji}
 
-% poniższą zawartość rodziału należy usunąć z finalnej wersji pracy.
-\emph{Przyjęte założenia, struktura i zasada działania systemu, wykorzystane rozwiązania technologiczne wraz z uzasadnieniem ich wyboru, istotne mechanizmy i zastosowane algorytmy.}
-
 \section{Architektura systemu}
 \subsection{Założenia projektowe}
-podział odpowiedzialności, logika, dane, responsywność, stan sesji, obsługa par, cache
+Architektura systemu opiera się na założeniu, że warstwa serwerowa stanowi jedyne
+źródło prawdy (ang. \textit{Single Source of Truth}). Odpowiada ona za trwałe
+przechowywanie danych (bazy par językowych, definicji zadań wraz z kluczem poprawnych
+odpowiedzi oraz historii użytkownika), realizację centralnej logiki biznesowej oraz
+udostępnianie interfejsu API. Do kluczowych elementów logiki po stronie serwera należą:
+\begin{itemize}
+    \item dobór i przygotowanie zestawów ćwiczeń,
+    \item dostarczanie treści zadań wraz ze wskazaniem poprawnych odpowiedzi,
+    \item rejestrowanie wyników oraz obliczanie postępów użytkownika,
+    \item walidacja danych wejściowych i utrzymanie spójności bazy danych.
+\end{itemize}
+
+Aplikacja kliencka pełni rolę warstwy prezentacji i odpowiada przede wszystkim za
+wyświetlanie danych, obsługę interakcji oraz zarządzanie bieżącym widokiem. Kluczowym
+założeniem po stronie klienta jest płynność działania interfejsu. Operacje sieciowe
+muszą odbywać się asynchronicznie, aby nie blokować głównego wątku aplikacji, przy
+jednoczesnym czytelnym sygnalizowaniu stanów ładowania i błędów połączenia. System
+działa w modelu \textit{online-first}, czyli wymaga połączenia z serwerem do pobrania
+zadań i zapisu postępów, a lokalne buforowanie (ang. \textit{cache}) służy wyłącznie
+ograniczeniu liczby zapytań w trakcie sesji, bez pełnego trybu offline. Po pobraniu
+zestawu zadań z serwera stan sesji jest utrzymywany lokalnie na urządzeniu,
+a weryfikacja odpowiedzi użytkownika odbywa się po stronie aplikacji klienckiej na
+podstawie otrzymanego klucza. Rozwiązanie to eliminuje konieczność wysyłania zapytania
+sieciowego po każdym kroku, zapewniając natychmiastową informację zwrotną i większą
+odporność na chwilowe zaniki sieci. Z serwerem synchronizowane są dopiero gotowe
+wyniki ukończonych ćwiczeń.
+
+Przyjęty podział odpowiedzialności oraz struktura danych zaprojektowana pod kątem
+obsługi par językowych upraszczają rozwijanie bazy materiałów dydaktycznych i dodawanie
+kolejnych typów ćwiczeń bez konieczności przebudowy architektury czy aktualizowania
+aplikacji mobilnej. Ponadto takie podejście gwarantuje spójność danych niezależnie od
+urządzenia użytkownika oraz ułatwia ewentualne stworzenie w przyszłości aplikacji
+klienckich na inne platformy.
 
 \subsection{Architektura klient-serwer}
-przepływ danych REST API
+System realizuje klasyczny model klient–serwer w ujęciu trójwarstwowym. Składa się on
+z warstwy prezentacji po stronie aplikacji mobilnej, warstwy logiki biznesowej w postaci
+serwera API oraz warstwy danych w postaci relacyjnej bazy danych. Wybór komunikacji
+w stylu REST wynika z kilku istotnych zalet tego rozwiązania. Jedną z nich jest
+bezstanowość. Oznacza to, że serwer nie musi utrzymywać otwartych sesji w pamięci.
+Dodatkowymi atutami są prostota integracji oraz luźne powiązanie (ang.
+\textit{loose coupling}) między klientem a serwerem, dzięki czemu obie warstwy mogą być
+rozwijane i modyfikowane niezależnie, o ile zachowany zostanie wspólny kontrakt API.
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.9\textwidth]{architecture_schema.pdf}
+    \caption{Diagram architektury systemu.}
+    \label{fig:system-architecture}
+\end{figure}
+
+Przykładowy, pełny cykl życia sesji ćwiczeniowej:
+\begin{enumerate}
+    \item Użytkownik wybiera rodzaj ćwiczenia w menu głównym.
+    \item Klient wysyła asynchroniczne żądanie pobrania zestawu zadań do serwera API.
+    \item Serwer odpytuje bazę danych, dobiera odpowiednie pary językowe i zwraca
+        gotowy zestaw zadań wraz z kluczem poprawnych odpowiedzi.
+    \item Aplikacja mobilna zapisuje zestaw w lokalnym stanie sesji, prezentuje kolejne
+        pytania i na bieżąco weryfikuje odpowiedzi użytkownika.
+    \item Po ukończeniu ćwiczenia klient wysyła pojedyncze żądanie z podsumowaniem
+        wyników do serwera.
+    \item Serwer waliduje przesłane dane, aktualizuje statystyki i postępy w bazie
+        danych, a następnie odsyła potwierdzenie zapisu.
+\end{enumerate}
 
 \subsection{Kontrakt komunikacyjny API}
-JSON, kody odpowiedzi HTTP, autoryzacja, sesja, token
+Cała komunikacja pomiędzy klientem a serwerem odbywa się w formacie JSON z kodowaniem
+UTF-8, z wykorzystaniem nagłówka \texttt{Content-Type: application/json}. Taki wybór
+wynika z niewielkiego narzutu danych, czytelności formatu dla człowieka oraz natywnego
+wsparcia serializacji zarówno po stronie serwera, jak i aplikacji mobilnej. W
+przesyłanych obiektach JSON zachowano spójną konwencję nazewnictwa pól
+\texttt{snake\_case}. Interfejs wykorzystuje standardowe metody protokołu HTTP zgodnie
+z ich semantyką:
+\begin{itemize}
+    \item \texttt{GET} - odczyt danych,
+    \item \texttt{POST} - tworzenie zasobów i akcje,
+    \item \texttt{PUT} - aktualizacja,
+    \item \texttt{DELETE} - usuwanie.
+\end{itemize}
+
+W tabeli~\ref{tab:http-codes} zestawiono kody odpowiedzi HTTP wykorzystywane przez
+serwer do sygnalizowania statusu przetwarzania żądań.
+\begin{table}[H]
+    \centering
+    \renewcommand{\arraystretch}{1.8}
+    \setlength{\tabcolsep}{10pt}
+    \begin{tabular}{|l|l|}
+        \hline
+        \textbf{Kod HTTP} & \textbf{Znaczenie w systemie} \\ \hline
+        \texttt{200 OK} & Poprawne przetworzenie żądania. \\ \hline
+        \texttt{307 Temporary Redirect} & Przekierowanie żądania. \\ \hline
+        \texttt{400 Bad Request} & Niepoprawne dane. \\ \hline
+        \texttt{401 Unauthorized} & Nieważny lub wygasły token. \\ \hline
+        \texttt{403 Forbidden} & Brak dostępu do zasobu. \\ \hline
+        \texttt{404 Not Found} & Nie znaleziono zasobu. \\ \hline
+        \texttt{405 Method Not Allowed} & Błędne użycie metody HTTP. \\ \hline
+        \texttt{409 Conflict} & E-mail już zarejestrowany. \\ \hline
+        \texttt{422 Unprocessable Entity} & Błąd walidacji danych wejściowych. \\ \hline
+        \texttt{500 Internal Server Error} & Inny, nieobsłużony wyjątek. \\ \hline
+    \end{tabular}
+    \caption{Kody odpowiedzi HTTP wykorzystywane w kontrakcie API.}
+    \label{tab:http-codes}
+\end{table}
+
+Po poprawnym zalogowaniu lub zarejestrowaniu serwer wydaje token JWT (ang.
+\textit{JSON Web Token}), który jest ważny 30 dni. Token jest przechowywany lokalnie na
+urządzeniu, co pozwala zachować bezstanowość po stronie serwera. Aplikacja kliencka
+dołącza token do kolejnych żądań w nagłówku \texttt{Authorization: Bearer <token>}.
+Aplikacja wykrywa wygaśnięcie sesji w momencie, gdy serwer odrzuci żądanie chronione
+kodem \texttt{401}. Wtedy usuwa token i przenosi użytkownika na ekran logowania w celu
+pobrania nowego tokenu z serwera.
 
 \section{Warstwa serwerowa}
 % TODO: krótkie wprowadzenie do warstwy serwerowej
@@ -1002,18 +1101,23 @@ UI, ViewModel, Repository, API, zarządanie stanami
 reużywalne komponenty
 
 \subsection{Obsługa komunikacji i błędów}
-ładowanie danych, brak sieci, błędy serwera
+ładowanie danych, brak sieci, błędy serwera, przechowywanie tokenu
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \chapter{\ChapterTitleWorkOrganization}
 \label{sec:organizacja-pracy}
 
-% poniższą zawartość rodziału należy usunąć z finalnej wersji pracy.
-\emph{Struktura zespołu (role poszczególnych osób), krótki opis i uzasadnienie przyjętej metodyki i/lub kolejności prac, planowane i zrealizowane etapy prac ze wskazaniem udziału poszczególnych członków zespołu, wykorzystane praktyki i narzędzia w zarządzaniu projektem.}
-
 \section{Struktura zespołu}
+Projekt był realizowany przez dwuosobowy zespół: \textbf{Kamil Obeidat}
+i \textbf{Mateusz Podmokły}. Zadania zostały podzielone pomiędzy członków zespołu
+w taki sposób, żeby umożliwić równoległą pracę nad kluczowymi częściami projektu.
+
 \subsection{Role poszczególnych osób}
-programista backend, front, tester, baza danych
+programista backend, frontend, tester, baza danych
+% \begin{description}[itemsep=12pt, topsep=12pt, parsep=0pt]
+%     \item[Kamil Obeidat]- a
+%     \item[Mateusz Podmokły]- a
+% \end{description}
 
 \subsection{Zakres odpowiedzialności}
 dokładniejszy podział zadań
