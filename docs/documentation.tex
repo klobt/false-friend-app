@@ -932,12 +932,12 @@ serwer do sygnalizowania statusu przetwarzania żądań.
 \end{table}
 
 Po poprawnym zalogowaniu lub zarejestrowaniu serwer wydaje token JWT (ang.
-\textit{JSON Web Token}), który jest ważny 30 dni. Token jest przechowywany lokalnie na
-urządzeniu, co pozwala zachować bezstanowość po stronie serwera. Aplikacja kliencka
-dołącza token do kolejnych żądań w nagłówku \texttt{Authorization: Bearer <token>}.
-Aplikacja wykrywa wygaśnięcie sesji w momencie, gdy serwer odrzuci żądanie chronione
-kodem \texttt{401}. Wtedy usuwa token i przenosi użytkownika na ekran logowania w celu
-pobrania nowego tokenu z serwera.
+\textit{JSON Web Token}), który jest ważny przez 30 dni. Token jest przechowywany
+lokalnie na urządzeniu, co pozwala zachować bezstanowość po stronie serwera. Aplikacja
+kliencka dołącza token do kolejnych żądań w nagłówku \texttt{Authorization:
+Bearer<token>}. Aplikacja wykrywa wygaśnięcie sesji w momencie, gdy serwer odrzuci
+żądanie chronione kodem \texttt{401}. Wtedy usuwa go i przenosi użytkownika na ekran
+logowania w celu pobrania nowego tokenu.
 
 \section{Warstwa serwerowa}
 % TODO: krótkie wprowadzenie do warstwy serwerowej
