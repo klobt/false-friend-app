@@ -943,19 +943,34 @@ logowania w celu pobrania nowego tokenu.
 % TODO: krótkie wprowadzenie do warstwy serwerowej
 
 \subsection{Wykorzystane technologie}
-% TODO: opis i uzasadnienie wyboru (FastAPI, SQLite, Pydantic, PyJWT, bcrypt)
+Serwer napisano w języku Python, w oparciu o framework \texttt{FastAPI}.
+Zależności projektu zestawiono na listingu~\ref{lst:requirements}.
+
 \begin{lstlisting}[language=Python,caption={Główne zależności serwera (\texttt{requirements.txt}).},label={lst:requirements}]
-fastapi==0.136.3
-uvicorn[standard]==0.48.0
-pydantic==2.13.4
-PyJWT==2.14.0
-bcrypt==5.0.0
-httpx==0.28.1
+	fastapi==0.136.3
+	uvicorn[standard]==0.48.0
+	pydantic==2.13.4
+	PyJWT==2.14.0
+	bcrypt==5.0.0
+	httpx==0.28.1
 \end{lstlisting}
 
+\texttt{FastAPI} to framework do budowy serwerów HTTP. Endpointy
+definiuje się jako zwykłe funkcje Pythona, a dane wejściowe i wyjściowe
+opisuje klasami \texttt{Pydantic}, które same sprawdzają typy. Dokumentację API
+framework generuje automatycznie. Aplikację uruchamia \texttt{uvicorn}.
+Tokeny JWT obsługuje \texttt{PyJWT}, hasła haszuje \texttt{bcrypt}, a
+\texttt{httpx} jest klientem HTTP.
+
+Dane przechowywane są w bazie \texttt{SQLite}. Cała baza to jeden plik,
+a dostęp do niej odbywa się przez moduł \texttt{sqlite3} z biblioteki
+standardowej, bez osobnego procesu serwera i bez ORM. Zapytania budowane są
+własnymi klasami DAO. Przed startem serwera należy zastosować migracje
+(listing~\ref{lst:run}).
+
 \begin{lstlisting}[caption={Uruchomienie serwera.},label={lst:run}]
-python migrate.py up
-uvicorn main:app --host 0.0.0.0 --port 8000
+	python migrate.py up
+	uvicorn main:app --host 0.0.0.0 --port 8000
 \end{lstlisting}
 
 \subsection{Model danych i walidacja}
@@ -987,41 +1002,77 @@ class ExerciseDao(Dao):
 \end{lstlisting}
 
 \subsection{Migracje bazy danych}
-% TODO: opis mechanizmu migracji up/down
+Schemat bazy zmieniał się w trakcie prac, dlatego każdą zmianę zapisano jako
+osobną migrację. Migracja ma unikalny klucz oraz skrypt SQL, a zastosowane
+dotąd klucze zapisywane są w tabeli \texttt{migrations}.
+
+Funkcja \texttt{migrate} (listing~\ref{lst:migrate}) porównuje klucze
+wszystkich migracji z tymi zapisanymi w tabeli i wykonuje brakujące, po kolei.
+Po każdej z nich dopisuje jej klucz. Dzięki temu to samo polecenie
+\texttt{python migrate.py up} można bezpiecznie uruchamiać wielokrotnie,
+zarówno na świeżej bazie, jak i na istniejącej.
+
 \begin{lstlisting}[language=Python,caption={Aplikowanie oczekujących migracji.},label={lst:migrate}]
-def migrate(migrations) -> bool:
-    ...
-    pending_migrations = [m for m in migrations if m['key'] not in current_migrations]
-    for migration in pending_migrations:
-        cursor.executescript(migration['up'])
-        cursor.execute("INSERT INTO migrations (key) VALUES (?)", (migration['key'],))
+	def migrate(migrations) -> bool:
+	...
+	pending_migrations = [m for m in migrations if m['key'] not in current_migrations]
+	for migration in pending_migrations:
+	cursor.executescript(migration['up'])
+	cursor.execute("INSERT INTO migrations (key) VALUES (?)", (migration['key'],))
 \end{lstlisting}
+
+Przykładową migrację przedstawiono na listingu~\ref{lst:migration-cards}.
+Tworzy ona tabelę kart, czyli stanu nauki danego użytkownika dla danego
+ćwiczenia. Klucz główny składa się z pary \texttt{user\_id} i
+\texttt{exercise\_id}. Klucz obcy z opcją \texttt{ON DELETE RESTRICT}
+uniemożliwia usunięcie ćwiczenia, dla którego istnieją karty. Domyślna wartość
+\texttt{box\_id} to 201, czyli pudełko \texttt{new} opisane w następnej
+sekcji.
 
 \begin{lstlisting}[language=SQL,caption={Migracja tworząca tabelę kart.},label={lst:migration-cards}]
-CREATE TABLE "cards" (
-    "user_id" INTEGER DEFAULT 1,
-    "exercise_id" INTEGER,
-    "box_id" INTEGER DEFAULT 201,
-    "review_at" TIMESTAMP,
-    PRIMARY KEY ("user_id", "exercise_id"),
-    FOREIGN KEY ("exercise_id") REFERENCES "exercises" ("id") ON DELETE RESTRICT
-);
+	CREATE TABLE "cards" (
+	"user_id" INTEGER DEFAULT 1,
+	"exercise_id" INTEGER,
+	"box_id" INTEGER DEFAULT 201,
+	"review_at" TIMESTAMP,
+	PRIMARY KEY ("user_id", "exercise_id"),
+	FOREIGN KEY ("exercise_id") REFERENCES "exercises" ("id") ON DELETE RESTRICT
+	);
 \end{lstlisting}
+
 
 \subsection{Algorytm powtórek}
-% TODO: opis systemu pudełek (Leitner) i interwałów
+Zamiast algorytmów SM-2 czy FSRS, wspomnianych w rozdziale~1, zaimplementowano
+system pudełek Leitnera. Jest prostszy, a jego zachowanie łatwo przewidzieć
+i przetestować.
+
+Każda karta znajduje się w jednym z czterech pudełek, z których każde ma
+przypisany interwał powtórki w dniach (listing~\ref{lst:boxes}). Nowa karta
+trafia do pudełka \texttt{new} (1 dzień), kolejne to \texttt{hard}
+(2 dni), \texttt{easy} (7 dni) i \texttt{mature} (30 dni).
+
 \begin{lstlisting}[language=SQL,caption={Pudełka i interwały powtórek (w dniach).},label={lst:boxes}]
-INSERT INTO "enums" ("id", "class_id", "value", "data")
-VALUES (201, 2, 'new', '1'), (202, 2, 'hard', '2'),
-       (203, 2, 'easy', '7'), (204, 2, 'mature', '30');
+	INSERT INTO "enums" ("id", "class_id", "value", "data")
+	VALUES (201, 2, 'new', '1'), (202, 2, 'hard', '2'),
+	(203, 2, 'easy', '7'), (204, 2, 'mature', '30');
 \end{lstlisting}
 
+Po zakończeniu sesji serwer przenosi każdą kartę do innego pudełka
+(listing~\ref{lst:resolve}). Poprawna odpowiedź przesuwa kartę o jedno pudełko
+dalej, z tym że karta z ostatniego pudełka w nim zostaje. Błędna odpowiedź
+cofa kartę do pudełka \texttt{new}, niezależnie od tego, jak daleko zaszła.
+Termin następnej powtórki wynika z interwału nowego pudełka i zapisywany jest
+w polu \texttt{review\_at} tabeli \texttt{cards}.
+
 \begin{lstlisting}[language=Python,caption={Przeniesienie karty do innego pudełka po odpowiedzi.},label={lst:resolve}]
-if results[card['exercise_id']]:
-    box_id = box_ids[min(current_idx + 1, len(box_ids) - 1)]
-else:
-    box_id = box_ids[0]
+	if results[card['exercise_id']]:
+	box_id = box_ids[min(current_idx + 1, len(box_ids) - 1)]
+	else:
+	box_id = box_ids[0]
 \end{lstlisting}
+
+Endpoint \texttt{GET /sessions/next} zwraca karty, dla których termin
+powtórki już minął.
 
 \subsection{Uwierzytelnianie i autoryzacja}
 % TODO: opis JWT, haszowania haseł, zabezpieczenia endpointów
