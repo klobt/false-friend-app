@@ -28,6 +28,7 @@
 \usepackage[svgnames]{xcolor}
 \usepackage{inconsolata}
 \usepackage{float}
+\usepackage{enumitem}
 
 \usepackage{csquotes}
 \DeclareQuoteStyle[quotes]{polish}
@@ -740,48 +741,34 @@ na bardziej ukierunkowaną naukę.
 \end{itemize}
 
 \section{Makiety UI}
-Następujące makiety przedstawiają widoki, które będą w finalnej aplikacji
+Przed rozpoczęciem implementacji przygotowano makiety głównych widoków
+aplikacji. Rysunek~\ref{fig:model-navigation} przedstawia ekrany
+nawigacyjne: menu główne z dziennym celem i wyborem ćwiczenia (US-03),
+podsumowanie wyświetlane po zakończeniu sesji (US-02) oraz ustawienia
+konta, w których użytkownik zmienia awatar i nazwę (US-04, US-06).
+Rysunek~\ref{fig:model-exercises} pokazuje trzy typy ćwiczeń realizujące
+US-01, uszeregowane według rosnącego poziomu trudności: wybór tłumaczenia,
+wybór definicji oraz łączenie słów w pary.
 
-\begin{figure}
+\begin{figure}[htbp]
     \centering
-    \includegraphics[width=0.5\linewidth]{ffapp home.png}
-    \caption{Widok główny z zestawieniem postępów i statystyk, oraz łącz do ćwiczeń}
-    \label{fig:placeholder}
+    \subfigure[Menu główne]{\includegraphics[width=0.31\textwidth, trim=87 11 86 12, clip]{ffapp home.png}\label{fig:model-home}}
+    \hfill
+    \subfigure[Podsumowanie sesji]{\includegraphics[width=0.31\textwidth, trim=87 11 86 12, clip]{ffapp results.png}\label{fig:model-results}}
+    \hfill
+    \subfigure[Ustawienia konta]{\includegraphics[width=0.31\textwidth, trim=87 11 86 12, clip]{ffapp settings.png}\label{fig:model-settings}}
+    \caption{Makiety ekranów nawigacyjnych aplikacji.}
+    \label{fig:model-navigation}
 \end{figure}
-
-\begin{figure}
+\begin{figure}[htbp]
     \centering
-    \includegraphics[width=0.5\linewidth]{ffapp ex1.png}
-    \caption{Ćwiczenie, tłumaczenie słowwa}
-    \label{fig:placeholder}
-\end{figure}
-
-\begin{figure}
-    \centering
-    \includegraphics[width=0.5\linewidth]{ffapp ex2.png}
-    \caption{Ćwiczenie, podanie definicji słowa}
-    \label{fig:placeholder}
-\end{figure}
-
-\begin{figure}
-    \centering
-    \includegraphics[width=0.5\linewidth]{ffapp ex3.png}
-    \caption{Ćwiczenie, połączenie słów w pary}
-    \label{fig:placeholder}
-\end{figure}
-
-\begin{figure}
-    \centering
-    \includegraphics[width=0.5\linewidth]{ffapp results.png}
-    \caption{Wyniki sesji ćwiczeń}
-    \label{fig:placeholder}
-\end{figure}
-
-\begin{figure}
-    \centering
-    \includegraphics[width=0.5\linewidth]{ffapp settings.png}
-    \caption{Ustawienia użytkownika, gdzie można ustawić swój awatar}
-    \label{fig:placeholder}
+    \subfigure[Wybór tłumaczenia]{\includegraphics[width=0.31\textwidth, trim=87 11 86 12, clip]{ffapp ex1.png}\label{fig:model-ex1}}
+    \hfill
+    \subfigure[Wybór definicji]{\includegraphics[width=0.31\textwidth, trim=87 11 86 12, clip]{ffapp ex2.png}\label{fig:model-ex2}}
+    \hfill
+    \subfigure[Łączenie w pary]{\includegraphics[width=0.31\textwidth, trim=87 11 86 12, clip]{ffapp ex3.png}\label{fig:model-ex3}}
+    \caption{Makiety trzech typów ćwiczeń.}
+    \label{fig:model-exercises}
 \end{figure}
 
 \FloatBarrier
@@ -1164,11 +1151,11 @@ i \textbf{Mateusz Podmokły}. Zadania zostały podzielone pomiędzy członków z
 w taki sposób, żeby umożliwić równoległą pracę nad kluczowymi częściami projektu.
 
 \subsection{Role poszczególnych osób}
-programista backend, frontend, tester, baza danych
-% \begin{description}[itemsep=12pt, topsep=12pt, parsep=0pt]
-%     \item[Kamil Obeidat]- a
-%     \item[Mateusz Podmokły]- a
-% \end{description}
+% tester, baza danych
+\begin{description}[itemsep=12pt, topsep=12pt, parsep=0pt]
+    \item[Kamil Obeidat]- Programista backend / DevOps
+    \item[Mateusz Podmokły]- Programista frontend / Tester
+\end{description}
 
 \subsection{Zakres odpowiedzialności}
 dokładniejszy podział zadań
@@ -1195,6 +1182,7 @@ review
 Discord, zadania, commity, planningi, scrum
 
 \subsection{Wykorzystanie AI}
+narzędzia AI w projekcie
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \chapter{\ChapterTitleResults}
