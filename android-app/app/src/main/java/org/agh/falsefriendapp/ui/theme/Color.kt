@@ -2,32 +2,32 @@ package org.agh.falsefriendapp.ui.theme
 
 import androidx.compose.ui.graphics.Color
 
-val Primary = Color(0xFFE84393)
-val PrimaryContainer = Color(0xFFFFD6E8)
-val Secondary = Color(0xFF9B72CF)
-val OnSecondary = Color(0xFF2D1745)
+val Primary = Color(0xFFE65100)
+val PrimaryContainer = Color(0xFFFFDCC2)
+val Secondary = Color(0xFF1497A8)
+val OnSecondary = Color(0xFF04282D)
 
-val Background = Color(0xFFFFF7FA)
+val Background = Color(0xFFFFF8F3)
 val Surface = Color(0xFFFFFFFF)
-val SurfaceVariant = Color(0xFFF5E6EE)
+val SurfaceVariant = Color(0xFFF9E8DC)
 
 val OnPrimary = Color.White
-val OnPrimaryContainer = Color(0xFF65143B)
-val OnSurface = Color(0xFF30212B)
-val OnSurfaceVariant = Color(0xFF806C79)
+val OnPrimaryContainer = Color(0xFF6B2A05)
+val OnSurface = Color(0xFF2E1F17)
+val OnSurfaceVariant = Color(0xFF7D6355)
 
-val Outline = Color(0xFFE8D4DF)
+val Outline = Color(0xFFF0DACA)
 val Success = Color(0xFF269E78)
 val Warning = Color(0xFFE99A36)
-val Error = Color(0xFFD94365)
+val Error = Color(0xFFD92D4C)
 val OnError = Color.White
 
-val InverseSurface = Color(0xFF382333)
-val InverseOnSurface = Color(0xFFFFF0F6)
-val InversePrimary = Color(0xFFFF9AC5)
+val InverseSurface = Color(0xFF3A2A20)
+val InverseOnSurface = Color(0xFFFFF1E8)
+val InversePrimary = Color(0xFFFFB68A)
 
-val TranslationForeground = Color(0xFFD63384)
-val TranslationBackground = Color(0xFFFFE0EF)
+val TranslationForeground = Color(0xFFD9480F)
+val TranslationBackground = Color(0xFFFFE3D1)
 
 val DefinitionForeground = Color(0xFF8050B5)
 val DefinitionBackground = Color(0xFFEDE1FA)
@@ -36,31 +36,31 @@ val MatchForeground = Color(0xFF168F83)
 val MatchBackground = Color(0xFFD6F5ED)
 
 
-val PrimaryDark = Color(0xFFFF8FBC)
-val PrimaryContainerDark = Color(0xFF71304F)
+val PrimaryDark = Color(0xFFFF9A57)
+val PrimaryContainerDark = Color(0xFF7A3412)
 
-val SecondaryDark = Color(0xFFC3A0F2)
-val OnSecondaryDark = Color(0xFF321B4D)
+val SecondaryDark = Color(0xFF6FD3E0)
+val OnSecondaryDark = Color(0xFF00363D)
 
-val BackgroundDark = Color(0xFF1D1420)
-val SurfaceDark = Color(0xFF2A1D2D)
-val SurfaceVariantDark = Color(0xFF423044)
+val BackgroundDark = Color(0xFF1C1410)
+val SurfaceDark = Color(0xFF2A1E17)
+val SurfaceVariantDark = Color(0xFF433026)
 
-val OnPrimaryDark = Color(0xFF4A1530)
-val OnPrimaryContainerDark = Color(0xFFFFE0EF)
-val OnSurfaceDark = Color(0xFFFFEDF5)
-val OnSurfaceVariantDark = Color(0xFFD0B9CA)
+val OnPrimaryDark = Color(0xFF4A1F00)
+val OnPrimaryContainerDark = Color(0xFFFFE0CC)
+val OnSurfaceDark = Color(0xFFFFF0E6)
+val OnSurfaceVariantDark = Color(0xFFD6BBA9)
 
-val OutlineDark = Color(0xFF594357)
-val ErrorDark = Color(0xFFFF8A9E)
-val OnErrorDark = Color(0xFF570D24)
+val OutlineDark = Color(0xFF5E4536)
+val ErrorDark = Color(0xFFFF8A8A)
+val OnErrorDark = Color(0xFF5C0A15)
 
-val InverseSurfaceDark = Color(0xFFFFEDF5)
-val InverseOnSurfaceDark = Color(0xFF30212B)
-val InversePrimaryDark = Color(0xFFE84393)
+val InverseSurfaceDark = Color(0xFFFFF0E6)
+val InverseOnSurfaceDark = Color(0xFF2E1F17)
+val InversePrimaryDark = Color(0xFFE65100)
 
-val TranslationForegroundDark = Color(0xFFFF91BF)
-val TranslationBackgroundDark = Color(0xFF54263F)
+val TranslationForegroundDark = Color(0xFFFFA270)
+val TranslationBackgroundDark = Color(0xFF5A2B12)
 
 val DefinitionForegroundDark = Color(0xFFC5A0F5)
 val DefinitionBackgroundDark = Color(0xFF3F2B59)
