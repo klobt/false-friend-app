@@ -19,10 +19,12 @@
 ### Zmieniono
 - Nowa kolorystyka aplikacji w jasnym i ciemnym motywie.
 - Szary płomień serii dni, gdy seria nie trwa.
+- Wykresy i podsumowanie statystyk obejmują ostatnie 14 dni zamiast 30.
 
 ### Naprawiono
 - Szybkie podwójne kliknięcie nie zalicza już odpowiedzi na kolejne pytanie.
 - Komunikat "Nieprawidłowy e-mail lub hasło" przy błędnym haśle zamiast ogólnego błędu.
+- Skrócona z wielokropkiem pierwsza data na osi wykresów statystyk.
 
 ## [0.6.0] - 2026-11-21
 ### Dodano
