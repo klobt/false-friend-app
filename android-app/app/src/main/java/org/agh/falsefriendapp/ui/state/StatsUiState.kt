@@ -6,7 +6,7 @@ import org.agh.falsefriendapp.data.model.TypeAccuracy
 import java.time.LocalDate
 import kotlin.math.roundToInt
 
-const val STATS_DAYS = 30
+const val STATS_DAYS = 14
 
 data class StatsUiState(
     val isLoading: Boolean = false,

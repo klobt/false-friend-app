@@ -27,7 +27,7 @@ import java.time.LocalDate
 import java.time.ZoneId
 
 private val TODAY = LocalDate.of(2026, 12, 3)
-private val FROM = TODAY.minusDays(29)
+private val FROM = TODAY.minusDays(13)
 private val WARSAW = ZoneId.of("Europe/Warsaw")
 
 class StatsRepositoryTest {
@@ -106,7 +106,7 @@ class StatsRepositoryTest {
     @Test
     fun `fetches all pages when the whole history is in range`() = runBlocking {
         val sessions = (1..250).map { id ->
-            session(id, noonUtc(FROM.plusDays(id % 30L)), correct = 1, answers = 1)
+            session(id, noonUtc(FROM.plusDays(id % 14L)), correct = 1, answers = 1)
         }
         val api = FakeExerciseApi(sessions)
 

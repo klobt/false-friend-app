@@ -47,6 +47,7 @@ import com.patrykandpatrick.vico.compose.cartesian.data.CartesianValueFormatter
 import com.patrykandpatrick.vico.compose.cartesian.data.ColumnCartesianLayerModel
 import com.patrykandpatrick.vico.compose.cartesian.data.LineCartesianLayerModel
 import com.patrykandpatrick.vico.compose.cartesian.layer.CartesianLayer
+import com.patrykandpatrick.vico.compose.cartesian.layer.CartesianLayerPadding
 import com.patrykandpatrick.vico.compose.cartesian.layer.ColumnCartesianLayer
 import com.patrykandpatrick.vico.compose.cartesian.layer.LineCartesianLayer
 import com.patrykandpatrick.vico.compose.cartesian.layer.rememberColumnCartesianLayer
@@ -65,6 +66,7 @@ import com.patrykandpatrick.vico.compose.common.component.TextComponent
 import com.patrykandpatrick.vico.compose.common.component.rememberLineComponent
 import com.patrykandpatrick.vico.compose.common.component.rememberShapeComponent
 import com.patrykandpatrick.vico.compose.common.component.rememberTextComponent
+import com.patrykandpatrick.vico.compose.common.data.ExtraStore
 import com.patrykandpatrick.vico.compose.m3.common.rememberM3VicoTheme
 import org.agh.falsefriendapp.data.model.DailyAccuracy
 import org.agh.falsefriendapp.data.model.ExerciseType
@@ -91,6 +93,10 @@ private const val LAST_DAY = STATS_DAYS - 1.0
 private const val PERCENT_STEP = 25.0
 private const val MAX_PERCENT = 100.0
 private const val MAX_ANSWER_STEPS = 5
+
+private val DayChartPadding: (ExtraStore) -> CartesianLayerPadding = {
+    CartesianLayerPadding(scalableStart = 8.dp)
+}
 
 @Composable
 fun StatsScreen(
@@ -235,7 +241,7 @@ private fun ActivityChart(daysByIndex: Map<Int, DailyAccuracy>, firstDay: LocalD
 
     val column = rememberLineComponent(
         fill = Fill(MaterialTheme.colorScheme.secondary),
-        thickness = 6.dp,
+        thickness = 12.dp,
         shape = RoundedCornerShape(topStart = 3.dp, topEnd = 3.dp)
     )
 
@@ -312,6 +318,7 @@ private fun rememberDayChart(
         ),
         marker = marker,
         markerController = CartesianMarkerController.rememberToggleOnTap(),
+        layerPadding = DayChartPadding,
         getXStep = { _, _, _ -> 1.0 }
     )
 }
@@ -508,7 +515,7 @@ private fun previewDays(): List<DailyAccuracy> {
         11 to (19 to 24), 7 to (22 to 25), 4 to (27 to 30), 2 to (18 to 20),
         0 to (24 to 26)
     )
-    return results.map { (daysAgo, score) ->
+    return results.filter { (daysAgo, _) -> daysAgo < STATS_DAYS }.map { (daysAgo, score) ->
         DailyAccuracy(
             date = PREVIEW_TODAY.minusDays(daysAgo.toLong()),
             sessions = if (score.second > 20) 2 else 1,
