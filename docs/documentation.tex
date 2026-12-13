@@ -25,7 +25,7 @@
     allcolors=black
 }
 
-\usepackage[svgnames]{xcolor}
+\usepackage[table, svgnames]{xcolor}
 \usepackage{inconsolata}
 \usepackage{float}
 \usepackage{enumitem}
@@ -424,21 +424,12 @@ może:
     \item dodać lub usunąć znajomego.
 \end{itemize}
 
-% Miejsce na diagram aktorów / przegląd przypadków użycia — makieta
-% dostarczona przez autorów w formie obrazka.
-% \begin{figure}[h!]
-%     \centering
-%     \includegraphics[width=0.8\textwidth]{aktorzy.png}
-%     \caption{Diagram przypadków użycia.}
-%     \label{fig:aktorzy-diagram}
-% \end{figure}
-
 \section{Zestawienie wymagań funkcjonalnych}
 Tabela~\ref{tab:moscow} przedstawia zestawienie wymagań funkcjonalnych
 w formie historyjek użytkownika, sklasyfikowanych metodą \textbf{MoSCoW}
 oraz przypisanych do odpowiedzialnego za nie aktora.
 
-\begin{table}[h!]
+\begin{table}[H]
 \centering
 \caption{Zestawienie wymagań funkcjonalnych (MoSCoW).}
 \label{tab:moscow}
@@ -807,8 +798,6 @@ Metoda i ścieżka & Opis & Autoryzacja \\
 Dane użytkownika, zwracane i przetwarzane przez API, obejmują co najmniej:
 identyfikator (ID), nazwę (nick), awatar oraz historię wyników.
 
-\FloatBarrier
-
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \chapter{\ChapterTitleRealizationAspects}
 \label{sec:wybrane-aspekty-realizacji}
@@ -900,6 +889,8 @@ serwer do sygnalizowania statusu przetwarzania żądań.
     \centering
     \renewcommand{\arraystretch}{1.8}
     \setlength{\tabcolsep}{10pt}
+    \caption{Kody odpowiedzi HTTP wykorzystywane w kontrakcie API.}
+    \label{tab:http-codes}
     \begin{tabular}{|l|l|}
         \hline
         \textbf{Kod HTTP} & \textbf{Znaczenie w systemie} \\ \hline
@@ -914,8 +905,6 @@ serwer do sygnalizowania statusu przetwarzania żądań.
         \texttt{422 Unprocessable Entity} & Błąd walidacji danych wejściowych. \\ \hline
         \texttt{500 Internal Server Error} & Inny, nieobsłużony wyjątek. \\ \hline
     \end{tabular}
-    \caption{Kody odpowiedzi HTTP wykorzystywane w kontrakcie API.}
-    \label{tab:http-codes}
 \end{table}
 
 Po poprawnym zalogowaniu lub zarejestrowaniu serwer wydaje token JWT (ang.
@@ -1145,29 +1134,156 @@ reużywalne komponenty
 \chapter{\ChapterTitleWorkOrganization}
 \label{sec:organizacja-pracy}
 
+Realizacja projektu wymagała zaplanowania etapów prac, określenia ról
+poszczególnych osób oraz doboru odpowiednich metod wytwarzania oprogramowania.
+Na początku zaplanowaliśmy etapy projektu w określonej kolejności, jednak
+w trakcie prac nad systemem niektórych z nich nie udało się zrealizować.
+W niniejszym rozdziale przedstawiono strukturę zespołu, opis zastosowanych metod,
+etapy ukończone, niezrealizowane i zaplanowane, a także narzędzia przydatne
+w zarządzaniu projektem.
+
 \section{Struktura zespołu}
-Projekt był realizowany przez dwuosobowy zespół: \textbf{Kamil Obeidat}
-i \textbf{Mateusz Podmokły}. Zadania zostały podzielone pomiędzy członków zespołu
-w taki sposób, żeby umożliwić równoległą pracę nad kluczowymi częściami projektu.
+Projekt był realizowany przez dwuosobowy zespół, w skład którego weszli:
+\textbf{Kamil Obeidat} i \textbf{Mateusz Podmokły}. Zadania zostały podzielone
+pomiędzy członków zespołu w taki sposób, żeby umożliwić równoległą pracę nad
+kluczowymi elementami projektu. Obaj członkowie zespołu pełnili funkcje
+programistów, przy czym zakres prac wynikał z posiadanych specjalizacji,
+przydzielonych zadań oraz odpowiedzialności za poszczególne moduły. Taka struktura
+zespołu, ze względu na jego niewielką liczebność, pozwoliła na sprawne zarządzanie
+projektem oraz efektywne tworzenie systemu.
 
 \subsection{Role poszczególnych osób}
-% tester, baza danych
 \begin{description}[itemsep=12pt, topsep=12pt, parsep=0pt]
-    \item[Kamil Obeidat]- Programista backend / DevOps
-    \item[Mateusz Podmokły]- Programista frontend / Tester
+    \item[Kamil Obeidat]- Programista backend / DevOps / Analityk
+    \item[Mateusz Podmokły]- Programista frontend / Tester / Analityk
 \end{description}
 
 \subsection{Zakres odpowiedzialności}
-dokładniejszy podział zadań
+Podział obowiązków przedstawiono w tabeli~\ref{tab:roles-description}.
 
-\section{Metodologia i kolejność prac}
-\subsection{Przyjęty model pracy}
-SCRUM, sprinty, przygotowanie wymagań, zadania, GitHub, code review, testy,
-wersjonowanie
+\begin{table}[ht]
+    \renewcommand{\arraystretch}{2}
+    \setlength{\tabcolsep}{16pt}
+    \centering
+    \caption{Role i obowiązki w projekcie.}
+    \label{tab:roles-description}
+    \begin{tabular}{|l|>{\raggedright\arraybackslash}m{7cm}|}
+        \hline
+        \rowcolor{gray!20}
+        \multicolumn{1}{|c|}{\textbf{Członek zespołu}} &
+        \multicolumn{1}{c|}{\textbf{Obowiązki}} \\
+        \hline
+        
+        Kamil Obeidat &
+        \begin{itemize}[left=0pt, topsep=10pt, itemsep=6pt, parsep=0pt, after=\vspace{6pt}]
+            \item analiza wymagań,
+            \item implementacja algorytmu powtórek SRS,
+            \item implementacja serwera API,
+            \item projekt i konfiguracja bazy danych,
+            \item wdrożenie środowiska produkcyjnego,
+            \item dokumentacja
+        \end{itemize} \\
+        \hline
+        Mateusz Podmokły &
+        \begin{itemize}[left=0pt, topsep=10pt, itemsep=6pt, parsep=0pt, after=\vspace{6pt}]
+            \item analiza wymagań,
+            \item koordynacja architektury systemu,
+            \item implementacja aplikacji mobilnej Android,
+            \item integracja aplikacji z API serwera,
+            \item testy aplikacji,
+            \item dokumentacja
+        \end{itemize} \\
+        \hline
+    \end{tabular}
+\end{table}
 
-\subsection{Kolejność prac}
-przygotowanie wymagań i projektu, rozwój funkcjonalności aplikacji po kolei,
-integracja z serwerem, opisany każdy punkt szczegółowo
+\FloatBarrier
+
+\section{Przyjęty model pracy}
+Realizacja projektu została oparta na iteracyjno-przyrostowym modelu wytwarzania
+oprogramowania, inspirowanym metodyką Scrum oraz wspieranym tablicą zadań typu
+Kanban. Takie podejście pozwoliło na stopniowe dostarczanie kolejnych
+funkcjonalności systemu, szybką weryfikację przyjętych założeń architektonicznych
+oraz bieżące reagowanie na pojawiające się problemy techniczne.
+
+Prace podzielono na regularne, miesięczne iteracje (sprinty). Każdy cykl
+rozpoczynał się od przeglądu listy wymagań, dekompozycji większych funkcjonalności
+na mniejsze, atomowe zadania techniczne oraz ustalenia priorytetów na najbliższy
+okres. Na zakończenie każdej iteracji dokonywano przeglądu zaimplementowanych
+zmian, weryfikowano stabilność integracji pomiędzy aplikacją mobilną a serwerem
+oraz aktualizowano plan dalszych prac.
+
+Rozwój serwera i aplikacją mobilnej prowadzono równolegle, zgodnie z podziałem
+obowiązków przedstawionym w tabeli~\ref{tab:roles-description}. Funkcjonalności
+wymagające obu warstw dzielono na osobne zadania dla serwera i dla aplikacji.
+Punktem wspólnym była specyfikacja interfejsu API, po ustaleniu endpointów
+i formatu danych każda ze stron mogła pracować niezależnie.
+
+Do zarządzania kodem źródłowym i przepływem zadań wykorzystano system kontroli
+wersji Git oraz platformę GitHub:
+\begin{itemize}
+    \item \textbf{Zarządzanie zadaniami} - wszystkie wymagania, błędy oraz zadania
+        techniczne rejestrowano w formie zadań (\textit{Issues}) i śledzono na
+        tablicy projektu z podziałem na statusy (np. \textit{Todo}, \textit{Doing},
+        \textit{Done}).
+    \item \textbf{Strategia pracy z repozytorium} - rozwój oprogramowania
+        prowadzono w oparciu o podział na trzy typy gałęzi:
+        \begin{itemize}
+            \item \texttt{master} - główna gałąź produkcyjna zawierająca wyłącznie
+                stabilny i przetestowany kod. Stanowiła ona źródło do wydawania
+                kolejnych wersji systemu oraz wdrażania aplikacji serwerowej na
+                środowisko produkcyjne.
+            \item \texttt{develop} - główna gałąź integracyjna, do której scalano
+                ukończone zadania po pozytywnym przejściu przeglądu kodu
+                (\textit{code review}).
+            \item \texttt{T<numer>} (np. \texttt{T123}) - krótkotrwałe gałęzie
+                robocze tworzone od gałęzi \texttt{develop} dla pojedynczych zadań.
+                Powiązanie nazwy gałęzi z identyfikatorem zadania na tablicy
+                ułatwiało identyfikowalność zmian w kodzie.
+        \end{itemize}
+    \item \textbf{Przegląd kodu (\textit{code review})} - integracja zmian do głównej
+        gałęzi odbywała się za pośrednictwem mechanizmu \textit{Pull Request}.
+        Zmiany podlegały wzajemnej weryfikacji przez drugiego członka zespołu
+        pod kątem poprawności logicznej, czytelności oraz zgodności z założeniami
+        projektu.
+    \item \textbf{Testowanie i wersjonowanie} - warunek uznania zadania za ukończone
+        stanowiło pozytywne przejście testów (weryfikacja zapytań API oraz testy
+        funkcjonalne aplikacji mobilnej). Kolejne stabilne przyrosty systemu oznaczano
+        znacznikami wersji w repozytorium zgodnie ze schematem wersjonowania
+        semantycznego: \texttt{MAJOR.MINOR.PATCH}. Znaczenie poszczególnych części
+        wersjonowania w naszym projekcie:
+        \begin{itemize}
+            \item \texttt{MAJOR} - istotne zmiany architektoniczne. Ze względu
+                na rozwojowy charakter projektu, składowa \texttt{MAJOR} przyjmowała
+                stałą wartość \texttt{0}, np. \texttt{0.x.y}, co oznacza wydania
+                poprzedzające pierwszą stabilną wersję systemu, np. \texttt{1.0.0}.
+            \item \texttt{MINOR} - dodanie nowych funkcjonalności.
+            \item \texttt{PATCH} - poprawki wykrytych błędów i drobne usprawnienia.
+        \end{itemize}
+\end{itemize}
+
+\section{Kolejność prac}
+\subsubsection{Analiza i projekt systemu}
+% Pierwszy etap miał na celu określenie jaki system powstanie oraz w jaki sposób
+% zostanie zbudowany. Na podstawie analizy zjawiska fałszywych przyjaciół i przeglądu
+% istniejących rozwiązań sformułowano wizję produktu, a następnie wymagania oraz
+% makiety interfejsu. Wybrano architekturę klient-serwer, a także ustalono podział
+% prac na obie warstwy, umożliwiający ich równoległą implementację.
+
+\subsubsection{Prototyp i pierwsza integracja}
+% Drugi etap miał na celu uzyskanie działającego szkieletu systemu. Po
+% stronie serwera uruchomiono API połączone z bazą danych i udostępniono pobieranie
+% ćwiczeń, a w aplikacji mobilnej powstały dwa pierwsze rodzaje ćwiczeń
+% oraz ekran podsumowania. Ekrany budowano początkowo na danych zapisanych
+% w aplikacji, a po udostępnieniu endpointu połączono je z serwerem, co zakończyło
+% się wydaniem pierwszej wersji aplikacji.
+
+\subsubsection{Sesje nauki i algorytm powtórek}
+\subsubsection{Rozbudowa ćwiczeń i interfejsu}
+\subsubsection{Konta użytkowników i funkcje społecznościowe}
+\subsubsection{Wdrożenie produkcyjne}
+\subsubsection{Statystyki, personalizacja i dopracowanie UX}
+\subsubsection{Stabilizacja, testy i dokumentacja}
 
 \section{Etapy projektu}
 każdy podetap z datą ukończenia i procentowym udziałem poszczególnych członków

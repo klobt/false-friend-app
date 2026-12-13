@@ -1,6 +1,9 @@
 %%%%%% -*- Coding: utf-8-unix; Mode: latex
 
-%This template was designed for the final projects of second-cycle studies in Computer Science at Faculty of Computer Science, Electronics and Telecommunications at AGH University of Science and Technology
+% This template was designed for the final projects of second-cycle
+% studies in Computer Science at Faculty of Computer Science,
+% Electronics and Telecommunications at AGH University of Science
+% and Technology
 
 % Version: 4.0
 % Version date: 2023.02.18
