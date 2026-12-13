@@ -2,34 +2,10 @@
 
 \documentclass[polish]{aghengthesis}
 
-\usepackage{tgtermes}
-\usepackage[T1]{fontenc}
 \usepackage{polski}
-\usepackage[utf8]{inputenc}
-\usepackage{url}
-\usepackage{subfigure}
-\usepackage{tabularx}
-\usepackage{ragged2e}
-\usepackage{booktabs}
-\usepackage{multirow}
-\usepackage{grffile}
-\usepackage{indentfirst}
-\usepackage{caption}
-\usepackage{listings}
-\usepackage[ruled,linesnumbered,lined]{algorithm2e}
-\usepackage[bookmarks=false]{hyperref}
-\usepackage{placeins}
-
-\hypersetup{
-    colorlinks=true,
-    allcolors=black
-}
-
-\usepackage[svgnames]{xcolor}
+\usepackage{tgtermes}
 \usepackage{inconsolata}
-\usepackage{float}
-\usepackage{enumitem}
-
+\usepackage{indentfirst}
 \usepackage{csquotes}
 \DeclareQuoteStyle[quotes]{polish}
   {\quotedblbase}
@@ -39,8 +15,21 @@
   {\fixligatures\textquoteright}
 \DeclareQuoteAlias[quotes]{polish}{polish}
 
-\usepackage[nottoc]{tocbibind}
+\usepackage[table, svgnames]{xcolor}
 
+\usepackage{tabularx}
+\usepackage{booktabs}
+
+\usepackage{subfigure}
+\usepackage{caption}
+\usepackage{float}
+\usepackage{placeins}
+
+\usepackage{enumitem}
+\usepackage{listings}
+\usepackage[ruled,linesnumbered,lined]{algorithm2e}
+
+\usepackage[nottoc]{tocbibind}
 \usepackage[
 style=numeric,
 sorting=nyt,
@@ -55,6 +44,12 @@ abbreviate=true,
 defernumbers=false,
 backend=biber]{biblatex}
 \addbibresource{references.bib}
+
+\usepackage[bookmarks=false]{hyperref}
+\hypersetup{
+    colorlinks=true,
+    allcolors=black
+}
 
 \lstset{
     %language=Python, %% PHP, C, Java, etc.
@@ -107,17 +102,13 @@ backend=biber]{biblatex}
 \captionsetup[table]{skip=5pt,position=top}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\author{Jan Kowalski, Jan Malinowski, Wojciech Kowalski}
+\author{Kamil Obeidat, Mateusz Podmokły}
 
 \titlePL{Społecznościowy system wspomagający zarządzanie odtwarzaniem muzyki w obiektach usługowych i użyteczności publicznej}
 \titleEN{A community system supporting the management of music playback in service and public facilities}
-
 \fieldofstudy{Informatyka}
-
-%\typeofstudies{Stacjonarne}
-
+% \typeofstudies{Stacjonarne}
 \supervisor{dr hab.\ inż.\ Krzysztof Iksiński, prof.\ AGH}
-
 \date{\the\year}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -424,21 +415,12 @@ może:
     \item dodać lub usunąć znajomego.
 \end{itemize}
 
-% Miejsce na diagram aktorów / przegląd przypadków użycia — makieta
-% dostarczona przez autorów w formie obrazka.
-% \begin{figure}[h!]
-%     \centering
-%     \includegraphics[width=0.8\textwidth]{aktorzy.png}
-%     \caption{Diagram przypadków użycia.}
-%     \label{fig:aktorzy-diagram}
-% \end{figure}
-
 \section{Zestawienie wymagań funkcjonalnych}
 Tabela~\ref{tab:moscow} przedstawia zestawienie wymagań funkcjonalnych
 w formie historyjek użytkownika, sklasyfikowanych metodą \textbf{MoSCoW}
 oraz przypisanych do odpowiedzialnego za nie aktora.
 
-\begin{table}[h!]
+\begin{table}[H]
 \centering
 \caption{Zestawienie wymagań funkcjonalnych (MoSCoW).}
 \label{tab:moscow}
@@ -715,27 +697,27 @@ na bardziej ukierunkowaną naukę.
 
 \section{Wymagania niefunkcjonalne}
 \begin{itemize}
-    \item \textbf{Responsywność} — czas odpowiedzi API dla typowych
+    \item \textbf{Responsywność} - czas odpowiedzi API dla typowych
     zapytań (pobranie zestawu zadań, zapis wyniku) nie powinien przekraczać
     300~ms dla 95\% zapytań w warunkach typowego obciążenia serwera.
-    \item \textbf{Intuicyjność interfejsu} — interfejs aplikacji powinien
+    \item \textbf{Intuicyjność interfejsu} - interfejs aplikacji powinien
     być zrozumiały dla nowego użytkownika bez konieczności korzystania
     z dodatkowej instrukcji, zgodnie z powszechnie przyjętymi wzorcami
     projektowania aplikacji mobilnych na system Android.
-    \item \textbf{Rozszerzalność} — architektura systemu powinna umożliwiać
+    \item \textbf{Rozszerzalność} - architektura systemu powinna umożliwiać
     dodanie nowej pary języków oraz nowego typu ćwiczenia bez konieczności
     przebudowy istniejących modułów.
-    \item \textbf{Wydajność} — aplikacja kliencka nie powinna powodować
+    \item \textbf{Wydajność} - aplikacja kliencka nie powinna powodować
     nadmiernego zużycia pamięci i procesora, tak aby zachować płynność
     działania na urządzeniach z minimalną wspieraną wersją systemu Android.
-    \item \textbf{Brak wycieków pamięci} — w trakcie długotrwałego
+    \item \textbf{Brak wycieków pamięci} - w trakcie długotrwałego
     korzystania z aplikacji (np. wielogodzinnej sesji nauki) nie powinno
     dochodzić do narastającego zużycia pamięci prowadzącego do
     niestabilności działania.
-    \item \textbf{Bezpieczeństwo} — komunikacja klient-serwer odbywa się
-    wyłącznie po protokole HTTPS, a hasła użytkowników są przechowywane
-    w postaci zahaszowanej.
-    \item \textbf{Dostępność} — serwer powinien zapewniać wysoką
+    \item \textbf{Bezpieczeństwo} - komunikacja pomiędzy klientem a serwerem
+    odbywa się wyłącznie za pośrednictwem protokołu HTTPS, a hasła użytkowników
+    są przechowywane w postaci zahaszowanej.
+    \item \textbf{Dostępność} - serwer powinien zapewniać wysoką
     dostępność usługi, ograniczając do minimum przerwy w działaniu
     związane z wdrażaniem nowych wersji.
 \end{itemize}
@@ -780,34 +762,32 @@ w rozdziale~1. Tabela~\ref{tab:api} przedstawia zestawienie głównych
 endpointów API.
 
 \begin{table}[h!]
-\centering
-\caption{Zestawienie endpointów API.}
-\label{tab:api}
-\begin{tabularx}{\textwidth}{l X l}
-\toprule
-Metoda i ścieżka & Opis & Autoryzacja \\
-\midrule
-\texttt{POST /auth/register} & Rejestracja nowego użytkownika & Nie \\
-\texttt{POST /auth/login} & Logowanie i wydanie tokenu sesyjnego & Nie \\
-\texttt{GET /users/\{id\}} & Pobranie danych użytkownika na podstawie ID & Tak \\
-\texttt{PATCH /users/\{id\}} & Modyfikacja danych użytkownika & Tak \\
-\texttt{DELETE /users/\{id\}} & Usunięcie użytkownika & Tak \\
-\texttt{GET /users/\{id\}/results} & Pobranie n ostatnich wyników użytkownika & Tak \\
-\texttt{GET /users/\{id\}/results/\{taskId\}} & Pobranie czasu użytkownika per zadanie & Tak \\
-\texttt{POST /results} & Dodanie wyniku użytkownika & Tak \\
-\texttt{GET /exercises} & Pobranie zestawu kart na podstawie podanych ID (zawartość jest zawsze stała dla ID, więc dane można zapisać w pamięci cache na urzdzeniu) & Tak \\
-\texttt{GET /sessions/next} & Pobranie zestawu kart do przećwiczenia na bieżącą sesję (SRS) & Tak \\
-\texttt{GET /leaderboards} & Pobranie tabeli rankingowej (ogólnej lub dla zestawu) & Tak \\
-\texttt{POST /friends/\{userId\}} & Wysłanie zaproszenia do grona znajomych & Tak \\
-\texttt{DELETE /friends/\{userId\}} & Usunięcie znajomego & Tak \\
-\bottomrule
-\end{tabularx}
+    \centering
+    \caption{Zestawienie endpointów API.}
+    \label{tab:api}
+    \begin{tabularx}{\textwidth}{l >{\raggedright\arraybackslash}X l}
+    \toprule
+    Metoda i ścieżka & Opis & Autoryzacja \\
+    \midrule
+    \texttt{POST /auth/register} & Rejestracja nowego użytkownika & Nie \\
+    \texttt{POST /auth/login} & Logowanie i wydanie tokenu sesyjnego & Nie \\
+    \texttt{GET /users/\{id\}} & Pobranie danych użytkownika na podstawie ID & Tak \\
+    \texttt{PATCH /users/\{id\}} & Modyfikacja danych użytkownika & Tak \\
+    \texttt{DELETE /users/\{id\}} & Usunięcie użytkownika & Tak \\
+    \texttt{GET /users/\{id\}/results} & Pobranie n ostatnich wyników użytkownika & Tak \\
+    \texttt{GET /users/\{id\}/results/\{taskId\}} & Pobranie czasu użytkownika per zadanie & Tak \\
+    \texttt{POST /results} & Dodanie wyniku użytkownika & Tak \\
+    \texttt{GET /exercises} & Pobranie zestawu kart na podstawie podanych ID (zawartość jest zawsze stała dla ID, więc dane można zapisać w pamięci cache na urządzeniu) & Tak \\
+    \texttt{GET /sessions/next} & Pobranie zestawu kart do przećwiczenia na bieżącą sesję (SRS) & Tak \\
+    \texttt{GET /leaderboards} & Pobranie tabeli rankingowej (ogólnej lub dla zestawu) & Tak \\
+    \texttt{POST /friends/\{userId\}} & Wysłanie zaproszenia do grona znajomych & Tak \\
+    \texttt{DELETE /friends/\{userId\}} & Usunięcie znajomego & Tak \\
+    \bottomrule
+    \end{tabularx}
 \end{table}
 
 Dane użytkownika, zwracane i przetwarzane przez API, obejmują co najmniej:
 identyfikator (ID), nazwę (nick), awatar oraz historię wyników.
-
-\FloatBarrier
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \chapter{\ChapterTitleRealizationAspects}
@@ -900,6 +880,8 @@ serwer do sygnalizowania statusu przetwarzania żądań.
     \centering
     \renewcommand{\arraystretch}{1.8}
     \setlength{\tabcolsep}{10pt}
+    \caption{Kody odpowiedzi HTTP wykorzystywane w kontrakcie API.}
+    \label{tab:http-codes}
     \begin{tabular}{|l|l|}
         \hline
         \textbf{Kod HTTP} & \textbf{Znaczenie w systemie} \\ \hline
@@ -914,8 +896,6 @@ serwer do sygnalizowania statusu przetwarzania żądań.
         \texttt{422 Unprocessable Entity} & Błąd walidacji danych wejściowych. \\ \hline
         \texttt{500 Internal Server Error} & Inny, nieobsłużony wyjątek. \\ \hline
     \end{tabular}
-    \caption{Kody odpowiedzi HTTP wykorzystywane w kontrakcie API.}
-    \label{tab:http-codes}
 \end{table}
 
 Po poprawnym zalogowaniu lub zarejestrowaniu serwer wydaje token JWT (ang.
@@ -1145,44 +1125,352 @@ reużywalne komponenty
 \chapter{\ChapterTitleWorkOrganization}
 \label{sec:organizacja-pracy}
 
+Realizacja projektu wymagała zaplanowania etapów prac, określenia ról
+poszczególnych osób oraz doboru odpowiednich metod wytwarzania oprogramowania.
+Na początku zaplanowaliśmy etapy projektu w określonej kolejności, jednak
+w trakcie prac nad systemem niektórych z nich nie udało się zrealizować.
+W niniejszym rozdziale przedstawiono strukturę zespołu, opis zastosowanych metod,
+etapy ukończone, niezrealizowane i zaplanowane, a także narzędzia przydatne
+w zarządzaniu projektem.
+
 \section{Struktura zespołu}
-Projekt był realizowany przez dwuosobowy zespół: \textbf{Kamil Obeidat}
-i \textbf{Mateusz Podmokły}. Zadania zostały podzielone pomiędzy członków zespołu
-w taki sposób, żeby umożliwić równoległą pracę nad kluczowymi częściami projektu.
+Projekt był realizowany przez dwuosobowy zespół, w skład którego weszli:
+\textbf{Kamil Obeidat} i \textbf{Mateusz Podmokły}. Zadania zostały podzielone
+pomiędzy członków zespołu w taki sposób, żeby umożliwić równoległą pracę nad
+kluczowymi elementami projektu. Obaj członkowie zespołu pełnili funkcje
+programistów, przy czym zakres prac wynikał z posiadanych specjalizacji,
+przydzielonych zadań oraz odpowiedzialności za poszczególne moduły. Taka struktura
+zespołu, ze względu na jego niewielką liczebność, pozwoliła na sprawne zarządzanie
+projektem oraz efektywne tworzenie systemu.
 
 \subsection{Role poszczególnych osób}
-% tester, baza danych
 \begin{description}[itemsep=12pt, topsep=12pt, parsep=0pt]
-    \item[Kamil Obeidat]- Programista backend / DevOps
-    \item[Mateusz Podmokły]- Programista frontend / Tester
+    \item[Kamil Obeidat]- Programista backend / DevOps / Analityk
+    \item[Mateusz Podmokły]- Programista frontend / Tester / Analityk
 \end{description}
 
 \subsection{Zakres odpowiedzialności}
-dokładniejszy podział zadań
+Podział obowiązków przedstawiono w tabeli~\ref{tab:roles-description}.
 
-\section{Metodologia i kolejność prac}
-\subsection{Przyjęty model pracy}
-SCRUM, sprinty, przygotowanie wymagań, zadania, GitHub, code review, testy,
-wersjonowanie
+\begin{table}[ht]
+    \renewcommand{\arraystretch}{2}
+    \setlength{\tabcolsep}{16pt}
+    \centering
+    \caption{Role i obowiązki w projekcie.}
+    \label{tab:roles-description}
+    \begin{tabular}{|l|>{\raggedright\arraybackslash}m{7cm}|}
+        \hline
+        \rowcolor{gray!20}
+        \multicolumn{1}{|c|}{\textbf{Członek zespołu}} &
+        \multicolumn{1}{c|}{\textbf{Obowiązki}} \\
+        \hline
+        
+        Kamil Obeidat &
+        \begin{itemize}[left=0pt, topsep=10pt, itemsep=6pt, parsep=0pt, after=\vspace{6pt}]
+            \item analiza wymagań,
+            \item implementacja algorytmu powtórek SRS,
+            \item implementacja serwera API,
+            \item projekt i konfiguracja bazy danych,
+            \item wdrożenie środowiska produkcyjnego,
+            \item dokumentacja
+        \end{itemize} \\
+        \hline
+        Mateusz Podmokły &
+        \begin{itemize}[left=0pt, topsep=10pt, itemsep=6pt, parsep=0pt, after=\vspace{6pt}]
+            \item analiza wymagań,
+            \item koordynacja architektury systemu,
+            \item implementacja aplikacji mobilnej Android,
+            \item integracja aplikacji z API serwera,
+            \item testy aplikacji,
+            \item dokumentacja
+        \end{itemize} \\
+        \hline
+    \end{tabular}
+\end{table}
 
-\subsection{Kolejność prac}
-przygotowanie wymagań i projektu, rozwój funkcjonalności aplikacji po kolei,
-integracja z serwerem, opisany każdy punkt szczegółowo
+\FloatBarrier
+
+\section{Przyjęty model pracy}
+Realizacja projektu została oparta na iteracyjno-przyrostowym modelu wytwarzania
+oprogramowania, inspirowanym metodyką Scrum oraz wspieranym tablicą zadań typu
+Kanban. Takie podejście pozwoliło na stopniowe dostarczanie kolejnych
+funkcjonalności systemu, szybką weryfikację przyjętych założeń architektonicznych
+oraz bieżące reagowanie na pojawiające się problemy techniczne.
+
+Prace podzielono na regularne, miesięczne iteracje (sprinty). Każdy cykl
+rozpoczynał się od przeglądu listy wymagań, dekompozycji większych funkcjonalności
+na mniejsze, atomowe zadania techniczne oraz ustalenia priorytetów na najbliższy
+okres. Na zakończenie każdej iteracji dokonywano przeglądu zaimplementowanych
+zmian, weryfikowano stabilność integracji pomiędzy aplikacją mobilną a serwerem
+oraz aktualizowano plan dalszych prac.
+
+Rozwój serwera i aplikacji mobilnej prowadzono równolegle, zgodnie z podziałem
+obowiązków przedstawionym w tabeli~\ref{tab:roles-description}. Funkcjonalności
+wymagające obu warstw dzielono na osobne zadania dla serwera i dla aplikacji.
+Punktem wspólnym była specyfikacja interfejsu API, po ustaleniu endpointów
+i formatu danych każda ze stron mogła pracować niezależnie.
+
+Do zarządzania kodem źródłowym i przepływem zadań wykorzystano system kontroli
+wersji Git oraz platformę GitHub:
+\begin{itemize}
+    \item \textbf{Zarządzanie zadaniami} - wszystkie wymagania, błędy oraz zadania
+        techniczne rejestrowano w formie zadań (\textit{Issues}) i śledzono na
+        tablicy projektu z podziałem na statusy (np. \textit{Todo}, \textit{Doing},
+        \textit{Done}).
+    \item \textbf{Strategia pracy z repozytorium} - rozwój oprogramowania
+        prowadzono w oparciu o podział na trzy typy gałęzi:
+        \begin{itemize}
+            \item \texttt{master} - główna gałąź produkcyjna zawierająca wyłącznie
+                stabilny i przetestowany kod. Stanowiła ona źródło do wydawania
+                kolejnych wersji systemu oraz wdrażania aplikacji serwerowej na
+                środowisko produkcyjne.
+            \item \texttt{develop} - główna gałąź integracyjna, do której scalano
+                ukończone zadania po pozytywnym przejściu przeglądu kodu
+                (\textit{code review}).
+            \item \texttt{T<numer>} (np. \texttt{T123}) - krótkotrwałe gałęzie
+                robocze tworzone od gałęzi \texttt{develop} dla pojedynczych zadań.
+                Powiązanie nazwy gałęzi z identyfikatorem zadania na tablicy
+                ułatwiało identyfikowalność zmian w kodzie.
+        \end{itemize}
+    \item \textbf{Przegląd kodu (\textit{code review})} - integracja zmian do głównej
+        gałęzi odbywała się za pośrednictwem mechanizmu \textit{Pull Request}.
+        Zmiany podlegały wzajemnej weryfikacji przez drugiego członka zespołu
+        pod kątem poprawności logicznej, czytelności oraz zgodności z założeniami
+        projektu.
+    \item \textbf{Testowanie i wersjonowanie} - warunek uznania zadania za ukończone
+        stanowiło pozytywne przejście testów (weryfikacja zapytań API oraz testy
+        funkcjonalne aplikacji mobilnej). Kolejne stabilne przyrosty systemu oznaczano
+        znacznikami wersji w repozytorium zgodnie ze schematem wersjonowania
+        semantycznego: \texttt{MAJOR.MINOR.PATCH}. Znaczenie poszczególnych części
+        wersjonowania w naszym projekcie:
+        \begin{itemize}
+            \item \texttt{MAJOR} - istotne zmiany architektoniczne. Ze względu
+                na rozwojowy charakter projektu, składowa \texttt{MAJOR} przyjmowała
+                stałą wartość \texttt{0}, np. \texttt{0.x.y}, co oznacza wydania
+                poprzedzające pierwszą stabilną wersję systemu, np. \texttt{1.0.0}.
+            \item \texttt{MINOR} - dodanie nowych funkcjonalności.
+            \item \texttt{PATCH} - poprawki wykrytych błędów i drobne usprawnienia.
+        \end{itemize}
+\end{itemize}
+
+\section{Kolejność prac}
+\subsubsection{Analiza i projekt systemu}
+Pierwszy etap miał na celu określenie, jaki system powstanie oraz w jaki sposób
+zostanie zbudowany. Na podstawie analizy zjawiska fałszywych przyjaciół i przeglądu
+istniejących rozwiązań sformułowano wizję produktu, a następnie wymagania oraz
+makiety interfejsu. Wybrano architekturę klient-serwer, a także ustalono podział
+prac na obie warstwy, umożliwiający ich równoległą implementację.
+
+\subsubsection{Prototyp i pierwsza integracja}
+Drugi etap miał na celu uzyskanie działającego szkieletu systemu. Po stronie
+serwera uruchomiono API połączone z bazą danych i udostępniono pobieranie ćwiczeń,
+a w aplikacji mobilnej powstały dwa pierwsze rodzaje ćwiczeń oraz ekran
+podsumowania. Ekrany aplikacji połączono z danymi z serwera, co zakończyło się
+wydaniem pierwszej wersji aplikacji.
+
+\subsubsection{Sesje nauki i algorytm powtórek}
+Trzeci etap miał na celu wprowadzenie mechanizmu nauki opartego na powtórkach
+w interwałach. Na serwerze zaimplementowano obsługę sesji nauki oraz algorytm
+powtórek oparty na systemie pudełek Leitnera, który po każdej sesji wyznacza
+termin następnej powtórki. Aplikacja mobilna zaczęła pobierać ćwiczenia
+zaplanowane na dany dzień i przesyłać na serwer wyniki zakończonej sesji. Dodano
+również ekrany ładowania i błędu, wyświetlane przy problemach z połączeniem.
+
+\subsubsection{Rozbudowa ćwiczeń i interfejsu}
+Czwarty etap był poświęcony rozbudowie aplikacji mobilnej. Aplikacja otrzymała
+nowy wygląd, a do dwóch istniejących rodzajów ćwiczeń dołączyło trzecie,
+\enquote{Połącz pary}, w którym użytkownik łączy w pary słowa z dwóch kolumn.
+Powstały także ekran ustawień oraz ekran przeglądu odpowiedzi po zakończonym
+ćwiczeniu. Serwer dostosowano do nowego rodzaju ćwiczeń i powiększono bazę
+ćwiczeń.
+
+\subsubsection{Konta użytkowników i funkcje społecznościowe}
+Piąty etap wprowadził do systemu konta użytkowników. Na serwerze powstało
+uwierzytelnianie oparte na tokenach JWT, moduł znajomych oraz obliczanie statystyk,
+takich jak seria dni nauki i liczba poprawnych odpowiedzi. W aplikacji ekran
+logowania i rejestracji połączono z serwerem, a rozwiązane ćwiczenia zaczęto
+przypisywać do konta użytkownika. Dodano też utrzymywanie zalogowania po ponownym
+uruchomieniu aplikacji, ekran znajomych, skrzynkę zaproszeń oraz wybór nicku
+i awatara.
+
+\subsubsection{Wdrożenie produkcyjne}
+Szósty etap miał na celu udostępnienie systemu poza środowiskiem deweloperskim.
+Serwer wdrożono na platformie Railway, a aplikację mobilną skonfigurowano
+do pracy z serwerem produkcyjnym. Od tego etapu gałąź \texttt{master} odpowiadała
+wersji działającej produkcyjnie, a bieżące zmiany trafiały najpierw do gałęzi
+\texttt{develop}.
+
+\subsubsection{Statystyki, personalizacja i dopracowanie UX}
+Siódmy etap skupiał się na prezentacji postępów użytkownika i dopracowaniu
+interfejsu. Serwer udostępnił statystyki znajomych oraz statystyki w podziale na
+rodzaje ćwiczeń i zaczął śledzić postęp w opanowaniu poszczególnych słów, a bazę
+uzupełniono o ćwiczenia ze słowami niebędącymi fałszywymi przyjaciółmi.
+W aplikacji pojawiły się wykresy skuteczności i aktywności, podgląd statystyk
+znajomych, ekran opanowanych fałszywych przyjaciół, ciemny motyw oraz zmiana
+hasła. Interfejs otrzymał nową kolorystykę i animacje.
+
+\subsubsection{Stabilizacja, testy i dokumentacja}
+Ostatni etap miał na celu ustabilizowanie systemu.
+Dla aplikacji mobilnej napisano testy jednostkowe repozytoriów danych, mechanizmu
+dołączania tokenu do zapytań oraz modeli widoku ekranów ćwiczeń, znajomych
+i ustawień. Równolegle poprawiano wykryte błędy i przygotowywano dokumentację
+projektu.
+
+% \section{Etapy projektu}
+% Tabela~\ref{tab:stages} zawiera szczegółowe etapy realizacji projektu, termin zakończenia każdego
+% z nich lub informację o niezrealizowanym etapie oraz procentowy udział członków
+% zespołu zaangażowanych w poszczególne etapy.
+
+% \begin{table}[ht]
+%     \renewcommand{\arraystretch}{2}
+%     \renewcommand{\tabularxcolumn}[1]{m{#1}}
+%     % \setlength{\tabcolsep}{12pt}
+%     \centering
+%     \caption{Etapy projektu i ich realizacja.}
+%     \label{tab:stages}
+%     \begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}X|c|c|c|}
+%         \hline
+%         \rowcolor{gray!20}
+%         \multicolumn{1}{|c|}{\textbf{Etap}} & \textbf{Ukończenie} &
+%         \textbf{K. Obeidat} & \textbf{M. Podmokły} \\
+%         \hline
+%         Analiza i projekt systemu & 03.2025 & 40\% & 60\% \\
+%         \hline
+%     \end{tabularx}
+% \end{table}
 
 \section{Etapy projektu}
-każdy podetap z datą ukończenia i procentowym udziałem poszczególnych członków
-zespołu
+Tabela~\ref{tab:stages} przedstawia okres realizacji poszczególnych etapów
+projektu oraz funkcje, których nie udało się zrealizować. Szacunkowy udział
+członków zespołu w poszczególnych obszarach prac przedstawiono
+w tabeli~\ref{tab:work-share}.
+
+\begin{table}[ht]
+    \renewcommand{\arraystretch}{1.8}
+    \centering
+    \caption{Etapy projektu i okres ich realizacji.}
+    \label{tab:stages}
+    \begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}X|c|}
+        \hline
+        \rowcolor{gray!20}
+        \multicolumn{1}{|c|}{\textbf{Etap}} & \textbf{Ukończenie} \\
+        \hline
+        Analiza i projekt systemu & Maj 2026 \\
+        \hline
+        Prototyp i pierwsza integracja & Czerwiec 2026 \\
+        \hline
+        Sesje nauki i algorytm powtórek & Wrzesień 2026 \\
+        \hline
+        Rozbudowa ćwiczeń i interfejsu & Wrzesień 2026 \\
+        \hline
+        Konta użytkowników i funkcje społecznościowe & Październik 2026 \\
+        \hline
+        Wdrożenie produkcyjne & Październik 2026 \\
+        \hline
+        Statystyki, personalizacja i dopracowanie UX & Listopad 2026 \\
+        \hline
+        Stabilizacja, testy i dokumentacja & Grudzień 2026 \\
+        \hline
+        \rowcolor{gray!8}
+        \multicolumn{2}{|l|}{\textbf{Niezrealizowane}} \\
+        \hline
+        Powiadomienia (US-08) & częściowo \\
+        \hline
+        Własne zestawy ćwiczeń (US-09) & - \\
+        \hline
+        Panel administratora (US-10) & - \\
+        \hline
+        Podział tematyczny zadań (US-11) & - \\
+        \hline
+    \end{tabularx}
+\end{table}
+
+\begin{table}[ht]
+    \renewcommand{\arraystretch}{1.4}
+    \centering
+    \caption{Udział członków zespołu w poszczególnych obszarach prac.}
+    \label{tab:work-share}
+    \begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}X|c|c|}
+        \hline
+        \rowcolor{gray!20}
+        \multicolumn{1}{|c|}{\textbf{Obszar prac}} &
+        \textbf{K. Obeidat} & \textbf{M. Podmokły} \\
+        \hline
+        \rowcolor{gray!8}
+        \multicolumn{3}{|l|}{\textbf{Analiza i projekt}} \\
+        \hline
+        Analiza problemu i wymagań & 50\% & 50\% \\
+        \hline
+        Makiety interfejsu & 100\% & 0\% \\
+        \hline
+        Architektura systemu i specyfikacja API & 30\% & 70\% \\
+        \hline
+        \rowcolor{gray!8}
+        \multicolumn{3}{|l|}{\textbf{Serwer i baza danych}} \\
+        \hline
+        Implementacja API i logiki serwera & 100\% & 0\% \\
+        \hline
+        Algorytm powtórek & 100\% & 0\% \\
+        \hline
+        Uwierzytelnianie, znajomi i powiadomienia & 100\% & 0\% \\
+        \hline
+        Baza danych i zbiór ćwiczeń & 100\% & 0\% \\
+        \hline
+        Wdrożenie produkcyjne & 80\% & 20\% \\
+        \hline
+        \rowcolor{gray!8}
+        \multicolumn{3}{|l|}{\textbf{Aplikacja mobilna}} \\
+        \hline
+        Architektura aplikacji i komunikacja z API & 0\% & 100\% \\
+        \hline
+        Ekrany i logika widoków & 10\% & 90\% \\
+        \hline
+        Wygląd, motywy i animacje & 30\% & 70\% \\
+        \hline
+        Testy jednostkowe & 0\% & 100\% \\
+        \hline
+        \rowcolor{gray!8}
+        \multicolumn{3}{|l|}{\textbf{Testy i dokumentacja}} \\
+        \hline
+        Testy funkcjonalne systemu & 20\% & 80\% \\
+        \hline
+        Dokumentacja techniczna & 50\% & 50\% \\
+        \hline
+    \end{tabularx}
+\end{table}
+
+\FloatBarrier
 
 \section{Narzędzia w zarządzaniu projektem}
+Podczas prac nad projektem korzystaliśmy z wielu popularnych narzędzi
+wspierających tworzenie oprogramowania, służących do zarządzania projektami,
+współpracy zespołowej oraz kontroli wersji. Pozwoliło to na efektywną koordynację
+działań i zapewnienie jakości stworzonego rozwiązania.
+
 \subsection{Repozytorium kodu}
-kontrola wersji Git, GitHub, GitHub Issues, sprinty, commity, branche, Pull Requesty, code
-review
+Kod źródłowy systemu przechowywano w jednym repozytorium Git, publicznie
+dostępnym na platformie GitHub. Repozytorium zawiera trzy katalogi:
+\texttt{api-server} z kodem serwera, \texttt{android-app} z aplikacją mobilną oraz
+\texttt{docs} z dokumentacją techniczną, przygotowaną w systemie \LaTeX{}. Dzięki
+temu cała historia projektu, od kodu po dokumentację, znajduje się w jednym
+miejscu.
 
-\subsection{Komunikacja w zespole}
-Discord, zadania, commity, planningi, scrum
+Zadania prowadzono w module GitHub Issues. Tytuł każdego zadania zaczynał się
+od oznaczenia obszaru: \texttt{[API]} dla serwera, \texttt{[FRONT]} dla aplikacji
+mobilnej lub \texttt{[PRACA]} dla dokumentacji. Łącznie utworzono 85 zadań,
+w tym 28 serwerowych, 43 dotyczące aplikacji i 10 dotyczących pracy, z których
+69 zostało zamkniętych. Zmiany wprowadzano na osobnych gałęziach i włączano do
+repozytorium przez \textit{pull requesty}. Początkowo kierowano je bezpośrednio
+do gałęzi \texttt{master}, a po wdrożeniu produkcyjnym do gałęzi
+\texttt{develop}.
 
-\subsection{Wykorzystanie AI}
-narzędzia AI w projekcie
+% TODO wykresy z GitHub Insights i opis do nich
+
+% \subsection{Komunikacja w zespole}
+% TODO Discord, zadania, commity, planningi, scrum
+
+% \subsection{Wykorzystanie AI}
+% TODO narzędzia AI w projekcie
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \chapter{\ChapterTitleResults}
