@@ -10,10 +10,12 @@ import org.agh.falsefriendapp.data.model.DailyAccuracy
 import org.agh.falsefriendapp.data.model.SessionSummary
 import org.agh.falsefriendapp.data.model.TypeAccuracy
 import org.agh.falsefriendapp.data.model.UserStats
+import org.agh.falsefriendapp.data.model.Word
 import org.agh.falsefriendapp.data.model.network.SessionsResponse
 import org.agh.falsefriendapp.data.model.network.toSessionSummary
 import org.agh.falsefriendapp.data.model.network.toTypeAccuracy
 import org.agh.falsefriendapp.data.model.network.toUserStats
+import org.agh.falsefriendapp.data.model.network.toWord
 import java.time.LocalDate
 import java.time.ZoneId
 import javax.inject.Inject
@@ -74,6 +76,10 @@ class StatsRepository @Inject constructor(
             Log.w(TAG, "Failed to load stats by exercise type", e)
             null
         }
+    }
+
+    suspend fun getWords(): List<Word> {
+        return userApi.getWords().data.map { it.toWord() }
     }
 
     private suspend fun fetchSessionsSince(

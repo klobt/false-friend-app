@@ -8,7 +8,7 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
-import org.agh.falsefriendapp.data.api.UserApi
+import org.agh.falsefriendapp.data.repository.StatsRepository
 import org.agh.falsefriendapp.ui.state.WordsUiState
 import javax.inject.Inject
 
@@ -16,7 +16,7 @@ private const val TAG = "WordsViewModel"
 
 @HiltViewModel
 class WordsViewModel @Inject constructor(
-    private val userApi: UserApi
+    private val statsRepository: StatsRepository
 ) : ViewModel() {
     private val _state = MutableStateFlow(WordsUiState(isLoading = true))
     val state = _state.asStateFlow()
@@ -24,7 +24,7 @@ class WordsViewModel @Inject constructor(
     init {
         viewModelScope.launch {
             _state.value = try {
-                WordsUiState(words = userApi.getWords().data)
+                WordsUiState(words = statsRepository.getWords())
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {

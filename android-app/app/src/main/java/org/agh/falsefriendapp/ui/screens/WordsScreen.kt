@@ -32,11 +32,12 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.lerp
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
-import org.agh.falsefriendapp.data.model.network.WordDto
+import org.agh.falsefriendapp.data.model.Word
 import org.agh.falsefriendapp.ui.components.ScreenHeader
 import org.agh.falsefriendapp.viewmodel.WordsViewModel
 
@@ -113,7 +114,7 @@ private fun scoreColor(score: Float) = lerp(
 )
 
 @Composable
-private fun WordSquare(word: WordDto) {
+private fun WordSquare(word: Word) {
     val foreground = if (word.score > HALF) {
         MaterialTheme.colorScheme.onPrimary
     } else {
@@ -127,8 +128,10 @@ private fun WordSquare(word: WordDto) {
             .padding(8.dp),
         contentAlignment = Alignment.Center
     ) {
-        val fontSize = (maxWidth.value / (word.word.length * CHAR_WIDTH_EM))
-            .coerceIn(MIN_FONT_SP, MAX_FONT_SP)
+        val fittingSize = with(LocalDensity.current) {
+            (maxWidth / (word.word.length * CHAR_WIDTH_EM)).toSp()
+        }
+        val fontSize = fittingSize.value.coerceIn(MIN_FONT_SP, MAX_FONT_SP)
         Text(
             text = word.word,
             fontSize = fontSize.sp,
