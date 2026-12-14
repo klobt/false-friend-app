@@ -10,6 +10,7 @@ import org.agh.falsefriendapp.data.model.SessionSummary
 import org.agh.falsefriendapp.data.model.TypeAccuracy
 import org.agh.falsefriendapp.data.model.UserProfile
 import org.agh.falsefriendapp.data.model.UserStats
+import org.agh.falsefriendapp.data.model.Word
 import java.time.LocalDateTime
 import java.time.OffsetDateTime
 import java.time.ZoneId
@@ -79,6 +80,15 @@ fun List<ExerciseTypeStatsDto>.toTypeAccuracy(): List<TypeAccuracy> {
     return ExerciseType.entries.map { type ->
         byType[type] ?: TypeAccuracy(type, correct = 0, answers = 0)
     }
+}
+
+fun WordDto.toWord(): Word {
+    return Word(
+        id = id,
+        word = word,
+        isFalseFriend = isFalseFriend,
+        score = score
+    )
 }
 
 fun SessionDto.toSessionSummary(zone: ZoneId): SessionSummary {
