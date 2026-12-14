@@ -1110,16 +1110,116 @@ async def advance_time(body: TimeAdvanceRequest, ...):
 
 \section{Warstwa kliencka - aplikacja mobilna}
 \subsection{Wykorzystane technologie}
-Kotlin, Jetpack Compose, Retrofit, Coroutines
+Aplikację mobilną napisano w języku Kotlin na system Android. Minimalną
+obsługiwaną wersją systemu jest Android 8.0 (API 26). Projekt budowany jest
+za pomocą narzędzia Gradle, a wersje wszystkich bibliotek zebrano w jednym
+pliku \texttt{libs.versions.toml}. Najważniejsze biblioteki zestawiono
+w tabeli~\ref{tab:android-libs}.
 
-\subsection{Architektura MVVM}
-UI, ViewModel, Repository, API, zarządanie stanami
+\begin{table}[ht]
+    \renewcommand{\arraystretch}{1.4}
+    \centering
+    \caption{Główne biblioteki wykorzystane w aplikacji mobilnej.}
+    \label{tab:android-libs}
+    \begin{tabularx}{\textwidth}{|l|c|>{\raggedright\arraybackslash}X|}
+        \hline
+        \rowcolor{gray!20}
+        \multicolumn{1}{|c|}{\textbf{Biblioteka}} & \textbf{Wersja} &
+        \multicolumn{1}{c|}{\textbf{Zastosowanie}} \\
+        \hline
+        Jetpack Compose & 2026.06.01 & budowa interfejsu \\
+        \hline
+        Material 3 & 2026.06.01 & komponenty interfejsu, motyw jasny i ciemny \\
+        \hline
+        Navigation Compose & 2.9.8 & nawigacja między ekranami \\
+        \hline
+        Lifecycle ViewModel & 2.11.0 & przechowywanie stanu ekranów \\
+        \hline
+        Hilt & 2.60.1 & wstrzykiwanie zależności \\
+        \hline
+        Kotlin Coroutines & 1.11.0 & operacje asynchroniczne \\
+        \hline
+        Retrofit & 2.11.0 & komunikacja z API serwera \\
+        \hline
+        OkHttp & 4.12.0 & zapytania HTTP, dołączanie tokenu \\
+        \hline
+        kotlinx.serialization & 1.8.1 & konwersja danych JSON \\
+        \hline
+        DataStore & 1.2.1 & zapis tokenu i ustawień na urządzeniu \\
+        \hline
+        Vico & 3.2.3 & wykresy statystyk \\
+        \hline
+        JUnit & 4.13.2 & testy jednostkowe \\
+        \hline
+    \end{tabularx}
+\end{table}
+
+\FloatBarrier
+
+Interfejs zbudowano w całości w bibliotece Jetpack Compose, w której ekrany
+opisuje się funkcjami w języku Kotlin zamiast plików XML. Widok odświeża się
+sam po każdej zmianie stanu, co dobrze współgra z architekturą MVVM opisaną
+w kolejnym podrozdziale. Komunikację z serwerem obsługuje Retrofit: punkty końcowe
+API opisuje się jako interfejs w języku Kotlin, a biblioteka sama generuje kod
+wykonujący zapytania. Zapytania wykonywane są w korutynach, więc nie blokują
+głównego wątku aplikacji, zgodnie z założeniami przedstawionymi na początku
+rozdziału. Hilt tworzy obiekty takie jak klient HTTP i repozytoria, a następnie
+przekazuje je do klas, które z nich korzystają.
+
+\subsection{Architektura aplikacji}
+% TODO
+% MVVM: ekran (Compose) -> ViewModel -> repozytorium -> API / DataStore;
+% stan ekranu jako UiState w StateFlow; wstrzykiwanie zależności Hilt (pakiet di);
+% nawigacja (NavGraph, Routes); struktura pakietów, korutyny
+
+Aplikację zbudowano zgodnie ze wzorcem MVVM (ang. \textit{Model-View-ViewModel}),
+który dzieli kod na trzy warstwy. Widok (ang. \textit{View}) to ekrany napisane
+w Jetpack Compose, które jedynie wyświetlają stan i przekazują dalej akcje
+użytkownika. Model widoku (ang. \textit{ViewModel}) przechowuje stan ekranu
+i zawiera logikę jego obsługi. Warstwę danych (ang. \textit{Model}) tworzą
+repozytoria, które pobierają dane z API serwera lub z pamięci urządzenia
+i przekształcają je na obiekty używane w aplikacji. Każda warstwa korzysta
+wyłącznie z warstwy położonej bezpośrednio pod nią, dlatego ekrany nie wysyłają
+zapytań do serwera, a modele widoku nie zależą od elementów interfejsu.
+
+Podział na warstwy odzwierciedla struktura pakietów aplikacji:
+\begin{itemize}
+    \item \texttt{ui} - ekrany (\texttt{screens}), komponenty wielokrotnego użytku
+        (\texttt{components}), klasy stanu ekranów (\texttt{state}) oraz motyw
+        aplikacji (\texttt{theme}),
+    \item \texttt{viewmodel} - modele widoku poszczególnych ekranów,
+    \item \texttt{data} - repozytoria (\texttt{repository}), interfejsy API
+        (\texttt{api}), modele danych (\texttt{model}) oraz zapis tokenu
+        i ustawień (\texttt{auth}, \texttt{settings}),
+    \item \texttt{di} - moduły wstrzykiwania zależności,
+    \item \texttt{navigation} - graf nawigacji i definicje tras.
+\end{itemize}
+
+\subsection{Sesja ćwiczeń}
+% TODO
+wspólny BaseExerciseViewModel dla trzech rodzajów ćwiczeń; sprawdzanie odpowiedzi
+lokalnie na podstawie klucza (odwołanie do 3.1); podsumowanie i wysłanie wyników
+jednym żądaniem; przegląd odpowiedzi; "Połącz pary": rysowanie połączeń na Canvas,
+cofanie, słowo bez pary; listing: onAnswerSelected
+
+\subsection{Komunikacja z serwerem i obsługa błędów}
+% TODO
+interfejsy Retrofit; modele sieciowe i mapowanie na modele aplikacji; ekrany
+ładowania i błędu; komunikaty błędów logowania; AuthInterceptor i reakcja na 401
+(odwołanie do 3.1); przechowywanie tokenu i ustawień w DataStore;
+listing: AuthInterceptor, localhost
 
 \subsection{Interfejs użytkownika}
-reużywalne komponenty
+% TODO
+Material 3, motyw jasny i ciemny, kolory rodzajów ćwiczeń, czcionka Nunito;
+komponenty wielokrotnego użytku (ui/components); animacje (Motion.kt);
+wykresy statystyk (Vico)
 
-\subsection{Obsługa komunikacji i błędów}
-ładowanie danych, brak sieci, błędy serwera, przechowywanie tokenu
+% \subsection{Testy jednostkowe}
+% TODO
+% JUnit + kotlinx-coroutines-test; fałszywe implementacje (fakes) zamiast bibliotek
+% do mockowania; testowane: repozytoria (logowanie, znajomi, statystyki),
+% AuthInterceptor, ViewModele (ćwiczenia, Połącz pary, znajomi, ustawienia)
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \chapter{\ChapterTitleWorkOrganization}
@@ -1295,7 +1395,7 @@ i awatara.
 
 \subsubsection{Wdrożenie produkcyjne}
 Szósty etap miał na celu udostępnienie systemu poza środowiskiem deweloperskim.
-Serwer wdrożono na platformie Railway, a aplikację mobilną skonfigurowano
+Serwer wdrożono na platformie Render, a aplikację mobilną skonfigurowano
 do pracy z serwerem produkcyjnym. Od tego etapu gałąź \texttt{master} odpowiadała
 wersji działającej produkcyjnie, a bieżące zmiany trafiały najpierw do gałęzi
 \texttt{develop}.
