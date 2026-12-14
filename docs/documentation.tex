@@ -755,40 +755,6 @@ wybór definicji oraz łączenie słów w pary.
 
 \FloatBarrier
 
-\section{Specyfikacja interfejsu API}
-Komunikacja klient-serwer odbywa się za pomocą bezstanowego interfejsu
-REST, z wykorzystaniem formatu JSON, zgodnie z założeniami przedstawionymi
-w rozdziale~1. Tabela~\ref{tab:api} przedstawia zestawienie głównych
-endpointów API.
-
-\begin{table}[h!]
-    \centering
-    \caption{Zestawienie endpointów API.}
-    \label{tab:api}
-    \begin{tabularx}{\textwidth}{l >{\raggedright\arraybackslash}X l}
-    \toprule
-    Metoda i ścieżka & Opis & Autoryzacja \\
-    \midrule
-    \texttt{POST /auth/register} & Rejestracja nowego użytkownika & Nie \\
-    \texttt{POST /auth/login} & Logowanie i wydanie tokenu sesyjnego & Nie \\
-    \texttt{GET /users/\{id\}} & Pobranie danych użytkownika na podstawie ID & Tak \\
-    \texttt{PATCH /users/\{id\}} & Modyfikacja danych użytkownika & Tak \\
-    \texttt{DELETE /users/\{id\}} & Usunięcie użytkownika & Tak \\
-    \texttt{GET /users/\{id\}/results} & Pobranie n ostatnich wyników użytkownika & Tak \\
-    \texttt{GET /users/\{id\}/results/\{taskId\}} & Pobranie czasu użytkownika per zadanie & Tak \\
-    \texttt{POST /results} & Dodanie wyniku użytkownika & Tak \\
-    \texttt{GET /exercises} & Pobranie zestawu kart na podstawie podanych ID (zawartość jest zawsze stała dla ID, więc dane można zapisać w pamięci cache na urządzeniu) & Tak \\
-    \texttt{GET /sessions/next} & Pobranie zestawu kart do przećwiczenia na bieżącą sesję (SRS) & Tak \\
-    \texttt{GET /leaderboards} & Pobranie tabeli rankingowej (ogólnej lub dla zestawu) & Tak \\
-    \texttt{POST /friends/\{userId\}} & Wysłanie zaproszenia do grona znajomych & Tak \\
-    \texttt{DELETE /friends/\{userId\}} & Usunięcie znajomego & Tak \\
-    \bottomrule
-    \end{tabularx}
-\end{table}
-
-Dane użytkownika, zwracane i przetwarzane przez API, obejmują co najmniej:
-identyfikator (ID), nazwę (nick), awatar oraz historię wyników.
-
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \chapter{\ChapterTitleRealizationAspects}
 \label{sec:wybrane-aspekty-realizacji}
@@ -932,81 +898,241 @@ Tokeny JWT obsługuje \texttt{PyJWT}, hasła haszuje \texttt{bcrypt}, a
 Dane przechowywane są w bazie \texttt{SQLite}. Cała baza to jeden plik,
 a dostęp do niej odbywa się przez moduł \texttt{sqlite3} z biblioteki
 standardowej, bez osobnego procesu serwera i bez ORM. Zapytania budowane są
-własnymi klasami DAO. Przed startem serwera należy zastosować migracje
-(listing~\ref{lst:run}).
+własnymi klasami DAO. Przed startem serwera należy zastosować migracje.
 
-\begin{lstlisting}[caption={Uruchomienie serwera.},label={lst:run}]
-	python migrate.py up
-	uvicorn main:app --host 0.0.0.0 --port 8000
-\end{lstlisting}
+\subsection{Specyfikacja interfejsu API}
+Komunikacja klient-serwer odbywa się za pomocą bezstanowego interfejsu
+REST, z wykorzystaniem formatu JSON, zgodnie z założeniami przedstawionymi
+w rozdziale~1. Poniższe tabele przedstawią zestawienie wszystkich
+endpointów API.
 
-\subsection{Model danych i walidacja}
-% TODO: opis modeli Pydantic i walidacji typów ćwiczeń
-\begin{lstlisting}[language=Python,caption={Typy ćwiczeń i unia z dyskryminatorem.},label={lst:exercise-model}]
-class ExerciseType(IntEnum):
-    translation = 101
-    definition = 102
-    connect = 103
+\begin{table}[H]
+    \centering
+    \small
+    \caption{Endpointy API: autentykacja.}
+    \label{tab:api-auth}
+    \begin{tabularx}{\textwidth}{l X l}
+        \toprule
+        Metoda i ścieżka & Opis & Autoryzacja \\
+        \midrule
+        \texttt{POST /auth/register} & Rejestracja nowego użytkownika i wysłanie kodu weryfikacyjnego na adres e-mail (jeśli weryfikacja jest włączona) & Nie \\
+        \texttt{POST /auth/verify-email} & Potwierdzenie adresu e-mail kodem i wydanie tokenu sesyjnego & Nie \\
+        \texttt{POST /auth/login} & Logowanie i wydanie tokenu sesyjnego & Nie \\
+        \texttt{POST /auth/social/\{provider\}} & Logowanie przez dostawcę zewnętrznego na podstawie jego tokenu tożsamości & Nie \\
+        \texttt{PUT /auth/password} & Zmiana hasła (wymaga podania obecnego hasła) & Tak \\
+        \texttt{POST /auth/forgot-password} & Wysłanie kodu resetu hasła na adres e-mail & Nie \\
+        \texttt{POST /auth/reset-password} & Ustawienie nowego hasła na podstawie kodu z e-maila & Nie \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
 
-Exercise = Annotated[
-    Union[TranslationExercise, DefinitionExercise, ConnectExercise],
-    Field(discriminator='type')
-]
-\end{lstlisting}
+\begin{table}[H]
+    \centering
+    \small
+    \caption{Endpointy API: użytkownicy.}
+    \label{tab:api-users}
+    \begin{tabularx}{\textwidth}{l X l}
+        \toprule
+        Metoda i ścieżka & Opis & Autoryzacja \\
+        \midrule
+        \texttt{GET /users/me} & Pobranie danych zalogowanego użytkownika & Tak \\
+        \texttt{GET /users/\{id\}} & Pobranie danych innego użytkownika na podstawie ID & Tak \\
+        \texttt{PUT /users/me} & Zapis danych publicznych użytkownika & Tak \\
+        \texttt{PUT /users/me/nickname} & Zmiana pseudonimu & Tak \\
+        \texttt{GET /users/me/words} & Pobranie listy słówek wraz z postępem nauki użytkownika & Tak \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
 
-\subsection{Warstwa dostępu do danych}
-% TODO: opis wzorca DAO i budowniczego zapytań
-\begin{lstlisting}[language=Python,caption={Przykład klasy DAO.},label={lst:dao}]
-class ExerciseDao(Dao):
-    def __init__(self, conn=None) -> None:
-        super().__init__("exercises", conn)
+\begin{table}[H]
+    \centering
+    \small
+    \caption{Endpointy API: ćwiczenia i sesje.}
+    \label{tab:api-exercises}
+    \begin{tabularx}{\textwidth}{l X l}
+        \toprule
+        Metoda i ścieżka & Opis & Autoryzacja \\
+        \midrule
+        \texttt{GET /exercises} & Pobranie ćwiczeń na podstawie podanych ID (zawartość jest zawsze stała dla ID, więc dane można zapisać w pamięci cache na urządzeniu) & Tak \\
+        \texttt{GET /reviews/today} & Pobranie ID ćwiczeń do powtórki na bieżący dzień (SRS), z opcjonalnym filtrem typu ćwiczenia i stronicowaniem & Tak \\
+        \texttt{POST /sessions} & Zapis wyników zakończonej sesji & Tak \\
+        \texttt{GET /sessions} & Pobranie historii sesji zalogowanego użytkownika & Tak \\
+        \texttt{GET /users/\{id\}/sessions} & Pobranie historii sesji własnej lub znajomego & Tak \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
 
-    def get(self, ids: list[int]) -> list[Exercise]:
-        if len(ids) == 0:
-            return []
-        rows = self._get().where('id', 'IN', ids).fetch_rows()
-        return self.from_rows(rows)
-\end{lstlisting}
+\begin{table}[H]
+    \centering
+    \small
+    \caption{Endpointy API: statystyki.}
+    \label{tab:api-stats}
+    \begin{tabularx}{\textwidth}{l X l}
+        \toprule
+        Metoda i ścieżka & Opis & Autoryzacja \\
+        \midrule
+        \texttt{GET /users/me/stats} & Pobranie statystyk zalogowanego użytkownika, opcjonalnie w podziale na typy ćwiczeń & Tak \\
+        \texttt{GET /users/\{id\}/stats} & Pobranie statystyk innego użytkownika, opcjonalnie w podziale na typy ćwiczeń & Tak \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
 
-\subsection{Migracje bazy danych}
-Schemat bazy zmieniał się w trakcie prac, dlatego każdą zmianę zapisano jako
-osobną migrację. Migracja ma unikalny klucz oraz skrypt SQL, a zastosowane
-dotąd klucze zapisywane są w tabeli \texttt{migrations}.
+\begin{table}[H]
+    \centering
+    \small
+    \caption{Endpointy API: znajomi.}
+    \label{tab:api-friends}
+    \begin{tabularx}{\textwidth}{l X l}
+        \toprule
+        Metoda i ścieżka & Opis & Autoryzacja \\
+        \midrule
+        \texttt{GET /friends} & Pobranie listy znajomych & Tak \\
+        \texttt{GET /friends/requests} & Pobranie oczekujących zaproszeń do grona znajomych & Tak \\
+        \texttt{POST /friends/requests} & Wysłanie zaproszenia do grona znajomych & Tak \\
+        \texttt{PUT /friends/requests/\{id\}} & Przyjęcie lub odrzucenie zaproszenia & Tak \\
+        \texttt{DELETE /friends/\{id\}} & Usunięcie znajomego & Tak \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
 
-Funkcja \texttt{migrate} (listing~\ref{lst:migrate}) porównuje klucze
-wszystkich migracji z tymi zapisanymi w tabeli i wykonuje brakujące, po kolei.
-Po każdej z nich dopisuje jej klucz. Dzięki temu to samo polecenie
-\texttt{python migrate.py up} można bezpiecznie uruchamiać wielokrotnie,
-zarówno na świeżej bazie, jak i na istniejącej.
+\begin{table}[H]
+    \centering
+    \small
+    \caption{Endpointy API: powiadomienia.}
+    \label{tab:api-notifications}
+    \begin{tabularx}{\textwidth}{l X l}
+        \toprule
+        Metoda i ścieżka & Opis & Autoryzacja \\
+        \midrule
+        \texttt{POST /notifications/tokens} & Rejestracja tokenu urządzenia do powiadomień push & Tak \\
+        \texttt{DELETE /notifications/tokens/\{token\}} & Usunięcie tokenu urządzenia & Tak \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
 
-\begin{lstlisting}[language=Python,caption={Aplikowanie oczekujących migracji.},label={lst:migrate}]
-	def migrate(migrations) -> bool:
-	...
-	pending_migrations = [m for m in migrations if m['key'] not in current_migrations]
-	for migration in pending_migrations:
-	cursor.executescript(migration['up'])
-	cursor.execute("INSERT INTO migrations (key) VALUES (?)", (migration['key'],))
-\end{lstlisting}
+Dane użytkownika, zwracane i przetwarzane przez API, obejmują co najmniej:
+identyfikator (ID), nazwę (nick), awatar oraz historię wyników.
 
-Przykładową migrację przedstawiono na listingu~\ref{lst:migration-cards}.
-Tworzy ona tabelę kart, czyli stanu nauki danego użytkownika dla danego
-ćwiczenia. Klucz główny składa się z pary \texttt{user\_id} i
-\texttt{exercise\_id}. Klucz obcy z opcją \texttt{ON DELETE RESTRICT}
-uniemożliwia usunięcie ćwiczenia, dla którego istnieją karty. Domyślna wartość
-\texttt{box\_id} to 201, czyli pudełko \texttt{new} opisane w następnej
-sekcji.
+\subsection{Model danych}
 
-\begin{lstlisting}[language=SQL,caption={Migracja tworząca tabelę kart.},label={lst:migration-cards}]
-	CREATE TABLE "cards" (
-	"user_id" INTEGER DEFAULT 1,
-	"exercise_id" INTEGER,
-	"box_id" INTEGER DEFAULT 201,
-	"review_at" TIMESTAMP,
-	PRIMARY KEY ("user_id", "exercise_id"),
-	FOREIGN KEY ("exercise_id") REFERENCES "exercises" ("id") ON DELETE RESTRICT
-	);
-\end{lstlisting}
+\begin{figure}[H]
+    \centering
+    \subfigure[Model danych]{\includegraphics[width=0.8\textwidth, clip]{model danych.png}\label{fig:model-danych}}
+\end{figure}
 
+Dane aplikacji przechowywane są w relacyjnej bazie danych SQLite (choć niektóre dane są zapisane w kolumnach w formacie JSON). Schemat jest budowany i rozwijany za pomocą wersjonowanych migracji, a jego zawartość można podzielić na cztery obszary: enumeracje, ćwiczenia wraz ze słownikiem słówek, użytkownicy wraz z autentykacją i znajomościami oraz nauka (fiszki, sesje i statystyki).
+
+\subsubsection{Migracje}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.3\textwidth, clip]{tabela-migrations.png}
+    \caption{Diagram ERD tabeli migracji}
+    \label{fig:erd-migrations}
+\end{figure}
+
+Każda zmiana schematu jest opisana osobną migracją, składającą się z dwóch skryptów: wprowadzającego zmianę oraz cofającego ją. Migracje są numerowane kolejno, a ich nazwy opisują zakres zmiany. Obejmują one zarówno zmiany struktury tabel, jak i wprowadzanie danych początkowych (enumeracji, ćwiczeń oraz słówek).
+
+\subsubsection{Enumeracje}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.3\textwidth, clip]{tabela-enums.png}
+    \caption{Diagram ERD tabeli enumeracji}
+    \label{fig:erd-enums}
+\end{figure}
+
+Wszystkie wartości o stałym zbiorze możliwości przechowywane są w jednej tabeli enumeracji. Każdy wiersz zawiera unikalny identyfikator, identyfikator klasy grupującej wartości danego rodzaju, nazwę wartości oraz opcjonalną daną pomocniczą. Pole klasy jest indeksowane, co przyspiesza pobieranie wszystkich wartości jednego rodzaju. Identyfikatory zapisane są w układzie stustkowym: pierwsza cyfra odpowiada klasie, co ułatwia ich rozróżnianie.
+
+Zdefiniowano dwie klasy enumeracji: typy ćwiczeń (tabela~\ref{tab:enum-typy}) oraz pudełka fiszek (tabela~\ref{tab:enum-pudelka}).
+
+\begin{table}[H]
+    \centering
+    \caption{Klasa 1: typy ćwiczeń}
+    \label{tab:enum-typy}
+    \begin{tabular}{|c|l|p{7cm}|}
+        \hline
+        \textbf{Identyfikator} & \textbf{Wartość} & \textbf{Opis} \\
+        \hline
+        101 & translation & wybór poprawnego polskiego tłumaczenia angielskiego słowa \\
+        \hline
+        102 & definition & wybór poprawnej angielskiej definicji słowa \\
+        \hline
+        103 & connect & łączenie słów z ich znaczeniami lub zastosowaniami \\
+        \hline
+    \end{tabular}
+\end{table}
+
+\begin{table}[H]
+    \centering
+    \caption{Klasa 2: pudełka fiszek}
+    \label{tab:enum-pudelka}
+    \begin{tabular}{|c|l|c|p{5cm}|}
+        \hline
+        \textbf{Identyfikator} & \textbf{Wartość} & \textbf{Dana pomocnicza} & \textbf{Opis} \\
+        \hline
+        201 & new & 1 & fiszka nowa, powtórka po 1 dniu \\
+        \hline
+        202 & hard & 2 & fiszka trudna, powtórka po 2 dniach \\
+        \hline
+        203 & easy & 7 & fiszka łatwa, powtórka po 7 dniach \\
+        \hline
+        204 & mature & 30 & fiszka utrwalona, powtórka po 30 dniach \\
+        \hline
+    \end{tabular}
+\end{table}
+
+\subsubsection{Ćwiczenia i słownik słówek}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.4\textwidth, clip]{tabela-exercises-words-word_exercises.png}
+    \caption{Diagram ERD tabel ćwiczeń i słownika słówek}
+    \label{fig:erd-exercises-words}
+\end{figure}
+
+Tabela ćwiczeń zawiera typ ćwiczenia, opcjonalny tytuł, identyfikator generacji (używany tylko w migracjach wstecznych do hurtowego usuwania ćwiczeń) oraz treść zapisaną w formacie JSON.
+
+Struktura treści zależy od typu ćwiczenia:
+\begin{itemize}
+    \item \textbf{translation} -- ćwiczone słowo, lista czterech odpowiedzi oraz indeks odpowiedzi poprawnej,
+    \item \textbf{definition} -- ćwiczone słowo, lista trzech definicji oraz indeks definicji poprawnej,
+    \item \textbf{connect} -- dwie listy, lewa z elementami do dopasowania i prawa z ich odpowiednikami. Lista prawa zawiera o jeden element więcej niż lewa, więc jeden z elementów jest zbędny.
+\end{itemize}
+
+Słownik słówek porządkuje słowa występujące w ćwiczeniach. Został on dodany w celu wizualizacji postępów nauki użytkownika. Każde słowo jest unikalne i posiada znacznik informujący, czy jest fałszywym przyjacielem. Słowa pochodzą z ćwiczeń: w ćwiczeniach typu tłumaczenie i definicja jest to ćwiczone słowo, a w ćwiczeniach typu łączenie wszystkie elementy listy lewej.
+
+\subsubsection{Użytkownicy}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth, clip]{tabela-users-email_codes-auth_identities-friendships.png}
+    \caption{Diagram ERD tabel użytkowników, autentykacji i znajomości}
+    \label{fig:erd-users}
+\end{figure}
+
+\paragraph{Autentykacja.} Autentykacja opiera się na dwóch niezależnych mechanizmach, które mogą być powiązane z jednym kontem.
+
+Pierwszy mechanizm to konto z adresem e-mail i hasłem. Tabela użytkowników zawiera adres e-mail, skrót hasła oraz znacznik potwierdzenia adresu. Adres e-mail jest unikalny, przy czym unikalność dotyczy tylko kont, które go posiadają, dzięki czemu konta bez adresu mogą współistnieć. Do potwierdzania adresu służy tabela kodów weryfikacyjnych, w której każdy użytkownik ma co najwyżej jeden aktywny kod wraz z czasem jego wygaśnięcia.
+
+Drugi mechanizm to logowanie przez dostawców zewnętrznych. Tabela tożsamości zewnętrznych wiąże nazwę dostawcy i identyfikator użytkownika u tego dostawcy z kontem w aplikacji. Para ta stanowi klucz główny, więc jedna tożsamość zewnętrzna może należeć tylko do jednego konta, natomiast jedno konto może mieć wiele tożsamości.
+
+\paragraph{Znajomości.} Tabela znajomości opisuje relację między dwoma użytkownikami. Para identyfikatorów jest zapisywana w ustalonej kolejności (pierwszy identyfikator jest zawsze mniejszy od drugiego), co gwarantuje, że relacja między dwiema osobami występuje tylko raz, niezależnie od tego, kto kogo zaprosił. Osoba wysyłająca zaproszenie jest zapisana osobno. Znajomość ma status, którego wartością domyślną jest oczekiwanie na akceptację, oraz datę utworzenia.
+
+\subsubsection{Nauka}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth, clip]{tabela-cards-sessions-user_stats.png}
+    \caption{Diagram ERD tabel fiszek, sesji i statystyk}
+    \label{fig:erd-learning}
+\end{figure}
+
+\paragraph{Fiszki.} Tabela fiszek wiąże użytkownika z ćwiczeniem i zapamiętuje jego postęp w nauce. Klucz główny tworzy para użytkownika i ćwiczenia, więc każde ćwiczenie ma dla użytkownika najwyżej jedną fiszkę. Fiszka zawiera pudełko, w którym się znajduje (odwołanie do enumeracji, domyślnie pudełko nowych fiszek), oraz termin kolejnej powtórki. Ćwiczenia i pudełka są chronione przed usunięciem, dopóki istnieją odwołujące się do nich fiszki.
+
+\paragraph{Sesje.} Tabela sesji rejestruje pojedyncze podejścia użytkownika do nauki. Zawiera identyfikator użytkownika (indeksowany), wyniki sesji zapisane w formacie JSON oraz datę utworzenia. Zbiorcze podsumowania odpowiedzi nie są przechowywane w sesji, ponieważ kolumny z liczbą poprawnych odpowiedzi, liczbą wszystkich odpowiedzi i łącznym czasem zostały usunięte.
+
+\paragraph{Statystyki.} Tabela statystyk zawiera dla każdego użytkownika jeden wiersz ze zbiorczymi danymi o nauce: łączną liczbą poprawnych i wszystkich odpowiedzi, bieżącą i najdłuższą serią dni nauki oraz datą ostatniej aktywności. Wiersz jest usuwany wraz z kontem.
 
 \subsection{Algorytm powtórek}
 Zamiast algorytmów SM-2 czy FSRS, wspomnianych w rozdziale~1, zaimplementowano
@@ -1014,99 +1140,22 @@ system pudełek Leitnera. Jest prostszy, a jego zachowanie łatwo przewidzieć
 i przetestować.
 
 Każda karta znajduje się w jednym z czterech pudełek, z których każde ma
-przypisany interwał powtórki w dniach (listing~\ref{lst:boxes}). Nowa karta
+przypisany interwał powtórki w dniach. Nowa karta
 trafia do pudełka \texttt{new} (1 dzień), kolejne to \texttt{hard}
 (2 dni), \texttt{easy} (7 dni) i \texttt{mature} (30 dni).
 
-\begin{lstlisting}[language=SQL,caption={Pudełka i interwały powtórek (w dniach).},label={lst:boxes}]
-	INSERT INTO "enums" ("id", "class_id", "value", "data")
-	VALUES (201, 2, 'new', '1'), (202, 2, 'hard', '2'),
-	(203, 2, 'easy', '7'), (204, 2, 'mature', '30');
-\end{lstlisting}
-
-Po zakończeniu sesji serwer przenosi każdą kartę do innego pudełka
-(listing~\ref{lst:resolve}). Poprawna odpowiedź przesuwa kartę o jedno pudełko
+Po zakończeniu sesji serwer przenosi każdą kartę do innego pudełka. Poprawna odpowiedź przesuwa kartę o jedno pudełko
 dalej, z tym że karta z ostatniego pudełka w nim zostaje. Błędna odpowiedź
 cofa kartę do pudełka \texttt{new}, niezależnie od tego, jak daleko zaszła.
 Termin następnej powtórki wynika z interwału nowego pudełka i zapisywany jest
 w polu \texttt{review\_at} tabeli \texttt{cards}.
 
-\begin{lstlisting}[language=Python,caption={Przeniesienie karty do innego pudełka po odpowiedzi.},label={lst:resolve}]
-	if results[card['exercise_id']]:
-	box_id = box_ids[min(current_idx + 1, len(box_ids) - 1)]
-	else:
-	box_id = box_ids[0]
-\end{lstlisting}
-
 Endpoint \texttt{GET /sessions/next} zwraca karty, dla których termin
 powtórki już minął.
 
-\subsection{Uwierzytelnianie i autoryzacja}
-% TODO: opis JWT, haszowania haseł, zabezpieczenia endpointów
-\begin{lstlisting}[language=Python,caption={Generowanie i weryfikacja tokenu JWT.},label={lst:jwt}]
-def create_token(user_id: int) -> str:
-    payload = {'sub': str(user_id), 'exp': datetime.now(timezone.utc) + timedelta(minutes=JWT_TTL_MIN)}
-    return jwt.encode(payload, JWT_SECRET, algorithm='HS256')
-
-def get_current_user_id(creds = Depends(bearer)) -> int:
-    try:
-        payload = jwt.decode(creds.credentials, JWT_SECRET, algorithms=['HS256'])
-        return int(payload['sub'])
-    except Exception:
-        raise HTTPException(status_code=401, detail='Invalid or expired token')
-\end{lstlisting}
-
-\begin{lstlisting}[language=Python,caption={Haszowanie haseł.},label={lst:bcrypt}]
-def hash_password(password: str) -> str:
-    return bcrypt.hashpw(password.encode(), bcrypt.gensalt()).decode()
-\end{lstlisting}
-
-\subsection{Weryfikacja e-mail i logowanie społecznościowe}
-% TODO: opis kodów weryfikacyjnych i logowania przez dostawców OIDC
-\begin{lstlisting}[language=Python,caption={Zapis kodu weryfikacyjnego z czasem ważności.},label={lst:email-code}]
-def set(self, user_id, code, ttl_minutes=15):
-    expires_at = (clock.utcnow() + timedelta(minutes=ttl_minutes)).isoformat()
-    ...
-\end{lstlisting}
-
-\begin{lstlisting}[language=Python,caption={Weryfikacja tokenu dostawcy tożsamości.},label={lst:oidc}]
-claims = jwt.decode(id_token, public_key, algorithms=['RS256'], audience=audience, issuer=issuer)
-return claims['sub'], claims.get('email')
-\end{lstlisting}
-
-\subsection{Moduł znajomych}
-% TODO: opis zaproszeń, statusów i kontroli dostępu do danych znajomych
-\begin{lstlisting}[language=Python,caption={Kontrola dostępu do sesji innego użytkownika.},label={lst:friends-access}]
-if other_id != user_id and not FriendDao().are_friends(user_id, other_id):
-    raise HTTPException(status_code=403, detail="Not friends")
-\end{lstlisting}
-
-\begin{lstlisting}[language=SQL,caption={Ograniczenie zapewniające jeden rekord na parę użytkowników.},label={lst:friends-check}]
-CHECK ("user_id_1" < "user_id_2")
-\end{lstlisting}
-
-\subsection{Powiadomienia push}
-% TODO: opis integracji z Firebase Cloud Messaging
-\begin{lstlisting}[language=Python,caption={Wysyłanie powiadomień na urządzenia użytkownika.},label={lst:push}]
-def send_push_to_user(user_id: int, title: str, body: str, data: dict | None = None) -> None:
-    from dao import DeviceTokenDao
-    for token in DeviceTokenDao().get_tokens(user_id):
-        send_push(token, title, body, data)
-\end{lstlisting}
-
 \subsection{Kontrola czasu na potrzeby testów}
-% TODO: opis przesunięcia zegara serwera i jego zastosowania w testach
-\begin{lstlisting}[language=Python,caption={Wyrażenie SQL uwzględniające przesunięcie czasu.},label={lst:clock-sql}]
-def sql_now() -> str:
-    return f"datetime('now', '{sql_modifier()}')"
-\end{lstlisting}
 
-\begin{lstlisting}[language=Python,caption={Endpoint przesuwający zegar serwera.},label={lst:clock-endpoint}]
-@app.post("/debug/time/advance")
-async def advance_time(body: TimeAdvanceRequest, ...):
-    _require_time_control()
-    clock.advance(timedelta(days=body.days, hours=body.hours, minutes=body.minutes))
-\end{lstlisting}
+Aby testować funkcje zależne od czasu (terminy powtórek, serie dni nauki, wygasanie kodów weryfikacyjnych) bez oczekiwania na jego upływ, serwer pozwala przesunąć własny zegar do przodu. Przesunięcie jest przechowywane w pamięci i uwzględniane zarówno w kodzie aplikacji, jak i w zapytaniach do bazy danych. Funkcja jest domyślnie wyłączona i włączana zmienną środowiskową, a jej obsługę zapewniają punkty końcowe do odczytu, zwiększania i zerowania przesunięcia.
 
 \section{Warstwa kliencka - aplikacja mobilna}
 \subsection{Wykorzystane technologie}
@@ -1576,18 +1625,110 @@ do gałęzi \texttt{master}, a po wdrożeniu produkcyjnym do gałęzi
 \chapter{\ChapterTitleResults}
 \label{sec:wyniki-projektu}
 
-% poniższą zawartość rodziału należy usunąć z finalnej wersji pracy.
-\emph{Wskazanie wyników projektu (co konkretnie udało się uzyskać: oprogramowanie, dokumentacja, raporty z testów/wdrożenia, itd.), prezentacja wyników i ocena ich użyteczności (jak zostało to zweryfikowane --- np.\ wnioski klienta/użytkownika, zrealizowane testy wydajnościowe, itd.), istniejące ograniczenia i propozycje dalszych prac.}
+Ogólnie rzecz biorąc projekt został zakończony z powodzeniem. Udało się zaimplementować większość początkowych założeń, a aplikacja jest użyteczna. Jej rdzeniem są trzy typy ćwiczeń ukierunkowane na fałszywych przyjaciół, którymi steruje system powtórek w interwałach, dzięki czemu użytkownik częściej wraca do słówek sprawiających mu trudność niż do tych już opanowanych.
 
-\section{Uzyskane rezultaty}
-\subsection{Aplikacja mobilna}
-% TODO: zrzuty ekranów głównych ekranów, zrealizowane user stories (US-01 -- US-07)
+\section{Zaimplementowane elementy aplikacji}
 
-\section{Ograniczenia}
-% TODO: znane braki (np. funkcje z priorytetu COULD, nieobsłużone przypadki)
+\subsection{Ekran główny}
 
-\section{Propozycje dalszych prac}
-% TODO: kierunki rozwoju (np. system grywalizacji, nowe typy ćwiczeń)
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.3\textwidth]{wyniki-menu-glowne.jpg}
+    \caption{Ekran główny aplikacji.}
+    \label{fig:wyniki-menu}
+\end{figure}
+
+Ekran główny jest punktem wyjścia do wszystkich ćwiczeń i przy każdym z nich pokazuje liczbę pozycji oczekujących na powtórkę. Jeśli powtórek nie ma, aplikacja informuje o tym komunikatem.
+
+\subsection{Ćwiczenia}
+
+Aplikacja udostępnia trzy typy ćwiczeń. Każda sesja kończy się tym samym ekranem podsumowania, opisanym w dalszej części.
+
+\subsubsection{Tłumaczenie}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[height=0.49\textwidth]{wyniki-tlumaczenie-widok.jpg}
+    \hspace{0.04\textwidth}
+    \includegraphics[height=0.49\textwidth]{wyniki-tlumaczenie-bledna.jpg}
+    \caption{Ćwiczenie typu tłumaczenie: widok ćwiczenia i wybór błędnej odpowiedzi.}
+    \label{fig:wyniki-tlumaczenie}
+\end{figure}
+
+W ćwiczeniu ,,Wybierz tłumaczenie'' użytkownik widzi słowo w języku obcym i wybiera jego polskie tłumaczenie spośród kilku opcji, wśród których są fałszywe odpowiedniki, np. dla słowa \textit{actual} jest to \textit{aktualny}. Po wyborze aplikacja informuje, czy odpowiedź była poprawna, i przechodzi do następnego słowa.
+
+\subsubsection{Definicja}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[height=0.49\textwidth]{wyniki-definicja-widok.jpg}
+    \hspace{0.04\textwidth}
+    \includegraphics[height=0.49\textwidth]{wyniki-definicja-bledna.jpg}
+    \caption{Ćwiczenie typu definicja: widok ćwiczenia i wybór błędnej odpowiedzi.}
+    \label{fig:wyniki-definicja}
+\end{figure}
+
+W ćwiczeniu ,,Wybierz definicję'' użytkownik wybiera właściwą definicję słowa spośród definicji w języku obcym, więc musi zrozumieć jego znaczenie bez pośrednictwa języka polskiego.
+
+\subsubsection{Łączenie w pary}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[height=0.49\textwidth]{wyniki-laczenie-widok.jpg}
+    \hspace{0.04\textwidth}
+    \includegraphics[height=0.49\textwidth]{wyniki-laczenie-pary.jpg}
+    \caption{Ćwiczenie typu łączenie: widok początkowy i dodawanie połączeń.}
+    \label{fig:wyniki-laczenie}
+\end{figure}
+
+W ćwiczeniu ,,Połącz w pary'' użytkownik łączy słowa z dwóch kolumn w języku obcym, a każde połączenie jest oznaczane linią, którą można cofnąć. W prawej kolumnie jest o jedną opcję więcej, więc jedna z nich pozostaje bez pary.
+
+\subsection{Podsumowanie sesji}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[height=0.49\textwidth]{wyniki-podsumowanie.jpg}
+    \hspace{0.04\textwidth}
+    \includegraphics[height=0.49\textwidth]{wyniki-przeglad-wybor.jpg}
+    \hspace{0.04\textwidth}
+    \includegraphics[height=0.49\textwidth]{wyniki-przeglad-laczenie.jpg}
+    \caption{Podsumowanie sesji oraz szczegóły wyników dla ćwiczenia z wyborem odpowiedzi i ćwiczenia z łączeniem.}
+    \label{fig:wyniki-podsumowanie}
+\end{figure}
+
+Po zakończeniu sesji pojawia się podsumowanie z liczbą poprawnie wykonanych ćwiczeń. Użytkownik może z niego wrócić do menu głównego albo przejść do szczegółów sesji, gdzie widzi swoją odpowiedź oraz odpowiedź poprawną. W ćwiczeniach typu łączenie oceniana jest każda para osobno.
+
+\section{Realizacja założeń}
+
+\subsection{Zrealizowane funkcje}
+
+Zrealizowano ćwiczenia wszystkich trzech typów wraz z podsumowaniem sesji (US-01, US-02) oraz menu główne ze statystykami i liczbą oczekujących powtórek (US-03). Działa konto użytkownika z możliwością zmiany pseudonimu i hasła (US-04, US-06) oraz moduł znajomych z podglądem ich statystyk (US-07). W ramach powiadomień (US-08) zaimplementowano skrzynkę powiadomień wewnątrz aplikacji.
+
+\subsection{Funkcje niezaplanowane}
+
+W trakcie prac pojawiło się kilka funkcji, których nie przewidywały pierwotne założenia. Najważniejszą z nich jest słownik słówek, który pokazuje użytkownikowi, które słowa zna, których jeszcze nie opanował i które z nich są fałszywymi przyjaciółmi. Statystyki rozszerzono o skuteczność w podziale na typy ćwiczeń oraz o znajomość słówek, a po każdej sesji użytkownik może przejrzeć szczegóły swoich odpowiedzi. W ustawieniach można ponadto wybrać awatar i motyw aplikacji. Do bazy dodano także ćwiczenia z prawdziwymi odpowiednikami, czyli słowami niebędącymi fałszywymi przyjaciółmi, aby użytkownik nie mógł z góry zakładać, że podobne słowo jest błędną odpowiedzią. Na potrzeby testów serwer otrzymał również mechanizm przesuwania zegara.
+
+\subsection{Niezrealizowane funkcje}
+
+Nie udało się zrealizować tabel rankingowych (US-05) ani powiadomień push w aplikacji mobilnej. Poza zakresem pozostały własne zestawy ćwiczeń, panel administratora i podział tematyczny zadań (US-09 -- US-11), a zgodnie z założeniami świadomie pominięto wspólną grę w czasie rzeczywistym i integracje z zewnętrznymi serwisami (US-12, US-13).
+
+\section{Przemyślenia}
+
+Zaskakująco dużym wyzwaniem okazało się odróżnienie naszej aplikacji od standardowych aplikacji do nauki języków. Trudno było również pokazać rzeczywiste postępy użytkownika w nauce fałszywych przyjaciół. Pojawił się także problem polegający na tym, że użytkownik mógł łatwo się domyślić, że słowo podobne fonetycznie do obcego nie jest poprawną odpowiedzią.
+
+\section{Plany rozwoju}
+
+\subsection{Rozwój funkcji aplikacji}
+
+W pierwszej kolejności warto dodać tabele rankingowe i elementy grywalizacji, takie jak osiągnięcia, poziomy czy wyzwania między znajomymi. Użytkownicy powinni też otrzymywać powiadomienia push o zbliżających się powtórkach, a także móc tworzyć własne zestawy ćwiczeń i wybierać je tematycznie. Przydatny byłby również tryb offline z synchronizacją wyników.
+
+\subsection{Rozwój treści i ćwiczeń}
+
+Zbiór ćwiczeń można wzbogacić o nowe typy, na przykład wpisywanie odpowiedzi oraz ćwiczenia ze słuchu lub z wymową. Baza fałszywych przyjaciół wymaga rozszerzenia o kolejne słowa, a docelowo aplikacja mogłaby obsługiwać inne pary językowe.
+
+\subsection{Rozwój systemu}
+
+Po stronie systemu przydatny byłby panel administratora do zarządzania kontami i treścią oraz wersja aplikacji na iOS. Algorytm powtórek można dostroić na podstawie danych o rzeczywistym użyciu, a w dalszej perspektywie dodać wspólną grę w czasie rzeczywistym.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \printbibliography
