@@ -80,7 +80,17 @@ backend=biber]{biblatex}
     showstringspaces=false,
     showtabs=false,
     tabsize=2
-  }
+}
+\lstdefinelanguage{Kotlin}{
+    keywords={package, import, class, object, data, enum, interface, fun, val,
+        var, private, internal, override, suspend, init, constructor, return,
+        if, else, when, for, while, try, catch, finally, throw, is, in, as,
+        null, true, false, this},
+    sensitive=true,
+    morecomment=[l]{//},
+    morecomment=[s]{/*}{*/},
+    morestring=[b]"
+}
 
 \SetAlgorithmName{\LangAlgorithm}{\LangAlgorithmRef}{\LangListOfAlgorithms}
 \newcommand{\listofalgorithmes}{\tocfile{\listalgorithmcfname}{loa}}
@@ -1243,6 +1253,75 @@ Podział na warstwy odzwierciedla struktura pakietów aplikacji:
     \item \texttt{di} - moduły wstrzykiwania zależności,
     \item \texttt{navigation} - graf nawigacji i definicje tras.
 \end{itemize}
+
+Stan każdego ekranu opisuje osobna, niemodyfikowalna klasa danych z pakietu
+\texttt{ui.state}. Przykładowo \texttt{FriendsUiState} zawiera listę znajomych
+oraz informacje o trwającym ładowaniu i ewentualnym błędzie. Model widoku
+przechowuje stan w obiekcie \texttt{MutableStateFlow}, a na zewnątrz udostępnia
+go wyłącznie do odczytu jako \texttt{StateFlow} (listing~\ref{lst:viewmodel}).
+Każda zmiana tworzy nową kopię stanu metodą \texttt{copy}. Ekran obserwuje stan
+wywołaniem \texttt{collectAsState()} i odświeża się automatycznie po każdej
+zmianie. Zapytania do serwera model widoku wykonuje w korutynach uruchamianych
+w zakresie \texttt{viewModelScope}, dzięki czemu są one przerywane, gdy model
+widoku przestaje być potrzebny, np. po opuszczeniu ekranu.
+
+\begin{lstlisting}[language=Kotlin,caption={Udostępnianie stanu ekranu znajomych (fragment klasy \texttt{FriendsViewModel}).},label={lst:viewmodel}]
+@HiltViewModel
+class FriendsViewModel @Inject constructor(
+    private val repository: FriendRepository
+) : ViewModel() {
+    private val _state = MutableStateFlow(FriendsUiState(isLoading = true))
+    val state = _state.asStateFlow()
+
+    init {
+        viewModelScope.launch {
+            val loaded = loadFriends()
+            _state.update {
+                it.copy(isLoading = false, loadFailed = !loaded)
+            }
+        }
+    }
+
+    private suspend fun loadFriends(): Boolean {
+        return try {
+            val overview = repository.getOverview()
+            _state.update {
+                it.copy(friends = sortFriends(overview.friends))
+            }
+            true
+        } catch (e: Exception) {
+            false
+        }
+    }
+}
+\end{lstlisting}
+
+Obiekty, z których korzystają modele widoku i repozytoria, dostarcza biblioteka
+Hilt. Wystarczy oznaczyć klasę aplikacji adnotacją \texttt{@HiltAndroidApp},
+a modele widoku adnotacją \texttt{@HiltViewModel}, aby Hilt sam je tworzył
+i przekazywał im zależności przez konstruktor. Sposób tworzenia obiektów
+z zewnętrznych bibliotek opisują moduły z pakietu \texttt{di}:
+\begin{itemize}
+    \item \texttt{NetworkModule} - klient HTTP, Retrofit i interfejsy API,
+    \item \texttt{AuthModule} - zapis tokenu na urządzeniu,
+    \item \texttt{SettingsModule} - zapis ustawień na urządzeniu.
+\end{itemize}
+Repozytoria i klient HTTP istnieją w jednej instancji (\texttt{@Singleton}),
+wspólnej dla całej aplikacji. Przekazywanie zależności przez konstruktor
+ułatwia też testowanie, ponieważ w testach można przekazać do modelu widoku
+fałszywe repozytorium.
+
+Aplikacja składa się z jednej aktywności (\texttt{MainActivity}), a przechodzenie
+między ekranami obsługuje biblioteka Navigation Compose. Wszystkie ekrany
+i przejścia między nimi zdefiniowano w jednym grafie nawigacji
+(\texttt{NavGraph}), a nazwy tras w obiekcie \texttt{Routes}. Ekranem startowym
+jest ekran logowania, który po wykryciu zapisanego tokenu od razu przekierowuje
+użytkownika do menu głównego. Po zakończeniu ćwiczenia aplikacja przechodzi do
+ekranu podsumowania i przekazuje w trasie wynik, liczbę pytań oraz rodzaj
+ćwiczenia. Ekrany nie odwołują się bezpośrednio do grafu nawigacji, tylko
+otrzymują funkcje wywoływane przy przejściu, np. \texttt{onNavigateBack}. O tym,
+dokąd prowadzi dane przejście, decyduje wyłącznie graf nawigacji, dlatego zmiana
+tras lub kolejności ekranów nie wymaga modyfikowania samych ekranów.
 
 % \subsection{Sesja ćwiczeń}
 % TODO
