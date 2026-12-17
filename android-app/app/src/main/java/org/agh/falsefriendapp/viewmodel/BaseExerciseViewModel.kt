@@ -30,8 +30,16 @@ abstract class BaseExerciseViewModel(
         totalCorrectAnswers = 0
 
         _state.value = BaseExerciseUiState.Success(
-            exercises = exercises,
+            exercises = exercises.map { shuffleOptions(it) },
             currentIndex = 0
+        )
+    }
+
+    private fun shuffleOptions(exercise: BaseExercise): BaseExercise {
+        val order = exercise.options.indices.shuffled()
+        return exercise.copy(
+            options = order.map { exercise.options[it] },
+            correctAnswerIndex = order.indexOf(exercise.correctAnswerIndex)
         )
     }
 
