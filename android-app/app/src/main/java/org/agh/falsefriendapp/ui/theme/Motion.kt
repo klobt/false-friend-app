@@ -2,6 +2,7 @@ package org.agh.falsefriendapp.ui.theme
 
 import androidx.compose.animation.core.Spring
 import androidx.compose.ui.graphics.TransformOrigin
+import androidx.compose.ui.unit.dp
 import kotlin.time.Duration.Companion.milliseconds
 
 const val TRANSITION_DURATION_MS = 300
@@ -32,3 +33,22 @@ const val BELL_SWING_MS = 600
 const val BELL_JIGGLE_STEP_MS = 60
 const val BELL_RETURN_MS = 450
 val BELL_PIVOT = TransformOrigin(0.5f, 0f)
+
+val RESULT_EFFECT_DELAY = 350.milliseconds
+const val RING_FILL_MS = 900
+const val RING_FILL_MIN_MS = 250
+const val RING_COLOR_MS = 200
+const val PARTICLE_GRAVITY = 900f
+
+const val BOMB_FUSE_MS = 500
+const val BOMB_BURST_MS = 900
+const val BOMB_WOBBLE_DEGREES = 12f
+const val SHAKE_MS = 250
+val SHAKE_OFFSET = 8.dp
+const val DEBRIS_COUNT = 30
+
+const val SPARKLE_MS = 1400
+const val SPARKLE_COUNT = 10
+
+const val CONFETTI_MS = 2000
+const val CONFETTI_COUNT = 70
