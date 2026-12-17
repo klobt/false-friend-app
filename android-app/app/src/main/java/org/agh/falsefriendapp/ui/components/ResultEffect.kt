@@ -25,10 +25,8 @@ import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.rotate
 import androidx.compose.ui.graphics.drawscope.withTransform
 import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.layout.LayoutCoordinates
 import androidx.compose.ui.layout.onGloballyPositioned
-import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.LocalInspectionMode
 import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.text.TextStyle
@@ -138,7 +136,6 @@ fun ResultEffectHost(
     val reveal = remember { Animatable(if (startsRevealed) 1f else 0f) }
     val fuse = remember { Animatable(0f) }
     val burst = remember { Animatable(0f) }
-    val haptic = LocalHapticFeedback.current
 
     val scheme = MaterialTheme.colorScheme
     val colors = when (level) {
@@ -183,7 +180,6 @@ fun ResultEffectHost(
         reveal.animateTo(1f, tween(ringFillMs(progress), easing = FastOutSlowInEasing))
         if (level == ScoreLevel.LOW) {
             fuse.animateTo(1f, tween(BOMB_FUSE_MS, easing = LinearEasing))
-            haptic.performHapticFeedback(HapticFeedbackType.LongPress)
         }
         burst.animateTo(1f, tween(level.burstMs(), easing = LinearEasing))
     }
