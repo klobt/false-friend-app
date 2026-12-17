@@ -326,8 +326,8 @@ private fun rememberDayChart(
 @Composable
 private fun rememberAxisLabel(): TextComponent {
     return rememberTextComponent(
-        style = MaterialTheme.typography.labelSmall.copy(
-            color = MaterialTheme.colorScheme.onSurfaceVariant
+        style = MaterialTheme.typography.labelMedium.copy(
+            color = MaterialTheme.colorScheme.onSurface
         )
     )
 }

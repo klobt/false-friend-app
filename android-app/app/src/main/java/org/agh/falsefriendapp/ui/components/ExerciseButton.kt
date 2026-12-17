@@ -11,8 +11,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.hapticfeedback.HapticFeedbackType
-import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.unit.dp
 import org.agh.falsefriendapp.ui.theme.ANSWER_FEEDBACK_DELAY
 import org.agh.falsefriendapp.ui.theme.BUTTON_SWELL_SCALE
@@ -26,7 +24,6 @@ fun ExerciseButton(
     enabled: Boolean,
     onClick: () -> Unit
 ) {
-    val haptic = LocalHapticFeedback.current
     val tilt = remember { Animatable(0f) }
     val swell = remember { Animatable(1f) }
     val feedbackMs = ANSWER_FEEDBACK_DELAY.inWholeMilliseconds.toInt()
@@ -34,7 +31,6 @@ fun ExerciseButton(
 
     LaunchedEffect(isSelected) {
         if (isSelected && !isCorrectOption) {
-            haptic.performHapticFeedback(HapticFeedbackType.LongPress)
             BUTTON_TILT_ANGLES.forEach {
                 tilt.animateTo(it, tween(feedbackMs / BUTTON_TILT_ANGLES.size))
             }

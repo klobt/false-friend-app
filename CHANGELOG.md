@@ -3,6 +3,20 @@
 ## [Unreleased]
 ### Dodano
 - Skuteczność według rodzaju ćwiczenia na ekranie statystyk.
+- Animacja wyniku na ekranie podsumowania: wypełniający się pierścień, a po nim konfetti, iskierki lub wybuch bomby, zależnie od wyniku.
+
+### Zmieniono
+- Pomarańczowa kolorystyka aplikacji w jasnym i ciemnym motywie.
+- Wykresy i podsumowanie statystyk obejmują ostatnie 14 dni zamiast 30.
+- Szersze słupki oraz większe i wyraźniejsze etykiety osi na wykresach statystyk.
+- Losowa kolejność odpowiedzi w ćwiczeniach "Wybierz tłumaczenie" i "Wybierz definicję".
+
+### Usunięto
+- Wibracja przy błędnej odpowiedzi.
+
+### Naprawiono
+- Skrócona z wielokropkiem pierwsza data na osi wykresów statystyk.
+- Zbyt duże słowa w kafelkach siatki przy powiększonej czcionce w telefonie.
 
 ## [0.7.0] - 2026-11-29
 ### Dodano
@@ -19,12 +33,10 @@
 ### Zmieniono
 - Nowa kolorystyka aplikacji w jasnym i ciemnym motywie.
 - Szary płomień serii dni, gdy seria nie trwa.
-- Wykresy i podsumowanie statystyk obejmują ostatnie 14 dni zamiast 30.
 
 ### Naprawiono
 - Szybkie podwójne kliknięcie nie zalicza już odpowiedzi na kolejne pytanie.
 - Komunikat "Nieprawidłowy e-mail lub hasło" przy błędnym haśle zamiast ogólnego błędu.
-- Skrócona z wielokropkiem pierwsza data na osi wykresów statystyk.
 
 ## [0.6.0] - 2026-11-21
 ### Dodano

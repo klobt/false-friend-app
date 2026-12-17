@@ -5,7 +5,6 @@ import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.advanceUntilIdle
 import kotlinx.coroutines.test.currentTime
 import kotlinx.coroutines.test.runTest
-import org.agh.falsefriendapp.data.model.BaseExercise
 import org.agh.falsefriendapp.data.model.network.BaseExerciseContentDto
 import org.agh.falsefriendapp.data.model.network.BaseExerciseDto
 import org.agh.falsefriendapp.data.model.network.SessionRequest
@@ -14,6 +13,7 @@ import org.agh.falsefriendapp.ui.state.BaseExerciseUiState
 import org.agh.falsefriendapp.ui.state.ReviewItem
 import org.agh.falsefriendapp.ui.theme.ANSWER_FEEDBACK_DELAY
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import java.io.IOException
@@ -33,18 +33,36 @@ class BaseExerciseViewModelTest {
     fun `loads today's translation exercises`() = runTest(mainDispatcherRule.dispatcher) {
         val (viewModel, api) = start(GIFT, ACTUAL)
 
+        val loaded = viewModel.success()
+        assertEquals(0, loaded.currentIndex)
+        assertEquals(null, loaded.selectedAnswerIndex)
+        assertEquals(listOf(1 to "gift", 2 to "actual"), loaded.exercises.map { it.id to it.sentence })
         assertEquals(
-            BaseExerciseUiState.Success(
-                exercises = listOf(
-                    BaseExercise(1, "gift", correctAnswerIndex = 1, listOf("trucizna", "prezent", "dar losu")),
-                    BaseExercise(2, "actual", correctAnswerIndex = 0, listOf("rzeczywisty", "aktualny", "obecny"))
-                ),
-                currentIndex = 0
+            listOf(
+                listOf("dar losu", "prezent", "trucizna"),
+                listOf("aktualny", "obecny", "rzeczywisty")
             ),
-            viewModel.state.value
+            loaded.exercises.map { it.options.sorted() }
+        )
+        assertEquals(
+            listOf("prezent", "rzeczywisty"),
+            loaded.exercises.map { it.options[it.correctAnswerIndex] }
         )
         assertEquals(listOf(ReviewRequest("translation", limit = 10, offset = 0)), api.reviewRequests)
         assertEquals(listOf(listOf(1, 2)), api.exerciseRequests)
+    }
+
+    @Test
+    fun `correct answer does not always stay first`() = runTest(mainDispatcherRule.dispatcher) {
+        val exercises = (1..10).map { id ->
+            translation(id, "word $id", correct = 0, "dobra", "zła 1", "zła 2", "zła 3")
+        }
+        val (viewModel, _) = start(*exercises.toTypedArray())
+
+        val loaded = viewModel.success().exercises
+        assertEquals(10, loaded.size)
+        assertTrue(loaded.all { it.options[it.correctAnswerIndex] == "dobra" })
+        assertTrue(loaded.any { it.correctAnswerIndex != 0 })
     }
 
     @Test
@@ -95,11 +113,12 @@ class BaseExerciseViewModelTest {
     fun `second answer during the highlight is ignored`() = runTest(mainDispatcherRule.dispatcher) {
         val (viewModel, api) = start(GIFT, ACTUAL)
 
-        viewModel.onAnswerSelected(1)
-        viewModel.onAnswerSelected(0)
-        assertEquals(1, viewModel.success().selectedAnswerIndex)
+        viewModel.answer("prezent")
+        val highlighted = viewModel.success()
+        viewModel.answer("trucizna")
+        assertEquals(highlighted, viewModel.success())
         advanceUntilIdle()
-        viewModel.onAnswerSelected(0)
+        viewModel.answer("rzeczywisty")
         advanceUntilIdle()
 
         val finished = viewModel.state.value as BaseExerciseUiState.Finished
@@ -112,24 +131,30 @@ class BaseExerciseViewModelTest {
         runTest(mainDispatcherRule.dispatcher) {
             val (viewModel, api) = start(GIFT, ACTUAL, FABRIC)
 
-            viewModel.onAnswerSelected(1)
+            viewModel.answer("prezent")
             advanceUntilIdle()
-            viewModel.onAnswerSelected(1)
+            viewModel.answer("aktualny")
             advanceUntilIdle()
-            viewModel.onAnswerSelected(2)
+            viewModel.answer("tkanina")
             advanceUntilIdle()
 
+            val finished = viewModel.state.value as BaseExerciseUiState.Finished
+            assertEquals(2, finished.correctAnswers)
+            assertEquals(3, finished.totalQuestions)
             assertEquals(
-                BaseExerciseUiState.Finished(
-                    correctAnswers = 2,
-                    totalQuestions = 3,
-                    reviewItems = listOf(
-                        ReviewItem.Choice("gift", listOf("trucizna", "prezent", "dar losu"), 1, 1),
-                        ReviewItem.Choice("actual", listOf("rzeczywisty", "aktualny", "obecny"), 0, 1),
-                        ReviewItem.Choice("fabric", listOf("fabryka", "fabuła", "tkanina"), 2, 2)
-                    )
+                listOf(
+                    Triple("gift", "prezent", "prezent"),
+                    Triple("actual", "rzeczywisty", "aktualny"),
+                    Triple("fabric", "tkanina", "tkanina")
                 ),
-                viewModel.state.value
+                finished.reviewItems.map { item ->
+                    val choice = item as ReviewItem.Choice
+                    Triple(
+                        choice.question,
+                        choice.options[choice.correctAnswerIndex],
+                        choice.options[choice.selectedAnswerIndex]
+                    )
+                }
             )
             assertEquals(
                 SessionRequest(
@@ -159,6 +184,11 @@ private fun TestScope.start(
 
 private fun BaseExerciseViewModel.success(): BaseExerciseUiState.Success {
     return state.value as BaseExerciseUiState.Success
+}
+
+private fun BaseExerciseViewModel.answer(text: String) {
+    val current = success()
+    onAnswerSelected(current.exercises[current.currentIndex].options.indexOf(text))
 }
 
 private fun translation(id: Int, word: String, correct: Int, vararg answers: String): BaseExerciseDto {
