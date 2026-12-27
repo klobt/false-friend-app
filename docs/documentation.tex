@@ -1160,7 +1160,7 @@ cofa kartę do pudełka \texttt{new}, niezależnie od tego, jak daleko zaszła.
 Termin następnej powtórki wynika z interwału nowego pudełka i zapisywany jest
 w polu \texttt{review\_at} tabeli \texttt{cards}.
 
-Endpoint \texttt{GET /sessions/next} zwraca karty, dla których termin
+Endpoint \texttt{GET /reviews/today} zwraca karty, dla których termin
 powtórki już minął.
 
 \subsection{Kontrola czasu na potrzeby testów}
@@ -1307,47 +1307,157 @@ z zewnętrznych bibliotek opisują moduły z pakietu \texttt{di}:
     \item \texttt{SettingsModule} - zapis ustawień na urządzeniu.
 \end{itemize}
 Repozytoria i klient HTTP istnieją w jednej instancji (\texttt{@Singleton}),
-wspólnej dla całej aplikacji. Przekazywanie zależności przez konstruktor
-ułatwia też testowanie, ponieważ w testach można przekazać do modelu widoku
-fałszywe repozytorium.
+wspólnej dla całej aplikacji.
 
 Aplikacja składa się z jednej aktywności (\texttt{MainActivity}), a przechodzenie
 między ekranami obsługuje biblioteka Navigation Compose. Wszystkie ekrany
-i przejścia między nimi zdefiniowano w jednym grafie nawigacji
-(\texttt{NavGraph}), a nazwy tras w obiekcie \texttt{Routes}. Ekranem startowym
-jest ekran logowania, który po wykryciu zapisanego tokenu od razu przekierowuje
-użytkownika do menu głównego. Po zakończeniu ćwiczenia aplikacja przechodzi do
-ekranu podsumowania i przekazuje w trasie wynik, liczbę pytań oraz rodzaj
-ćwiczenia. Ekrany nie odwołują się bezpośrednio do grafu nawigacji, tylko
+i przejścia między nimi zdefiniowano w jednym grafie nawigacji \texttt{NavGraph}.
+Ekranem startowym jest ekran logowania, który po wykryciu zapisanego tokenu od razu
+przekierowuje użytkownika do menu głównego. Po zakończeniu ćwiczenia aplikacja
+przechodzi do ekranu podsumowania i przekazuje w trasie wynik, liczbę pytań oraz
+rodzaj ćwiczenia. Ekrany nie odwołują się bezpośrednio do grafu nawigacji, tylko
 otrzymują funkcje wywoływane przy przejściu, np. \texttt{onNavigateBack}. O tym,
 dokąd prowadzi dane przejście, decyduje wyłącznie graf nawigacji, dlatego zmiana
 tras lub kolejności ekranów nie wymaga modyfikowania samych ekranów.
 
-% \subsection{Sesja ćwiczeń}
-% TODO
-% wspólny BaseExerciseViewModel dla trzech rodzajów ćwiczeń; sprawdzanie odpowiedzi
-% lokalnie na podstawie klucza (odwołanie do 3.1); podsumowanie i wysłanie wyników
-% jednym żądaniem; przegląd odpowiedzi; "Połącz pary": rysowanie połączeń na Canvas,
-% cofanie, słowo bez pary; listing: onAnswerSelected
+\subsection{Komunikacja z serwerem i obsługa błędów}
+Punkty końcowe API opisano w czterech interfejsach biblioteki Retrofit:
+\texttt{LoginApi}, \texttt{UserApi}, \texttt{ExerciseApi} i \texttt{FriendApi}.
+Korzystają z nich wyłącznie repozytoria. Odpowiedzi serwera są zamieniane na
+osobne klasy z pakietu \texttt{data.model.network}, następnie repozytorium przekształca
+je na modele
+aplikacji za pomocą funkcji mapujących. Dzięki temu
+zmiana formatu danych w API wymaga poprawek tylko w warstwie danych, a nie na
+ekranach. Nieznane pola w odpowiedzi są pomijane, więc dodanie nowego pola po
+stronie serwera nie powoduje błędów w starszych wersjach aplikacji.
 
-% \subsection{Komunikacja z serwerem i obsługa błędów}
-% TODO
-% interfejsy Retrofit; modele sieciowe i mapowanie na modele aplikacji; ekrany
-% ładowania i błędu; komunikaty błędów logowania; AuthInterceptor i reakcja na 401
-% (odwołanie do 3.1); przechowywanie tokenu i ustawień w DataStore;
-% listing: AuthInterceptor, localhost
+Adres serwera zależy od wariantu aplikacji. Wersja produkcyjna (\texttt{release})
+łączy się przez HTTPS z wdrożonym serwerem, a wersja deweloperska (\texttt{debug})
+domyślnie z serwerem uruchomionym lokalnie, dostępnym z emulatora pod adresem
+\texttt{10.0.2.2:8000}. Adres ten można zmienić w pliku \texttt{local.properties},
+który nie trafia do repozytorium. Zgodę na nieszyfrowany ruch HTTP dodano tylko
+w manifeście wersji deweloperskiej.
 
-% \subsection{Interfejs użytkownika}
-% TODO
-% Material 3, motyw jasny i ciemny, kolory rodzajów ćwiczeń, czcionka Nunito;
-% komponenty wielokrotnego użytku (ui/components); animacje (Motion.kt);
-% wykresy statystyk (Vico)
+Ćwiczenia pobierane są w dwóch krokach. Najpierw \texttt{ExerciseRepository}
+wysyła żądanie \texttt{GET /reviews/today} z rodzajem ćwiczenia i limitem,
+a serwer zwraca identyfikatory ćwiczeń przeznaczonych do powtórki. Potem
+aplikacja pobiera ich treść żądaniem \texttt{GET /exercises}. Jedna sesja
+obejmuje do 10 ćwiczeń typu tłumaczenie lub definicja albo do 3 ćwiczeń typu
+łączenie w pary. Jeśli lista powtórek jest pusta, drugie żądanie nie jest
+wysyłane, a użytkownik widzi komunikat o braku powtórek na dany dzień.
 
-% \subsection{Testy jednostkowe}
+Token dołącza do żądań klasa \texttt{AuthInterceptor}
+(listing~\ref{lst:auth-interceptor}), przez którą przechodzi cały ruch klienta
+HTTP, dlatego repozytoria nie muszą się nim zajmować. Wyjątkiem są ścieżki
+publiczne, czyli logowanie, rejestracja i potwierdzenie adresu e-mail.
+
+\begin{lstlisting}[language=Kotlin,caption={Dołączanie tokenu i reakcja na jego wygaśnięcie (fragment klasy \texttt{AuthInterceptor}).},label={lst:auth-interceptor}]
+override fun intercept(chain: Interceptor.Chain): Response {
+    val request = chain.request()
+
+    if (PUBLIC_PATHS.any { request.url.encodedPath.endsWith(it) }) {
+        return chain.proceed(request)
+    }
+
+    val token = runBlocking { tokenStore.read() }
+    val authorized = if (token != null) {
+        request.newBuilder()
+            .addHeader("Authorization", "Bearer $token")
+            .build()
+    } else {
+        request
+    }
+
+    val response = chain.proceed(authorized)
+    if (response.code == UNAUTHORIZED && token != null) {
+        runBlocking { tokenStore.clear() }
+        sessionEvents.emitForcedLogout()
+    }
+
+    return response
+}
+\end{lstlisting}
+
+Ta sama klasa wykrywa wygaśnięcie sesji. Gdy serwer odrzuci żądanie z tokenem
+kodem \texttt{401}, token jest usuwany z urządzenia, a obiekt
+\texttt{SessionEvents} wysyła zdarzenie wymuszonego wylogowania. Odbiera je graf
+nawigacji, który przenosi użytkownika na ekran logowania. Dzięki temu wygaśnięcie
+sesji jest obsłużone w jednym miejscu, niezależnie od tego, na którym ekranie
+nastąpiło.
+
+Nieudane żądanie kończy się wyjątkiem: \texttt{HttpException}, gdy serwer zwróci
+kod błędu, lub \texttt{IOException}, gdy nie uda się z nim połączyć. Sposób
+obsługi zależy od tego, do czego dane są potrzebne:
+\begin{itemize}
+    \item \textbf{Główna treść ekranu} (np. ćwiczenia, lista znajomych) - do czasu
+        otrzymania odpowiedzi wyświetlany jest ekran ładowania, a w razie
+        niepowodzenia ekran błędu z komunikatem i przyciskiem powrotu.
+    \item \textbf{Akcja użytkownika} (np. logowanie, zaproszenie znajomego) -
+        repozytorium zamienia wyjątek na wartość typu wyliczeniowego, na podstawie
+        której ekran dobiera komunikat. W tabeli~\ref{tab:login-errors}
+        przedstawiono to na przykładzie logowania i rejestracji.
+    \item \textbf{Dane dodatkowe} (np. liczba powtórek w menu, statystyki
+        znajomego na liście) - błąd nie jest zgłaszany, a ekran wyświetla się bez
+        tych informacji.
+\end{itemize}
+
+\begin{table}[ht]
+    \renewcommand{\arraystretch}{1.4}
+    \centering
+    \caption{Obsługa błędów logowania i rejestracji.}
+    \label{tab:login-errors}
+    \begin{tabularx}{\textwidth}{|l|l|>{\raggedright\arraybackslash}X|}
+        \hline
+        \rowcolor{gray!20}
+        \multicolumn{1}{|c|}{\textbf{Przyczyna}} &
+        \multicolumn{1}{c|}{\textbf{Wartość \texttt{LoginError}}} &
+        \multicolumn{1}{c|}{\textbf{Komunikat}} \\
+        \hline
+        kod \texttt{400} lub \texttt{401} & \texttt{INVALID\_CREDENTIALS} &
+        Nieprawidłowy e-mail lub hasło \\
+        \hline
+        kod \texttt{409} & \texttt{EMAIL\_TAKEN} &
+        Ten e-mail jest już zarejestrowany \\
+        \hline
+        kod \texttt{422} & \texttt{INVALID\_EMAIL} &
+        Nieprawidłowy adres e-mail \\
+        \hline
+        brak połączenia & \texttt{NO\_CONNECTION} &
+        Brak połączenia z serwerem \\
+        \hline
+        inny błąd & \texttt{UNKNOWN} &
+        Wystąpił błąd, spróbuj ponownie \\
+        \hline
+    \end{tabularx}
+\end{table}
+
+Aplikacja nie ponawia nieudanych żądań automatycznie. Aby ponownie pobrać dane,
+użytkownik musi jeszcze raz otworzyć dany ekran.
+
+\FloatBarrier
+
+\subsection{Sesja ćwiczeń}
 % TODO
-% JUnit + kotlinx-coroutines-test; fałszywe implementacje (fakes) zamiast bibliotek
-% do mockowania; testowane: repozytoria (logowanie, znajomi, statystyki),
-% AuthInterceptor, ViewModele (ćwiczenia, Połącz pary, znajomi, ustawienia)
+% stany sesji (sealed class): Loading, Success, Empty, Error, Finished;
+% BaseExerciseViewModel dla tłumaczenia i definicji, osobny MatchExerciseViewModel;
+% tasowanie odpowiedzi; lokalne sprawdzanie i blokada na czas informacji zwrotnej;
+% "Połącz pary": originalIndex, cofanie, element bez pary, wynik za całe ćwiczenie;
+% wysyłka jednym żądaniem poza viewModelScope, ograniczenie: brak ponawiania;
+% przegląd odpowiedzi (SessionReviewViewModel);
+% listing: onAnswerSelected + recordAnswer
+
+\subsection{Interfejs użytkownika}
+% TODO
+% kolory ćwiczeń jako rozszerzenie motywu (CompositionLocal), wybór motywu;
+% rysowanie połączeń na Canvas (pozycje z onGloballyPositioned);
+% animacje zgrane z ANSWER_FEEDBACK_DELAY; wspólne komponenty i ekran statystyk
+% dla użytkownika i znajomego; listing: rysowanie połączeń
+
+\subsection{Testy jednostkowe}
+% TODO
+% JUnit + kotlinx-coroutines-test, wirtualny czas; fakes zamiast mocków dzięki
+% wstrzykiwaniu przez konstruktor; zakres: AuthInterceptor, 4 repozytoria,
+% 7 klas testów ViewModeli; przykładowy test; ograniczenie: brak testów UI
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \chapter{\ChapterTitleWorkOrganization}
