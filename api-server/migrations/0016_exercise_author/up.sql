@@ -1,0 +1,1 @@
+ALTER TABLE "exercises" ADD COLUMN "author_id" INTEGER REFERENCES "users" ("id") ON DELETE CASCADE;

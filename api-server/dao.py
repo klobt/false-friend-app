@@ -127,11 +127,19 @@ class ExerciseDao(Dao):
     def from_rows(self, rows: list[Mapping[str, Any]]) -> list[Exercise]:
         return list(map(lambda r: parse_exercise(dict(r)), rows))
 
-    def get(self, ids: list[int]) -> list[Exercise]:
+    def get(self, ids: list[int], user_id: int) -> list[Exercise]:
         if len(ids) == 0:
             return []
-        rows = self._get().where('id', 'IN', ids).fetch_rows()
+        rows = self._get().where('id', 'IN', ids).where('author_id IS NULL OR author_id', '=', user_id).fetch_rows()
         return self.from_rows(rows)
+
+    def create(self, exercise: Exercise, user_id: int) -> int:
+        cursor = self.conn.execute(
+            'INSERT INTO "exercises" ("type", "title", "data", "author_id") VALUES (?, ?, ?, ?)',
+            [exercise.type, exercise.title, exercise.data.model_dump_json(), user_id]
+        )
+        self.conn.commit()
+        return cursor.lastrowid
 
     def get_all(self, limit: int = 10, without_ids: list[int] | None = None) -> Generator[Exercise, None, None]:
         without_ids = without_ids or []
@@ -240,7 +248,8 @@ class CardDao(Dao):
             INSERT INTO "cards" ("user_id", "exercise_id", "box_id", "review_at")
             SELECT ?, "id", 201, {clock.sql_now()}
             FROM "exercises"
-            WHERE NOT EXISTS (
+            WHERE ("author_id" IS NULL OR "author_id" = ?)
+            AND NOT EXISTS (
                 SELECT 1
                 FROM "cards"
                 WHERE "cards"."user_id" = ?
@@ -248,7 +257,7 @@ class CardDao(Dao):
             )
         '''
 
-        self.conn.execute(query, [user_id, user_id])
+        self.conn.execute(query, [user_id, user_id, user_id])
 
         if commit:
             self.conn.commit()

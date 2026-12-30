@@ -3,7 +3,7 @@ from enum import IntEnum
 import json
 from typing import Any, Annotated, Literal, Optional, Union, NamedTuple
 
-from pydantic import BaseModel, EmailStr, Field, TypeAdapter
+from pydantic import BaseModel, EmailStr, Field, TypeAdapter, model_validator
 
 class ExerciseType(IntEnum):
     translation = 101
@@ -19,24 +19,36 @@ class ChooseOneData(BaseModel):
     answers: list[str]
     correct_idx: int
 
+    @model_validator(mode='after')
+    def check_correct_idx(self):
+        if not 0 <= self.correct_idx < len(self.answers):
+            raise ValueError('correct_idx out of range')
+        return self
+
 class ConnectData(BaseModel):
     left: list[str]
     right: list[str]
 
+    @model_validator(mode='after')
+    def check_lengths(self):
+        if not 0 < len(self.left) <= len(self.right):
+            raise ValueError('every left item needs a right match')
+        return self
+
 class TranslationExercise(BaseModel):
-    id: int
+    id: Optional[int] = None
     type: Literal[ExerciseType.translation] = ExerciseType.translation
     title: Optional[str] = None
     data: ChooseOneData
 
 class DefinitionExercise(BaseModel):
-    id: int
+    id: Optional[int] = None
     type: Literal[ExerciseType.definition] = ExerciseType.definition
     title: Optional[str] = None
     data: ChooseOneData
 
 class ConnectExercise(BaseModel):
-    id: int
+    id: Optional[int] = None
     type: Literal[ExerciseType.connect] = ExerciseType.connect
     title: Optional[str] = None
     data: ConnectData

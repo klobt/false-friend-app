@@ -5,7 +5,7 @@ import clock
 from datetime import timedelta
 from dao import CardDao, DeviceTokenDao, EmailCodeDao, ExerciseDao, FriendDao, IdentityDao, SessionDao, StatsDao, UserDao, WordDao
 from model import (
-    ChangePasswordRequest, DeviceToken, ExerciseType, ForgotPasswordRequest, FriendAction, LoginRequest, NicknameRequest, PublicUserData, PushMessage,
+    ChangePasswordRequest, DeviceToken, Exercise, ExerciseType, ForgotPasswordRequest, FriendAction, LoginRequest, NicknameRequest, PublicUserData, PushMessage,
     ExerciseTypeStats, RegisterRequest, ResetPasswordRequest, Session, TimeAdvanceRequest, SocialLoginRequest, TokenResponse, UserStats, VerifyEmailRequest, WordProgress,
 )
 import notifications
@@ -19,8 +19,12 @@ async def root(user_id: int = Depends(auth.get_current_user_id)):
 @app.get("/exercises")
 async def get_exercises(ids: list[int] = Query(default=[]), user_id: int = Depends(auth.get_current_user_id)):
     return {
-        "data": ExerciseDao().get(ids)
+        "data": ExerciseDao().get(ids, user_id)
     }
+
+@app.post("/exercises")
+async def post_exercise(exercise: Exercise, user_id: int = Depends(auth.get_current_user_id)):
+    return {"id": ExerciseDao().create(exercise, user_id)}
 
 @app.get("/reviews/today")
 async def get_card_exercise_ids(type_filter = Query(default=None), limit: int = Query(default=10), offset: int = Query(default=0), user_id: int = Depends(auth.get_current_user_id)):
