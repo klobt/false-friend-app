@@ -1229,11 +1229,6 @@ rozdziału. Hilt tworzy obiekty takie jak klient HTTP i repozytoria, a następni
 przekazuje je do klas, które z nich korzystają.
 
 \subsection{Architektura aplikacji}
-% TODO
-% MVVM: ekran (Compose) -> ViewModel -> repozytorium -> API / DataStore;
-% stan ekranu jako UiState w StateFlow; wstrzykiwanie zależności Hilt (pakiet di);
-% nawigacja (NavGraph, Routes); struktura pakietów, korutyny
-
 Aplikację zbudowano zgodnie ze wzorcem MVVM (ang. \textit{Model-View-ViewModel}),
 który dzieli kod na trzy warstwy. Widok (ang. \textit{View}) to ekrany napisane
 w Jetpack Compose, które jedynie wyświetlają stan i przekazują dalej akcje
@@ -2071,12 +2066,18 @@ zielona, ponieważ GitHub nie przypisuje kolorów do gałęzi na stałe.
 
 \subsection{Komunikacja w zespole}
 % TODO Discord, zadania, commity, planningi, scrum
-Komunikacja w zespole była prowadzona w sposób ciągły i dostosowana do charakteru
-projektu. Regularnie konsultowaliśmy podział zadań, przyjmowane rozwiązania oraz
-napotkane problemy. Bieżące kwestie techniczne i decyzje projektowe omawialiśmy za
-pomocą narzędzi wspierających współpracę zespołową, w szczególności platformy Discord.
-Mechanizmy takie jak commity oraz pull requesty umożliwiały formalną dyskusję nad
-zmianami w kodzie. Poniżej znajduje się fragment historii commitów.
+Na bieżąco kontaktowano się przez platformę Discord. Omawiano tam podział zadań,
+napotkane problemy oraz decyzje projektowe. Ustalenia, które wymagały pracy,
+zapisywano jako zadania w GitHub Issues, aby nie ginęły w historii rozmów. Zmiany
+wprowadzone w kolejnych wersjach aplikacji opisywano w pliku \texttt{CHANGELOG.md}
+w repozytorium.
+
+Rozwój serwera i aplikacji wymagał uzgadniania zmian w API. Przykład przedstawiono na
+rysunku~\ref{fig:commit-history}. Na serwerze dodano pobieranie danych użytkownika na
+podstawie identyfikatora (\textit{allow getting user data based on id}). Jeszcze tego
+samego dnia wykorzystano je w aplikacji (\textit{nicks and avatars in one GET}), która
+wcześniej szukała znajomych na pełnej liście użytkowników. Krótkie opisy commitów
+pozwalały drugiej osobie szybko sprawdzić, co się zmieniło.
 
 \subsection{Wykorzystanie AI}
 TODO narzędzia AI w projekcie
