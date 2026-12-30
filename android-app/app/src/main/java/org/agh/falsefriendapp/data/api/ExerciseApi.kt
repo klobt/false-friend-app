@@ -1,6 +1,7 @@
 package org.agh.falsefriendapp.data.api
 
 import org.agh.falsefriendapp.data.model.network.BaseExerciseResponse
+import org.agh.falsefriendapp.data.model.network.CreateExerciseRequest
 import org.agh.falsefriendapp.data.model.network.ExercisesIds
 import org.agh.falsefriendapp.data.model.network.MatchExerciseResponse
 import org.agh.falsefriendapp.data.model.network.SessionRequest
@@ -21,6 +22,11 @@ interface ExerciseApi {
     suspend fun getMatchExercises(
         @Query("ids") ids: List<Int>
     ): MatchExerciseResponse
+
+    @POST("exercises")
+    suspend fun createExercise(
+        @Body body: CreateExerciseRequest
+    )
 
     @GET("reviews/today")
     suspend fun getReviews(

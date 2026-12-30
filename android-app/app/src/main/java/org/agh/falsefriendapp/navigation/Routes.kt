@@ -15,6 +15,7 @@ object Routes {
     const val NOTIFICATIONS = "notifications"
     const val STATS = "stats"
     const val WORDS = "words"
+    const val ADD_EXERCISE = "addExercise"
     const val USER_ID_ARG = "userId"
     const val FRIEND_STATS = "stats/{$USER_ID_ARG}"
 

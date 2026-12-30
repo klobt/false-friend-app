@@ -11,6 +11,7 @@ import org.agh.falsefriendapp.data.model.ExerciseType
 import org.agh.falsefriendapp.data.model.Friend
 import org.agh.falsefriendapp.data.model.TypeAccuracy
 import org.agh.falsefriendapp.data.model.network.BaseExerciseResponse
+import org.agh.falsefriendapp.data.model.network.CreateExerciseRequest
 import org.agh.falsefriendapp.data.model.network.ExerciseTypeStatsDto
 import org.agh.falsefriendapp.data.model.network.ExercisesIds
 import org.agh.falsefriendapp.data.model.network.MatchExerciseResponse
@@ -209,6 +210,7 @@ private class StatsExerciseApi(
 
     override suspend fun getBaseExercises(ids: List<Int>): BaseExerciseResponse = notUsedInStatsTests()
     override suspend fun getMatchExercises(ids: List<Int>): MatchExerciseResponse = notUsedInStatsTests()
+    override suspend fun createExercise(body: CreateExerciseRequest) = notUsedInStatsTests()
     override suspend fun getReviews(type: String, limit: Int, offset: Int): ExercisesIds = notUsedInStatsTests()
     override suspend fun postSession(session: SessionRequest) = notUsedInStatsTests()
 }

@@ -24,6 +24,7 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import org.agh.falsefriendapp.data.model.ExerciseType
+import org.agh.falsefriendapp.ui.screens.AddExerciseScreen
 import org.agh.falsefriendapp.ui.screens.DefinitionExerciseScreen
 import org.agh.falsefriendapp.ui.screens.FriendsScreen
 import org.agh.falsefriendapp.ui.screens.LoginScreen
@@ -138,6 +139,11 @@ fun NavGraph() {
                         launchSingleTop = true
                     }
                 },
+                onStartAddExercise = {
+                    navController.navigate(Routes.ADD_EXERCISE) {
+                        launchSingleTop = true
+                    }
+                },
                 onStartSettings = {
                     navController.navigate(Routes.SETTINGS) {
                         launchSingleTop = true
@@ -203,6 +209,12 @@ fun NavGraph() {
                 onNavigateHome = {
                     navController.popBackStack(route = Routes.USER_HOME, inclusive = false)
                 }
+            )
+        }
+
+        tiltComposable(Routes.ADD_EXERCISE) {
+            AddExerciseScreen(
+                onNavigateBack = { navController.popBackStack() }
             )
         }
 

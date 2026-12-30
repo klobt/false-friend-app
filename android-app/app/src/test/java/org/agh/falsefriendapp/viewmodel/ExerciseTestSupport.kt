@@ -10,6 +10,7 @@ import org.agh.falsefriendapp.data.api.ExerciseApi
 import org.agh.falsefriendapp.data.api.UserApi
 import org.agh.falsefriendapp.data.model.network.BaseExerciseDto
 import org.agh.falsefriendapp.data.model.network.BaseExerciseResponse
+import org.agh.falsefriendapp.data.model.network.CreateExerciseRequest
 import org.agh.falsefriendapp.data.model.network.ExerciseTypeStatsDto
 import org.agh.falsefriendapp.data.model.network.ExercisesIds
 import org.agh.falsefriendapp.data.model.network.MatchExerciseDto
@@ -86,6 +87,7 @@ class FakeExerciseApi(
         return postedSessions.single()
     }
 
+    override suspend fun createExercise(body: CreateExerciseRequest) = notUsed()
     override suspend fun getSessions(limit: Int, offset: Int): SessionsResponse = notUsed()
     override suspend fun getUserSessions(userId: Int, limit: Int, offset: Int): SessionsResponse = notUsed()
 }

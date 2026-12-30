@@ -12,6 +12,7 @@ import org.agh.falsefriendapp.data.api.ExerciseApi
 import org.agh.falsefriendapp.data.model.BaseExercise
 import org.agh.falsefriendapp.data.model.ExerciseType
 import org.agh.falsefriendapp.data.model.MatchExercise
+import org.agh.falsefriendapp.data.model.NewExercise
 import org.agh.falsefriendapp.data.model.Session
 import org.agh.falsefriendapp.data.model.network.toBaseExercise
 import org.agh.falsefriendapp.data.model.network.toMatchExercise
@@ -54,6 +55,17 @@ class ExerciseRepository @Inject constructor(
 
         return exerciseApi.getMatchExercises(todayReview).data.map { dto ->
             dto.toMatchExercise()
+        }
+    }
+
+    suspend fun createExercise(exercise: NewExercise): Boolean {
+        return try {
+            exerciseApi.createExercise(exercise.toRequest())
+            true
+        } catch (e: CancellationException) {
+            throw e
+        } catch (_: Exception) {
+            false
         }
     }
 

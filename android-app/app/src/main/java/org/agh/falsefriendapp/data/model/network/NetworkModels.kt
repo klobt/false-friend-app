@@ -24,6 +24,12 @@ data class BaseExerciseContentDto(
 )
 
 @Serializable
+data class CreateExerciseRequest(
+    val type: Int,
+    val data: BaseExerciseContentDto
+)
+
+@Serializable
 data class MatchExerciseResponse(
     val data: List<MatchExerciseDto>
 )

@@ -20,6 +20,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.CompareArrows
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material.icons.automirrored.filled.MenuBook
+import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Group
 import androidx.compose.material.icons.filled.Translate
 import androidx.compose.material3.AlertDialog
@@ -67,6 +68,7 @@ fun UserMainScreen(
     onStartTranslation: () -> Unit,
     onStartDefinition: () -> Unit,
     onStartMatch: () -> Unit,
+    onStartAddExercise: () -> Unit,
     onStartSettings: () -> Unit,
     onStartFriends: () -> Unit,
     onStartNotifications: () -> Unit,
@@ -83,6 +85,7 @@ fun UserMainScreen(
         onStartTranslation = onStartTranslation,
         onStartDefinition = onStartDefinition,
         onStartMatch = onStartMatch,
+        onStartAddExercise = onStartAddExercise,
         onStartSettings = onStartSettings,
         onStartFriends = onStartFriends,
         onStartNotifications = onStartNotifications,
@@ -97,6 +100,7 @@ private fun UserMainContent(
     onStartTranslation: () -> Unit,
     onStartDefinition: () -> Unit,
     onStartMatch: () -> Unit,
+    onStartAddExercise: () -> Unit,
     onStartSettings: () -> Unit,
     onStartFriends: () -> Unit,
     onStartNotifications: () -> Unit,
@@ -121,7 +125,8 @@ private fun UserMainContent(
                 dueCounts = state.dueCounts,
                 onStartTranslation = onStartTranslation,
                 onStartDefinition = onStartDefinition,
-                onStartMatch = onStartMatch
+                onStartMatch = onStartMatch,
+                onStartAddExercise = onStartAddExercise
             )
             Spacer(modifier = Modifier.height(24.dp))
             CommunityMenu(onStartFriends)
@@ -315,7 +320,8 @@ private fun ExerciseMenu(
     dueCounts: Map<ExerciseType, Int>,
     onStartTranslation: () -> Unit,
     onStartDefinition: () -> Unit,
-    onStartMatch: () -> Unit
+    onStartMatch: () -> Unit,
+    onStartAddExercise: () -> Unit
 ) {
     Column(
         modifier = Modifier.fillMaxWidth()
@@ -362,6 +368,12 @@ private fun ExerciseMenu(
                 iconColor = MaterialTheme.exerciseColors.matchForeground,
                 badge = dueCounts[ExerciseType.MATCH],
                 onClick = onStartMatch
+            )
+            MenuButton(
+                title = "Dodaj ćwiczenie",
+                description = "Dodaj własne słowo do powtórek",
+                icon = Icons.Default.Add,
+                onClick = onStartAddExercise
             )
         }
     }
@@ -430,6 +442,7 @@ private fun HomeScreenPreview() {
             onStartTranslation = {},
             onStartDefinition = {},
             onStartMatch = {},
+            onStartAddExercise = {},
             onStartSettings = {},
             onStartFriends = {},
             onStartNotifications = {},

@@ -5,6 +5,7 @@ import org.agh.falsefriendapp.data.model.BaseExercise
 import org.agh.falsefriendapp.data.model.ExerciseType
 import org.agh.falsefriendapp.data.model.Friend
 import org.agh.falsefriendapp.data.model.MatchExercise
+import org.agh.falsefriendapp.data.model.NewExercise
 import org.agh.falsefriendapp.data.model.Session
 import org.agh.falsefriendapp.data.model.SessionSummary
 import org.agh.falsefriendapp.data.model.TypeAccuracy
@@ -31,6 +32,17 @@ fun MatchExerciseDto.toMatchExercise(): MatchExercise {
         id = id,
         left = data.left,
         right = data.right
+    )
+}
+
+fun NewExercise.toRequest(): CreateExerciseRequest {
+    return CreateExerciseRequest(
+        type = type.apiCode,
+        data = BaseExerciseContentDto(
+            word = word,
+            answers = listOf(correctAnswer) + wrongAnswers,
+            correctIdx = 0
+        )
     )
 }
 
