@@ -21,6 +21,8 @@
 \usepackage{booktabs}
 
 \usepackage{subfigure}
+\graphicspath{{images/}}
+
 \usepackage{caption}
 \usepackage{float}
 \usepackage{placeins}
@@ -110,6 +112,7 @@ backend=biber]{biblatex}
 
 \captionsetup[figure]{skip=5pt,position=bottom}
 \captionsetup[table]{skip=5pt,position=top}
+\captionsetup[lstlisting]{justification=centering}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \author{Kamil Obeidat, Mateusz Podmokły}
@@ -152,10 +155,10 @@ najmniej dwóch różnych językach.
 Interferencje językowe to nie tylko słownictwo, ale też przenoszenie
 struktur gramatycznych, składniowych czy nawet interpunkcyjnych. Przenikanie cech
 jednego języka do drugiego, co zazwyczaj prowadzi do błędów w nauce języków obcych
-lub w tłumaczeniach. Nazywa się je kalkami językowymi. Tłumacz próbuje "przetłumaczyć"
-swoje myśli z języka ojczystego na język obcy słowo po słowie, co skutkuje zdaniami
-niezrozumiałymi dla native speakera. Rozpoznawanie fałszywych przyjaciół jest w istocie
-walką z jedną z najbardziej zdradliwych form interferencji.
+lub w tłumaczeniach. Nazywa się je kalkami językowymi. Tłumacz próbuje
+\enquote{przetłumaczyć} swoje myśli z języka ojczystego na język obcy słowo po słowie,
+co skutkuje zdaniami niezrozumiałymi dla native speakera. Rozpoznawanie fałszywych
+przyjaciół jest w istocie walką z jedną z najbardziej zdradliwych form interferencji.
 
 Geneza zjawiska może pochodzić ze wspólnego pochodzenia etymologicznego. Wiele słów
 w językach europejskich ma wspólne korzenie (np. łacińskie lub greckie), ale na
@@ -170,16 +173,16 @@ lepiej zobrazować przedstawione zjawisko:
     \item \textbf{lecture (ang.) / lektura (pol.)} - w języku angielskim oznacza
     wykład, na przykład na uczelni, a w języku polskim, podobne słowo, lektura
     oznacza książkę, którą studenci powinni przeczytać w ramach kursu lub sam proces
-    czytania książki. Użycie tego słowa przez studenta szukającego "lektury"
+    czytania książki. Użycie tego słowa przez studenta szukającego \enquote{lektury}
     w zagranicznej bibliotece doprowadzi do nieporozumienia, gdyż zostanie on
     skierowany na wykład.
     \item \textbf{fatigue (ang.) / fatyga (pol.)} - choć oba słowa mają związek
     z wysiłkiem, ich zakres semantyczny jest inny. Fatigue to stan fizjologicznego
     wyczerpania, podczas gdy polska fatyga to raczej kłopot, trud podjęty dla kogoś.
     \item \textbf{actually (ang.) / aktualnie (pol.)} - bardzo częsty błąd, gdzie
-    \textit{actually} oznacza "właściwie/w rzeczywistości", a polskie "aktualnie"
-    to po angielsku \textit{currently}. Użycie tego słowa zmienia cały sens wypowiedzi
-    o czasie.
+    \textit{actually} oznacza \enquote{właściwie/w rzeczywistości}, a polskie
+    \enquote{aktualnie} to po angielsku \textit{currently}. Użycie tego słowa zmienia
+    cały sens wypowiedzi o czasie.
 \end{itemize}
 
 \section{Motywacja projektu}
@@ -213,8 +216,8 @@ Mimo ogromnej popularności, Duolingo jest platformą ogólnego przeznaczenia.
 Platforma nie posiada dedykowanego modułu skupiającego się na pułapkach
 lingwistycznych, takich jak fałszywi przyjaciele czy interferencje językowe.
 Użytkownik nie ma możliwości wyizolowania problematycznych par wyrazów (np.
-lecture vs lektura) i przećwiczenia ich w skoncentrowany sposób. Ponadto aplikacja
-rzadko tłumaczy kontekst błędu - po prostu wskazuje złą odpowiedź.
+\enquote{lecture} vs \enquote{lektura}) i przećwiczenia ich w skoncentrowany sposób.
+Ponadto aplikacja rzadko tłumaczy kontekst błędu - po prostu wskazuje złą odpowiedź.
 
 \subsection{Anki}
 Anki \cite{anki} to darmowy program opierający się na cyfrowych fiszkach i systemie powtórek
@@ -258,12 +261,12 @@ Metoda \emph{Spaced Repetition} służy zapamiętywaniu informacji w wydajniejsz
 sposób niż zwyczajne powtórki. Polega na odwlekaniu powtarzania dobrze wyuczonych
 informacji na późniejszy termin i skupianiu się na świeżych informacjach.
 
-Została po raz pierwszy opisana przez Arthura W. Meltona w jego pracy "The
-Situation with Respect to the Spacing of Repetitions and Memory" z 1970
+Została po raz pierwszy opisana przez Arthura W. Meltona w jego pracy \enquote{The
+Situation with Respect to the Spacing of Repetitions and Memory} z 1970
 roku [cytowanie]. Tam odwoływał się do powszechnie znanego prawa
-Jolt'a postulującego, że "jeżeli dwa ślady pamięci są odświeżone i przetestowane
+Jolt'a postulującego, że \enquote{jeżeli dwa ślady pamięci są odświeżone i przetestowane
 w tej samej chwili, to w następującym okresie czasu nowszy ślad zaniknie prędzej
-od starszego." [cytowanie] Melton wskazał, że tzw. "Total Time Law" (prawo
+od starszego.} [cytowanie] Melton wskazał, że tzw. \enquote{Total Time Law} (prawo
 postulujące, że sumaryczny czas poświęcany na powtórki jest najważniejszy) się nie
 sprawdza w praktyce i możliwe jest wydajniej zarządzać czasem nauki.
 
@@ -744,21 +747,21 @@ wybór definicji oraz łączenie słów w pary.
 
 \begin{figure}[htbp]
     \centering
-    \subfigure[Menu główne]{\includegraphics[width=0.31\textwidth, trim=87 11 86 12, clip]{ffapp home.png}\label{fig:model-home}}
+    \subfigure[Menu główne]{\includegraphics[width=0.31\textwidth, trim=87 11 86 12, clip]{model-home.png}\label{fig:model-home}}
     \hfill
-    \subfigure[Podsumowanie sesji]{\includegraphics[width=0.31\textwidth, trim=87 11 86 12, clip]{ffapp results.png}\label{fig:model-results}}
+    \subfigure[Podsumowanie sesji]{\includegraphics[width=0.31\textwidth, trim=87 11 86 12, clip]{model-results.png}\label{fig:model-results}}
     \hfill
-    \subfigure[Ustawienia konta]{\includegraphics[width=0.31\textwidth, trim=87 11 86 12, clip]{ffapp settings.png}\label{fig:model-settings}}
+    \subfigure[Ustawienia konta]{\includegraphics[width=0.31\textwidth, trim=87 11 86 12, clip]{model-settings.png}\label{fig:model-settings}}
     \caption{Makiety ekranów nawigacyjnych aplikacji.}
     \label{fig:model-navigation}
 \end{figure}
 \begin{figure}[htbp]
     \centering
-    \subfigure[Wybór tłumaczenia]{\includegraphics[width=0.31\textwidth, trim=87 11 86 12, clip]{ffapp ex1.png}\label{fig:model-ex1}}
+    \subfigure[Wybór tłumaczenia]{\includegraphics[width=0.31\textwidth, trim=87 11 86 12, clip]{model-ex1.png}\label{fig:model-ex1}}
     \hfill
-    \subfigure[Wybór definicji]{\includegraphics[width=0.31\textwidth, trim=87 11 86 12, clip]{ffapp ex2.png}\label{fig:model-ex2}}
+    \subfigure[Wybór definicji]{\includegraphics[width=0.31\textwidth, trim=87 11 86 12, clip]{model-ex2.png}\label{fig:model-ex2}}
     \hfill
-    \subfigure[Łączenie w pary]{\includegraphics[width=0.31\textwidth, trim=87 11 86 12, clip]{ffapp ex3.png}\label{fig:model-ex3}}
+    \subfigure[Łączenie w pary]{\includegraphics[width=0.31\textwidth, trim=87 11 86 12, clip]{model-ex3.png}\label{fig:model-ex3}}
     \caption{Makiety trzech typów ćwiczeń.}
     \label{fig:model-exercises}
 \end{figure}
@@ -1027,7 +1030,7 @@ identyfikator (ID), nazwę (nick), awatar oraz historię wyników.
 
 \begin{figure}[H]
     \centering
-    \subfigure[Model danych]{\includegraphics[width=0.9\textwidth, clip]{model danych.png}\label{fig:model-danych}}
+    \subfigure[Model danych]{\includegraphics[width=0.9\textwidth, clip]{model-danych.png}\label{fig:model-danych}}
 \end{figure}
 
 Dane aplikacji przechowywane są w relacyjnej bazie danych SQLite (choć niektóre dane są zapisane w kolumnach w formacie JSON). Schemat jest budowany i rozwijany za pomocą wersjonowanych migracji, a jego zawartość można podzielić na cztery obszary: enumeracje, ćwiczenia wraz ze słownikiem słówek, użytkownicy wraz z autentykacją i znajomościami oraz nauka (fiszki, sesje i statystyki).
@@ -1437,27 +1440,244 @@ użytkownik musi jeszcze raz otworzyć dany ekran.
 \FloatBarrier
 
 \subsection{Sesja ćwiczeń}
-% TODO
-% stany sesji (sealed class): Loading, Success, Empty, Error, Finished;
-% BaseExerciseViewModel dla tłumaczenia i definicji, osobny MatchExerciseViewModel;
-% tasowanie odpowiedzi; lokalne sprawdzanie i blokada na czas informacji zwrotnej;
-% "Połącz pary": originalIndex, cofanie, element bez pary, wynik za całe ćwiczenie;
-% wysyłka jednym żądaniem poza viewModelScope, ograniczenie: brak ponawiania;
-% przegląd odpowiedzi (SessionReviewViewModel);
-% listing: onAnswerSelected + recordAnswer
+Sesja składa się z ćwiczeń jednego rodzaju i trwa od pobrania zestawu do wysłania
+wyników. Jej przebieg opisuje klasa zapieczętowana (ang. \textit{sealed class}),
+która definiuje pięć możliwych stanów:
+\begin{itemize}
+    \item \texttt{Loading} - trwa pobieranie ćwiczeń,
+    \item \texttt{Success} - użytkownik rozwiązuje ćwiczenia; stan zawiera ich listę,
+        numer bieżącego ćwiczenia i wybraną odpowiedź,
+    \item \texttt{Empty} - brak powtórek na dany dzień,
+    \item \texttt{Error} - nie udało się pobrać ćwiczeń,
+    \item \texttt{Finished} - sesja została zakończona; stan zawiera wynik i udzielone
+        odpowiedzi.
+\end{itemize}
+Ekran znajduje się zawsze w dokładnie jednym z tych stanów, a kompilator pilnuje,
+aby każdy z nich został obsłużony.
+
+Tłumaczenie i definicja różnią się tylko treścią zadań, dlatego ich wspólną logikę
+umieszczono w klasie bazowej \texttt{BaseExerciseViewModel}. Łączenie w pary wymaga
+innej obsługi odpowiedzi, więc ma osobny model widoku
+\texttt{MatchExerciseViewModel}, oparty na analogicznych stanach.
+
+Po pobraniu zestawu aplikacja losuje kolejność odpowiedzi, aby użytkownik nie
+zapamiętywał położenia poprawnej odpowiedzi zamiast jej treści. Wybór jest
+sprawdzany na urządzeniu na podstawie klucza otrzymanego z serwera
+(listing~\ref{lst:answer-check}). Ekran od razu sygnalizuje kolorem, czy odpowiedź
+była poprawna, a kolejne dotknięcia są w tym czasie ignorowane. Po 400~ms wynik
+zostaje zapisany w pamięci i pojawia się następne ćwiczenie.
+
+\begin{lstlisting}[language=Kotlin,caption={Obsługa wybranej odpowiedzi (uproszczony fragment klasy \texttt{BaseExerciseViewModel}).},label={lst:answer-check}]
+fun onAnswerSelected(selectedIndex: Int) {
+    val currentState = _state.value
+    if (currentState !is BaseExerciseUiState.Success ||
+        currentState.selectedAnswerIndex != null
+    ) {
+        return
+    }
+
+    _state.value = currentState.copy(selectedAnswerIndex = selectedIndex)
+
+    viewModelScope.launch {
+        delay(ANSWER_FEEDBACK_DELAY)
+        recordAnswer(currentState, selectedIndex)
+    }
+}
+
+private fun recordAnswer(
+    currentState: BaseExerciseUiState.Success,
+    selectedIndex: Int
+) {
+    val currentExercise = currentState.exercises[currentState.currentIndex]
+    val correct = selectedIndex == currentExercise.correctAnswerIndex
+
+    if (correct) {
+        totalCorrectAnswers++
+    }
+    // zapis wyniku i wybranej odpowiedzi
+
+    nextQuestion(currentState)
+}
+\end{lstlisting}
+
+W łączeniu w pary użytkownik wybiera element z lewej kolumny, a potem jego
+odpowiednik z prawej. Elementy tworzące parę mają w danych z serwera tę samą
+pozycję na swoich listach. Prawa kolumna jest wyświetlana w losowej kolejności, ale
+każdy jej element zachowuje informację o pierwotnej pozycji, więc sprawdzenie pary
+polega na porównaniu dwóch liczb. Przycisk \enquote{Cofnij} usuwa bieżące zaznaczenie,
+a jeśli go nie ma, ostatnio dodane połączenie. Ćwiczenie kończy się po połączeniu
+wszystkich elementów z lewej kolumny, a nadmiarowy element z prawej pozostaje bez
+pary.
+
+Algorytm powtórek traktuje całe ćwiczenie jako jedną fiszkę, dlatego łączenie w pary
+jest zaliczane na serwerze tylko wtedy, gdy wszystkie połączenia są poprawne. Na
+ekranie podsumowania liczone są natomiast pojedyncze pary, aby użytkownik widział, ile
+z nich połączył prawidłowo.
+
+Po ostatnim ćwiczeniu wyniki całej sesji są wysyłane jednym żądaniem
+\texttt{POST /sessions}. W odróżnieniu od zapytań opisanych wcześniej nie jest ono
+związane z ekranem, lecz wykonywane w osobnym zakresie korutyn w repozytorium. Dzięki
+temu użytkownik od razu widzi podsumowanie, a opuszczenie ekranu nie przerywa zapisu.
+Po udanym zapisie aplikacja odświeża statystyki i liczbę powtórek w menu głównym.
+Ograniczeniem tego rozwiązania jest brak ponawiania. Jeśli zapis się nie powiedzie,
+wyniki sesji przepadają, a ćwiczenia pozostają na liście powtórek. Podobnie dzieje się,
+gdy użytkownik przerwie sesję przed jej końcem, o czym aplikacja uprzedza przed
+wyjściem.
+
+Z ekranu podsumowania można przejść do przeglądu odpowiedzi, w którym przy każdym
+ćwiczeniu widać odpowiedź użytkownika, a w razie błędu także poprawną. Dane te są
+przechowywane tylko w pamięci aplikacji, w modelu widoku
+\texttt{SessionReviewViewModel} wspólnym dla obu ekranów, dlatego przegląd obejmuje
+wyłącznie ostatnio ukończoną sesję.
 
 \subsection{Interfejs użytkownika}
-% TODO
-% kolory ćwiczeń jako rozszerzenie motywu (CompositionLocal), wybór motywu;
-% rysowanie połączeń na Canvas (pozycje z onGloballyPositioned);
-% animacje zgrane z ANSWER_FEEDBACK_DELAY; wspólne komponenty i ekran statystyk
-% dla użytkownika i znajomego; listing: rysowanie połączeń
+Ekrany zbudowano z komponentów wielokrotnego użytku, zebranych w pakiecie
+\texttt{ui.components}. Przykładowo nagłówek \texttt{ScreenHeader} i karta
+\texttt{SectionCard} pojawiają się na wielu ekranach, a nagłówek ćwiczenia
+z paskiem postępu jest wspólny dla wszystkich trzech rodzajów zadań. Dzięki temu
+interfejs jest spójny, a zmiana wyglądu komponentu wymaga poprawki w jednym miejscu.
+W podobny sposób wykorzystano cały ekran statystyk, który wyświetla zarówno dane
+użytkownika, jak i jego znajomych.
+
+Kolory i czcionkę określa motyw aplikacji, oparty na bibliotece Material 3. Każdy
+rodzaj ćwiczenia ma w nim własny kolor, używany w menu głównym, podczas ćwiczenia
+i w statystykach. Standardowa paleta Material 3 nie przewiduje takich kolorów, dlatego
+dołączono je do motywu za pomocą mechanizmu \texttt{CompositionLocal}, który udostępnia
+wartości wszystkim komponentom bez przekazywania ich w parametrach. Użytkownik może
+wybrać motyw jasny lub ciemny. Zmiana jest widoczna od razu, a wybór zapisywany na
+urządzeniu. Przy uruchomieniu aplikacja wyświetla interfejs dopiero po odczytaniu tego
+ustawienia, aby na ekranie nie pojawił się na chwilę niewłaściwy motyw.
+
+Połączenia w ćwiczeniu łączenia w pary (rysunek~\ref{fig:wyniki-laczenie}) są rysowane
+na elemencie \texttt{Canvas}, ponieważ Jetpack Compose nie zawiera gotowego komponentu
+do łączenia elementów liniami. Położenie przycisków zależy od rozmiaru ekranu
+i długości tekstu, dlatego każdy przycisk po rozmieszczeniu zapisuje swoje współrzędne
+względem wspólnej planszy (listing~\ref{lst:match-lines}). Linia prowadzi od prawej
+krawędzi elementu z lewej kolumny do lewej krawędzi elementu z prawej. Lista połączeń
+jest częścią stanu ekranu, więc po cofnięciu połączenia linia znika bez dodatkowego
+kodu.
+
+\begin{lstlisting}[language=Kotlin,caption={Rysowanie połączeń między elementami (fragmenty ekranu \texttt{MatchExerciseScreen}).},label={lst:match-lines}]
+// przycisk w lewej kolumnie
+modifier = Modifier.onGloballyPositioned { coordinates ->
+    boardCoordinates?.let { board ->
+        val position = board.localPositionOf(coordinates)
+        leftPositions[index] = Offset(
+            x = position.x + coordinates.size.width,
+            y = position.y + coordinates.size.height / 2f
+        )
+    }
+}
+
+// linie na planszy
+Canvas(modifier = Modifier.matchParentSize()) {
+    connections.forEach { connection ->
+        val left = leftPositions[connection.leftIndex]
+        val right = rightPositions[connection.rightIndex]
+
+        if (left != null && right != null) {
+            drawLine(
+                color = lineColor,
+                start = left,
+                end = right,
+                strokeWidth = 5.dp.toPx(),
+                cap = StrokeCap.Round
+            )
+        }
+    }
+}
+\end{lstlisting}
+
+Animacje mają przede wszystkim przekazywać informację zwrotną. W tłumaczeniu
+i definicji wybrany przycisk na chwilę się powiększa, a jeśli odpowiedź była błędna,
+dodatkowo przechyla się na boki i zmienia kolor na czerwony. Czas tej animacji określa
+ta sama stała, która opóźnia przejście do następnego ćwiczenia, dlatego oba zdarzenia
+są zawsze zsynchronizowane. Na ekranie podsumowania rodzaj animacji zależy od wyniku:
+konfetti pojawia się od 80\% poprawnych odpowiedzi, błyszczące gwiazdki od 50\%,
+a poniżej tego progu wybuchająca bomba. Efekt ten jest pomijany, jeśli użytkownik
+wyłączył animacje w ustawieniach systemu.
+
+Wykresy na ekranie statystyk przygotowano w bibliotece Vico. Wykres liniowy pokazuje
+skuteczność, a słupkowy liczbę odpowiedzi z ostatnich 14 dni. Oba mają wspólną
+konfigurację osi, a po dotknięciu wybranego dnia wyświetlają jego szczegóły. Dni bez
+ćwiczeń są pomijane, ponieważ skuteczność równa 0\% błędnie sugerowałaby same
+niepoprawne odpowiedzi.
 
 \subsection{Testy jednostkowe}
-% TODO
-% JUnit + kotlinx-coroutines-test, wirtualny czas; fakes zamiast mocków dzięki
-% wstrzykiwaniu przez konstruktor; zakres: AuthInterceptor, 4 repozytoria,
-% 7 klas testów ViewModeli; przykładowy test; ograniczenie: brak testów UI
+Testami jednostkowymi objęto logikę aplikacji: dołączanie tokenu, repozytoria
+i modele widoku. Napisano je z użyciem bibliotek JUnit oraz
+\texttt{kotlinx-coroutines-test}. Uruchamiane są na komputerze, bez emulatora
+i działającego serwera. Łącznie powstało 121 testów w 12 klasach, a ich zakres
+przedstawiono w tabeli~\ref{tab:unit-tests}.
+
+\begin{table}[ht]
+    \renewcommand{\arraystretch}{1.4}
+    \centering
+    \caption{Zakres testów jednostkowych aplikacji mobilnej.}
+    \label{tab:unit-tests}
+    \begin{tabularx}{\textwidth}{|l|c|>{\raggedright\arraybackslash}X|}
+        \hline
+        \rowcolor{gray!20}
+        \multicolumn{1}{|c|}{\textbf{Obszar}} & \textbf{Liczba testów} &
+        \multicolumn{1}{c|}{\textbf{Sprawdzane zachowania}} \\
+        \hline
+        Dołączanie tokenu & 8 &
+        nagłówek z tokenem, ścieżki publiczne, wylogowanie po kodzie \texttt{401} \\
+        \hline
+        Repozytoria & 33 &
+        obsługa kodów błędów, zapis tokenu, wysyłanie wyników, grupowanie sesji
+        według dni \\
+        \hline
+        Modele widoku ćwiczeń & 19 &
+        przebieg sesji, sprawdzanie odpowiedzi, cofanie połączeń, obliczanie wyniku \\
+        \hline
+        Pozostałe modele widoku & 61 &
+        walidacja formularzy, kolejność znajomych, obsługa błędów, blokada
+        wielokrotnego wysłania \\
+        \hline
+        \rowcolor{gray!8}
+        \textbf{Razem} & \textbf{121} & \\
+        \hline
+    \end{tabularx}
+\end{table}
+
+Zamiast biblioteki do tworzenia atrap (ang. \textit{mocks}) przygotowano uproszczone
+implementacje interfejsów API (ang. \textit{fakes}). Przykładowo
+\texttt{FakeExerciseApi} zwraca ćwiczenia podane w teście, zapamiętuje wysłane wyniki
+i może zgłosić błąd połączenia. Podmiana jest możliwa, ponieważ klasy otrzymują
+zależności przez konstruktor. Testowany model widoku korzysta z prawdziwego
+repozytorium, a zastąpione są tylko komunikacja z serwerem i zapis na urządzeniu,
+dlatego testy sprawdzają też współpracę obu warstw.
+
+Korutyny działają w testach w czasie wirtualnym, więc opóźnienia nie wydłużają ich
+wykonania, a czas można dokładnie sprawdzić. Na listingu~\ref{lst:unit-test}
+przedstawiono test, który potwierdza, że po wyborze odpowiedzi zaznaczenie pozostaje
+widoczne, a następne ćwiczenie pojawia się dokładnie po ustalonym czasie.
+
+\begin{lstlisting}[language=Kotlin,escapeinside={},literate={`}{{\char0 }}1,caption={Test przejścia do następnego ćwiczenia (fragment klasy \texttt{BaseExerciseViewModelTest}).},label={lst:unit-test}]
+@Test
+fun `answer stays highlighted before the next question`() =
+    runTest(mainDispatcherRule.dispatcher) {
+        val (viewModel, _) = start(GIFT, ACTUAL)
+
+        viewModel.onAnswerSelected(2)
+        val highlighted = viewModel.success()
+        assertEquals(0, highlighted.currentIndex)
+        assertEquals(2, highlighted.selectedAnswerIndex)
+
+        advanceUntilIdle()
+        val next = viewModel.success()
+        assertEquals(1, next.currentIndex)
+        assertEquals(null, next.selectedAnswerIndex)
+        assertEquals(
+            ANSWER_FEEDBACK_DELAY.inWholeMilliseconds,
+            currentTime
+        )
+    }
+\end{lstlisting}
+
+Testy nie obejmują warstwy widoku. Wygląd ekranów i nawigację sprawdzano ręcznie na
+działającej aplikacji.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \chapter{\ChapterTitleWorkOrganization}
@@ -1802,13 +2022,58 @@ repozytorium przez \textit{pull requesty}. Początkowo kierowano je bezpośredni
 do gałęzi \texttt{master}, a po wdrożeniu produkcyjnym do gałęzi
 \texttt{develop}.
 
-% TODO wykresy z GitHub Insights i opis do nich
+Przebieg prac przedstawiono na wykresach z serwisu GitHub.
+Rysunek~\ref{fig:commits} pokazuje liczbę commitów w kolejnych tygodniach. Wykres
+obejmuje tylko gałąź \texttt{master} i pomija commity scalające.
 
-% \subsection{Komunikacja w zespole}
-% TODO Discord, zadania, commity, planningi, scrum
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\textwidth]{commits.png}
+    \caption{Commity w czasie łącznie.}
+    \label{fig:commits}
+\end{figure}
 
-% \subsection{Wykorzystanie AI}
-% TODO narzędzia AI w projekcie
+Rysunki~\ref{fig:commits-mateusz} i~\ref{fig:commits-kamil} przedstawiają te same dane
+osobno dla każdego członka zespołu. Zielona liczba oznacza dodane wiersze, a czerwona
+usunięte. Commity Mateusza rozkładają się dość równomiernie, natomiast commity Kamila
+skupiają się w kilku tygodniach. Liczba commitów, według której GitHub numeruje autorów,
+nie jest miarą wkładu, ponieważ zależy od tego, jak często dana osoba zapisuje zmiany.
+Udział w poszczególnych obszarach prac zawiera tabela~\ref{tab:work-share}.
+
+\begin{figure}[H]
+    \centering
+    \begin{minipage}[t]{0.49\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{commits-mateusz.png}
+        \caption{Commity Mateusza.}
+        \label{fig:commits-mateusz}
+    \end{minipage}
+    \hfill
+    \begin{minipage}[t]{0.49\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{commits-kamil.png}
+        \caption{Commity Kamila.}
+        \label{fig:commits-kamil}
+    \end{minipage}
+\end{figure}
+
+Rysunek~\ref{fig:branches} przedstawia fragment historii repozytorium, na którym widać
+opisany wcześniej podział na gałęzie. Do wydania z 29 listopada linia czarna oznacza
+gałąź \texttt{master}, a niebieska \texttt{develop}. Później gałąź \texttt{develop} jest
+zielona, ponieważ GitHub nie przypisuje kolorów do gałęzi na stałe.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\textwidth]{branches.png}
+    \caption{Fragment siatki gałęzi.}
+    \label{fig:branches}
+\end{figure}
+
+\subsection{Komunikacja w zespole}
+TODO Discord, zadania, commity, planningi, scrum
+
+\subsection{Wykorzystanie AI}
+TODO narzędzia AI w projekcie
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \chapter{\ChapterTitleResults}
@@ -1844,7 +2109,7 @@ Aplikacja udostępnia trzy typy ćwiczeń. Każda sesja kończy się tym samym e
     \label{fig:wyniki-tlumaczenie}
 \end{figure}
 
-W ćwiczeniu ,,Wybierz tłumaczenie'' użytkownik widzi słowo w języku obcym i wybiera jego polskie tłumaczenie spośród kilku opcji, wśród których są fałszywe odpowiedniki, np. dla słowa \textit{actual} jest to \textit{aktualny}. Po wyborze aplikacja informuje, czy odpowiedź była poprawna, i przechodzi do następnego słowa.
+W ćwiczeniu \enquote{Wybierz tłumaczenie} użytkownik widzi słowo w języku obcym i wybiera jego polskie tłumaczenie spośród kilku opcji, wśród których są fałszywe odpowiedniki, np. dla słowa \textit{actual} jest to \textit{aktualny}. Po wyborze aplikacja informuje, czy odpowiedź była poprawna, i przechodzi do następnego słowa.
 
 \subsubsection{Definicja}
 
@@ -1857,7 +2122,7 @@ W ćwiczeniu ,,Wybierz tłumaczenie'' użytkownik widzi słowo w języku obcym i
     \label{fig:wyniki-definicja}
 \end{figure}
 
-W ćwiczeniu ,,Wybierz definicję'' użytkownik wybiera właściwą definicję słowa spośród definicji w języku obcym, więc musi zrozumieć jego znaczenie bez pośrednictwa języka polskiego.
+W ćwiczeniu \enquote{Wybierz definicję} użytkownik wybiera właściwą definicję słowa spośród definicji w języku obcym, więc musi zrozumieć jego znaczenie bez pośrednictwa języka polskiego.
 
 \subsubsection{Łączenie w pary}
 
@@ -1870,7 +2135,7 @@ W ćwiczeniu ,,Wybierz definicję'' użytkownik wybiera właściwą definicję s
     \label{fig:wyniki-laczenie}
 \end{figure}
 
-W ćwiczeniu ,,Połącz w pary'' użytkownik łączy słowa z dwóch kolumn w języku obcym, a każde połączenie jest oznaczane linią, którą można cofnąć. W prawej kolumnie jest o jedną opcję więcej, więc jedna z nich pozostaje bez pary.
+W ćwiczeniu \enquote{Połącz w pary} użytkownik łączy słowa z dwóch kolumn w języku obcym, a każde połączenie jest oznaczane linią, którą można cofnąć. W prawej kolumnie jest o jedną opcję więcej, więc jedna z nich pozostaje bez pary.
 
 \subsection{Podsumowanie sesji}
 

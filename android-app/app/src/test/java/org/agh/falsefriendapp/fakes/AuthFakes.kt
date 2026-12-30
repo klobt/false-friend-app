@@ -12,7 +12,6 @@ import org.agh.falsefriendapp.data.model.network.RegisterRequest
 import org.agh.falsefriendapp.data.model.network.TokenResponse
 import java.util.concurrent.CopyOnWriteArrayList
 
-// DataStore na plikach nie nadpisuje pliku na Windows i odzywa się z wątku IO po końcu testu
 class InMemoryPreferencesDataStore : DataStore<Preferences> {
     private val preferences = MutableStateFlow(emptyPreferences())
 
