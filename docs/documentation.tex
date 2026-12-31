@@ -134,6 +134,8 @@ backend=biber]{biblatex}
 \chapter{\ChapterTitleProjectVision}
 \section{Charakterystyka problemu}
 
+% TODO streszczenie przed spisem treści czyli opis ogólny projektu
+
 Podczas nauki języka obcego łatwo natrafić na liczne pułapki lingwistyczne, do
 szczególnie uciążliwych należy dobrze znane zjawisko jakim jest rozpoznawanie
 fałszywych przyjaciół i interferencji językowych. Mózg człowieka podczas
@@ -144,6 +146,8 @@ To zjawisko nazywamy \textbf{transferem językowym} \cite{transfer_jezyowy}. Tra
 może być pozytywny, wtedy pomaga (gdy reguły w obu językach są zbieżne), ale problemem,
 na którym skupia się aplikacja, jest \textbf{transfer negatywny}, prowadzący do
 powielania błędnych schematów.
+
+% TODO rysunek poglądowy człowiek siedzi przed ekranem
 
 \section{Fałszywi przyjaciele i interferencje językowe}
 
@@ -385,6 +389,9 @@ omówienie głównych czynników ryzyka.
     Compose znacznie ułatwi zachowanie spójności wizualnej, płynnych animacji
     i responsywności aplikacji.
 \end{enumerate}
+
+% TODO osobna tabelka streszczajaca punkty, procent jak duże jest zagrożenie,
+% prawdopodobieństwo, powaga
 
 % \section{Słownik pojęć}
 % TODO
@@ -819,7 +826,7 @@ Dodatkowymi atutami są prostota integracji oraz luźne powiązanie (ang.
 rozwijane i modyfikowane niezależnie, o ile zachowany zostanie wspólny kontrakt API.
 \begin{figure}[htbp]
     \centering
-    \includegraphics[width=0.9\textwidth]{architecture_schema.pdf}
+    \includegraphics[width=1\textwidth]{architecture.png}
     \caption{Diagram architektury systemu.}
     \label{fig:system-architecture}
 \end{figure}
@@ -2065,7 +2072,6 @@ zielona, ponieważ GitHub nie przypisuje kolorów do gałęzi na stałe.
 \end{figure}
 
 \subsection{Komunikacja w zespole}
-% TODO Discord, zadania, commity, planningi, scrum
 Na bieżąco kontaktowano się przez platformę Discord. Omawiano tam podział zadań,
 napotkane problemy oraz decyzje projektowe. Ustalenia, które wymagały pracy,
 zapisywano jako zadania w GitHub Issues, aby nie ginęły w historii rozmów. Zmiany
@@ -2079,6 +2085,13 @@ samego dnia wykorzystano je w aplikacji (\textit{nicks and avatars in one GET}),
 wcześniej szukała znajomych na pełnej liście użytkowników. Krótkie opisy commitów
 pozwalały drugiej osobie szybko sprawdzić, co się zmieniło.
 
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\textwidth]{communication.png}
+    \caption{Fragment historii commitów z 25 października 2026 r.}
+    \label{fig:commit-history}
+\end{figure}
+
 \subsection{Wykorzystanie AI}
 TODO narzędzia AI w projekcie
 
@@ -2089,6 +2102,8 @@ TODO narzędzia AI w projekcie
 Ogólnie rzecz biorąc projekt został zakończony z powodzeniem. Udało się zaimplementować większość początkowych założeń, a aplikacja jest użyteczna. Jej rdzeniem są trzy typy ćwiczeń ukierunkowane na fałszywych przyjaciół, którymi steruje system powtórek w interwałach, dzięki czemu użytkownik częściej wraca do słówek sprawiających mu trudność niż do tych już opanowanych.
 
 \section{Zaimplementowane elementy aplikacji}
+
+% TODO pytania badawcze
 
 \subsection{Ekran główny}
 
@@ -2160,7 +2175,7 @@ W ćwiczeniu \enquote{Połącz w pary} użytkownik łączy słowa z dwóch kolum
 Po zakończeniu sesji pojawia się podsumowanie z liczbą poprawnie wykonanych ćwiczeń. Użytkownik może z niego wrócić do menu głównego albo przejść do szczegółów sesji, gdzie widzi swoją odpowiedź oraz odpowiedź poprawną. W ćwiczeniach typu łączenie oceniana jest każda para osobno.
 
 \section{Scenariusze użycia}
-TODO
+TODO diagramy sekwencji (swimlanes)
 
 \section{Realizacja założeń}
 
